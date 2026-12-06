@@ -277,6 +277,11 @@ else:
 st.sidebar.write("# FORTH REFRIGERAÇÃO")
 st.sidebar.write("### RESUMO DE ATENDIMENTO")
 
+if "reset_form" not in st.session_state:
+    st.session_state["reset_form"] = 0
+
+rf = st.session_state["reset_form"]
+
 # 1. CLIENTES
 if caminho_clientes.exists():
     df_clientes = pd.read_csv(caminho_clientes, sep=";", encoding="utf-8-sig").fillna("")
@@ -337,7 +342,7 @@ data_atendimento = st.sidebar.date_input("DATA DE ATENDIMENTO", format="DD/MM/YY
 hora_entrada = st.sidebar.time_input("HORA DE ENTRADA", value="now")
 hora_saida = st.sidebar.time_input("HORA DE SAÍDA", value=None)
 
-# 3. EQUIPAMENTOS (AGORA NO LUGAR CERTO E SEM CAMPO DUPLICADO!)
+# 3. EQUIPAMENTOS 
 if caminho_equipamentos.exists():
     df_equipamentos = pd.read_csv(caminho_equipamentos, sep=";", encoding="utf-8-sig").fillna("")
 else:
@@ -345,6 +350,7 @@ else:
     df_equipamentos.to_csv(caminho_equipamentos, index=False, sep=";", encoding="utf-8-sig")
 
 lista_equipamentos = sorted(df_equipamentos["EQUIPAMENTO"].unique().tolist())
+
 # Controla quantos campos de equipamento estão visíveis na tela
 if "qtd_equipamentos" not in st.session_state:
     st.session_state.qtd_equipamentos = 1
@@ -352,7 +358,7 @@ if "qtd_equipamentos" not in st.session_state:
 equipamentos_selecionados = []
 for i in range(st.session_state.qtd_equipamentos):
     rotulo = "EQUIPAMENTO" if st.session_state.qtd_equipamentos == 1 else f"EQUIPAMENTO {i + 1}"
-    eq = st.sidebar.selectbox(rotulo, [""] + lista_equipamentos, key=f"eq_select_{i}")
+    eq = st.sidebar.selectbox(rotulo, [""] + lista_equipamentos, key=f"eq_select_{i}_{rf}")
     if eq:
         equipamentos_selecionados.append(eq)
 
@@ -378,28 +384,31 @@ with st.sidebar.expander("➕ Adicionar Novo Equipamento"):
             nova_linha_eq = pd.DataFrame([{"EQUIPAMENTO": novo_equipamento}])
             df_equipamentos = pd.concat([df_equipamentos, nova_linha_eq], ignore_index=True)
             df_equipamentos.to_csv(caminho_equipamentos, index=False, sep=";", encoding="utf-8-sig")
+            salvar_no_github(caminho_equipamentos, "equipamentos.csv", f"Adiciona equipamento {novo_equipamento}")
             st.success(f"{novo_equipamento} cadastrado!")
+
             st.rerun()
         elif novo_equipamento in lista_equipamentos:
             st.warning("Esse equipamento já está na lista.")
 
 # 4. RESTANTE DOS CAMPOS TÉCNICOS
-problema = st.sidebar.text_area("PROBLEMA")
-parecer_tecnico = st.sidebar.text_area("PARECER TÉCNICO")
-pecas_usadas = st.sidebar.text_area("PEÇAS USADAS")
-pecas_necessarias = st.sidebar.text_area("PEÇAS NECESSÁRIAS")
-funcionando = st.sidebar.selectbox("EQUIPAMENTO FUNCIONANDO?", ["SIM", "NÃO", "PARCIALMENTE"])
-tecnico_responsavel = st.sidebar.selectbox("TÉCNICO RESPONSÁVEL", ["", "ALEXANDRE", "CAROLINA", "IGOR", "MOISÉS", "WALLACE"])
+problema = st.sidebar.text_area("PROBLEMA", key=f"prob_{rf}")
+parecer_tecnico = st.sidebar.text_area("PARECER TÉCNICO", key=f"par_{rf}")
+pecas_usadas = st.sidebar.text_area("PEÇAS USADAS", key=f"pu_{rf}")
+pecas_necessarias = st.sidebar.text_area("PEÇAS NECESSÁRIAS", key=f"pn_{rf}")
+funcionando = st.sidebar.selectbox("EQUIPAMENTO FUNCIONANDO?", ["SIM", "NÃO", "PARCIALMENTE"], key=f"func_{rf}")
+tecnico_responsavel = st.sidebar.selectbox("TÉCNICO RESPONSÁVEL", ["", "ALEXANDRE", "CAROLINA", "IGOR", "MOISÉS", "WALLACE"], key=f"tec_{rf}")
 
 # Opção 1: Anexar várias fotos que já estão na galeria
 fotos = st.sidebar.file_uploader(
     "📁 FOTOS DO ATENDIMENTO (GALERIA)", 
     accept_multiple_files=True, 
-    type=["png", "jpg", "jpeg", "webp"]
+    type=["png", "jpg", "jpeg", "webp"],
+    key=f"gal_{rf}"
 )
 
 # Opção 2: Tirar foto na hora sem travar o navegador do celular
-foto_camera = st.sidebar.camera_input("📸 TIRAR FOTO NA HORA (CELULAR)")
+foto_camera = st.sidebar.camera_input("📸 TIRAR FOTO NA HORA (CELULAR)", key=f"cam_{rf}")
 
 # --- BOTÃO PARA SALVAR ATENDIMENTO ---
 if st.sidebar.button("💾 Salvar Atendimento", type="primary", use_container_width=True):
@@ -433,9 +442,7 @@ if st.sidebar.button("💾 Salvar Atendimento", type="primary", use_container_wi
                 img.thumbnail((1200, 1200))
                 img.save(caminho_foto, format="JPEG", quality=85)
 
-                # ---> ENVIA A FOTO PARA O GITHUB <---
                 salvar_no_github(caminho_foto, f"fotos_os/{nome_arquivo}", f"Adiciona foto {nome_arquivo}")
-
                 nomes_fotos.append(nome_arquivo)
 
             except Exception as erro:
@@ -470,16 +477,23 @@ if st.sidebar.button("💾 Salvar Atendimento", type="primary", use_container_wi
         resumo_de_atendimento = pd.concat([df_atual, nova_os], ignore_index=True)
         resumo_de_atendimento.to_csv(caminho, index=False, sep=";", encoding="utf-8-sig")
 
-        # ---> ENVIA O CSV ATUALIZADO PARA O GITHUB <---
         salvar_no_github(caminho, "resumo de atendimento.csv", f"Salva OS {int(numero)}")
 
-        # 4. Confirma, salva a última O.S. na sessão e recarrega a tela se não houve erro
+        # 4. Confirma, salva a última O.S., limpa o formulário e recarrega a tela
         if not houve_erro_foto:
             st.session_state["ultima_os_salva"] = nova_os.iloc[0].to_dict()
+            st.session_state["reset_form"] += 1
+            st.session_state.qtd_equipamentos = 1
             st.sidebar.success(f"✅ O.S. salva com {len(nomes_fotos)} foto(s)!")
             st.rerun()
 
-
+# --- BOTÃO PARA LIMPAR FORMULÁRIO MANUALMENTE ---
+if st.sidebar.button("🧹 Limpar Formulário", use_container_width=True):
+    st.session_state["reset_form"] += 1
+    st.session_state.qtd_equipamentos = 1
+    if "ultima_os_salva" in st.session_state:
+        del st.session_state["ultima_os_salva"]
+    st.rerun()
 
 # --- TELA PRINCIPAL ---
 st.title("📋 Atendimento Técnico - Forth Refrigeração")
