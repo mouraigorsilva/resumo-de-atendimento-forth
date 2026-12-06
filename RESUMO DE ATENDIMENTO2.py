@@ -292,13 +292,21 @@ else:
 lista_clientes = sorted(df_clientes["CLIENTE"].unique().tolist())
 cliente = st.sidebar.selectbox("CLIENTE", [""] + lista_clientes, key=f"cliente_{rf}")
 
+# Busca o contato cadastrado no CSV para comparação
 contato_atual = ""
 if cliente:
     filtro = df_clientes.loc[df_clientes["CLIENTE"] == cliente, "CONTATO"]
     if not filtro.empty:
         contato_atual = str(filtro.values[0])
 
-contato = st.sidebar.text_input("CONTATO", value=contato_atual, placeholder="Nome / Telefone", key=f"contato_{cliente}_{rf}")
+# Só preenche o campo CONTATO quando o usuário realmente trocar de cliente (evita apagar ao digitar)
+chave_rastreador = f"cliente_anterior_{rf}"
+if chave_rastreador not in st.session_state or st.session_state[chave_rastreador] != cliente:
+    st.session_state[chave_rastreador] = cliente
+    st.session_state[f"contato_{rf}"] = contato_atual
+
+contato = st.sidebar.text_input("CONTATO", placeholder="Nome / Telefone", key=f"contato_{rf}")
+
 if cliente and contato != contato_atual:
     if st.sidebar.button("💾 Atualizar Contato deste Cliente"):
         df_clientes.loc[df_clientes["CLIENTE"] == cliente, "CONTATO"] = contato
@@ -308,8 +316,8 @@ if cliente and contato != contato_atual:
         st.rerun()
 
 with st.sidebar.expander("➕ Adicionar Novo Cliente / Contato"):
-    novo_cliente = st.text_input("Nome do Novo Cliente").strip().upper()
-    novo_contato = st.text_input("Contato do Novo Cliente").strip()
+    novo_cliente = st.text_input("Nome do Novo Cliente", key=f"novo_cli_{rf}").strip().upper()
+    novo_contato = st.text_input("Contato do Novo Cliente", key=f"novo_cont_{rf}").strip()
     if st.button("Salvar Novo Cadastro"):
         if novo_cliente and novo_cliente not in lista_clientes:
             if caminho_clientes.exists():
