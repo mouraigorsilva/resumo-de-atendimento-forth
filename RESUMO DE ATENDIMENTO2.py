@@ -684,28 +684,66 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                     ed_pecas_usadas = st.text_area("Peças Usadas", value=str(dados_ed["PECAS USADAS"]))
                     ed_pecas_nec = st.text_area("Peças Necessárias", value=str(dados_ed["PECAS NECESSARIAS"]))
 
-                    # Mostra quantas fotos essa O.S. já possui
+                    # Mostra as fotos já anexadas com prévia visual e opção de exclusão
                     fotos_atuais_str = str(dados_ed.get("FOTOS", "")).strip()
                     lista_fotos_atuais = [f.strip() for f in fotos_atuais_str.split(",") if f.strip() and f.strip().lower() != "nan"]
-                    st.info(f"📸 Fotos já anexadas nesta O.S. ({len(lista_fotos_atuais)}): {', '.join(lista_fotos_atuais) if lista_fotos_atuais else 'Nenhuma'}")
+                    
+                    pasta_fotos = Path(__file__).parent / "fotos_os"
+                    fotos_para_remover = []
 
-                    # Upload para acrescentar novas fotos sem apagar as antigas
+                    if lista_fotos_atuais:
+                        st.markdown(f"**📸 Fotos já anexadas nesta O.S. ({len(lista_fotos_atuais)}):**")
+                        cols_prev = st.columns(min(len(lista_fotos_atuais), 4))
+                        for i, nome_f in enumerate(lista_fotos_atuais):
+                            caminho_prev = pasta_fotos / nome_f
+                            with cols_prev[i % 4]:
+                                if caminho_prev.exists():
+                                    st.image(str(caminho_prev), caption=nome_f, use_container_width=True)
+                                else:
+                                    st.caption(nome_f)
+
+                        fotos_para_remover = st.multiselect(
+                            "🗑️ Selecione fotos antigas que deseja APAGAR desta O.S.:",
+                            options=lista_fotos_atuais,
+                            key=f"del_fotos_{dados_ed['O.S. NUMERO']}"
+                        )
+                    else:
+                        st.info("📸 Nenhuma foto anexada nesta O.S. ainda.")
+
+                    # Upload para acrescentar novas fotos sem apagar as que foram mantidas
                     novas_fotos_ed = st.file_uploader(
-                        "➕ Anexar Novas Fotos a esta O.S. (mantém as anteriores)",
+                        "➕ Anexar Novas Fotos a esta O.S.",
                         accept_multiple_files=True,
                         key=f"up_fotos_{dados_ed['O.S. NUMERO']}"
                     )
 
-                    salvar_edicao = st.form_submit_button("💾 Salvar Edição e Novas Fotos", type="primary")
+                    salvar_edicao = st.form_submit_button("💾 Salvar Edição e Atualizar Fotos", type="primary")
 
                     if salvar_edicao:
-                        pasta_fotos = Path(__file__).parent / "fotos_os"
                         pasta_fotos.mkdir(exist_ok=True)
 
-                        # Continua a numeração das fotos a partir da quantidade que já existe
-                        proximo_idx_foto = len(lista_fotos_atuais) + 1
-                        novos_nomes = []
+                        # 1. Remove as fotos marcadas para exclusão (do disco e do GitHub)
+                        fotos_mantidas = []
+                        for nome_f in lista_fotos_atuais:
+                            if nome_f in fotos_para_remover:
+                                arq_local = pasta_fotos / nome_f
+                                if arq_local.exists():
+                                    arq_local.unlink()
+                                deletar_no_github(f"fotos_os/{nome_f}", f"Remove foto {nome_f} da OS {dados_ed['O.S. NUMERO']}")
+                            else:
+                                fotos_mantidas.append(nome_f)
 
+                        # 2. Descobre o maior número de foto já usado para nunca repetir nome
+                        numeros_usados = []
+                        for nome_f in fotos_mantidas:
+                            try:
+                                num_str = nome_f.split("_foto")[1].split(".")[0]
+                                numeros_usados.append(int(num_str))
+                            except Exception:
+                                pass
+                        proximo_idx_foto = (max(numeros_usados) + 1) if numeros_usados else 1
+
+                        novos_nomes = []
                         if novas_fotos_ed:
                             for offset, foto in enumerate(novas_fotos_ed):
                                 try:
@@ -722,15 +760,14 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                                     img.thumbnail((1200, 1200))
                                     img.save(caminho_f, format="JPEG", quality=85)
 
-                                    # Envia a nova foto para o GitHub
                                     salvar_no_github(caminho_f, f"fotos_os/{nome_arq}", f"Adiciona foto {nome_arq} na OS {dados_ed['O.S. NUMERO']}")
                                     novos_nomes.append(nome_arq)
                                 except Exception as erro:
                                     st.error(f"Erro ao processar foto: {erro}")
 
-                        todas_fotos_finais = lista_fotos_atuais + novos_nomes
+                        todas_fotos_finais = fotos_mantidas + novos_nomes
 
-                        # Atualiza os dados na linha exata do DataFrame
+                        # 3. Atualiza os dados na linha exata do DataFrame
                         resumo_de_atendimento.loc[idx_ed, "CLIENTE"] = ed_cliente
                         resumo_de_atendimento.loc[idx_ed, "CONTATO"] = ed_contato
                         resumo_de_atendimento.loc[idx_ed, "DATA DE ABERTURA"] = ed_data_ab
@@ -746,7 +783,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                         resumo_de_atendimento.loc[idx_ed, "TECNICO"] = ed_tecnico
                         resumo_de_atendimento.loc[idx_ed, "FOTOS"] = ", ".join(todas_fotos_finais)
 
-                        # Salva no disco e sincroniza com o GitHub
+                        # 4. Salva no disco e sincroniza com o GitHub
                         resumo_de_atendimento.fillna("").to_csv(caminho, index=False, sep=";", encoding="utf-8-sig")
                         salvar_no_github(caminho, "resumo de atendimento.csv", f"Edita OS {dados_ed['O.S. NUMERO']}")
 
