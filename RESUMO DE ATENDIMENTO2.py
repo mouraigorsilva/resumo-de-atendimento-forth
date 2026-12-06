@@ -286,11 +286,11 @@ rf = st.session_state["reset_form"]
 if caminho_clientes.exists():
     df_clientes = pd.read_csv(caminho_clientes, sep=";", encoding="utf-8-sig").fillna("")
 else:
-    df_clientes = pd.DataFrame(dados_iniciais)
+    df_clientes = pd.DataFrame(clientes_iniciais)
     df_clientes.to_csv(caminho_clientes, index=False, sep=";", encoding="utf-8-sig")
 
 lista_clientes = sorted(df_clientes["CLIENTE"].unique().tolist())
-cliente = st.sidebar.selectbox("CLIENTE", [""] + lista_clientes)
+cliente = st.sidebar.selectbox("CLIENTE", [""] + lista_clientes, key=f"cliente_{rf}")
 
 contato_atual = ""
 if cliente:
@@ -298,7 +298,7 @@ if cliente:
     if not filtro.empty:
         contato_atual = str(filtro.values[0])
 
-contato = st.sidebar.text_input("CONTATO", value=contato_atual, placeholder="Nome / Telefone")
+contato = st.sidebar.text_input("CONTATO", value=contato_atual, placeholder="Nome / Telefone", key=f"contato_{cliente}_{rf}")
 if cliente and contato != contato_atual:
     if st.sidebar.button("💾 Atualizar Contato deste Cliente"):
         df_clientes.loc[df_clientes["CLIENTE"] == cliente, "CONTATO"] = contato
@@ -322,7 +322,6 @@ with st.sidebar.expander("➕ Adicionar Novo Cliente / Contato"):
             st.rerun()
         elif novo_cliente in lista_clientes:
             st.warning("Cliente já existe. Selecione ele acima para alterar o contato.")
-
 
 # 2. DADOS DA O.S. (NÚMERO AUTOMÁTICO, DATAS E HORAS)
 if not resumo_de_atendimento.empty and "O.S. NUMERO" in resumo_de_atendimento.columns:
