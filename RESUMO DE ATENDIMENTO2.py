@@ -486,13 +486,12 @@ if st.sidebar.button("💾 Salvar Atendimento", type="primary", use_container_wi
 
         salvar_no_github(caminho, "resumo de atendimento.csv", f"Salva OS {int(numero)}")
 
-        # 4. Confirma, salva a última O.S., limpa o formulário e recarrega a tela
+        # 4. Confirma, guarda a última O.S. para baixar o PDF e mantém os dados na tela
         if not houve_erro_foto:
             st.session_state["ultima_os_salva"] = nova_os.iloc[0].to_dict()
-            st.session_state["reset_form"] += 1
-            st.session_state.qtd_equipamentos = 1
             st.sidebar.success(f"✅ O.S. salva com {len(nomes_fotos)} foto(s)!")
             st.rerun()
+
 
 # --- BOTÃO PARA LIMPAR FORMULÁRIO MANUALMENTE ---
 if st.sidebar.button("🧹 Limpar Formulário", use_container_width=True):
