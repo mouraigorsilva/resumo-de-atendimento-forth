@@ -4,6 +4,8 @@ import plotly.express as px
 from pathlib import Path
 from fpdf import FPDF
 from PIL import Image, ImageOps
+import base64
+import requests
 
 try:
     from pillow_heif import register_heif_opener
@@ -11,11 +13,8 @@ try:
 except ImportError:
     pass  # Continua funcionando normalmente com JPG, PNG e WEBP pelo Pillow padrão
 
-
 st.set_page_config(page_title="FORTH REFRIGERAÇÃO", layout="wide")
 
-import base64
-import requests
 
 def salvar_no_github(caminho_local, caminho_no_repo, mensagem_commit):
     """Envia ou atualiza um arquivo (CSV ou foto) diretamente no repositório do GitHub."""
@@ -53,7 +52,31 @@ def salvar_no_github(caminho_local, caminho_no_repo, mensagem_commit):
         st.error(f"Erro ao salvar {caminho_no_repo} no GitHub: {resposta_put.json().get('message')}")
 
 
+def deletar_no_github(caminho_no_repo, mensagem_commit):
+    """Remove um arquivo (como uma foto excluída) diretamente do repositório do GitHub."""
+    token = st.secrets.get("GITHUB_TOKEN")
+    repo = st.secrets.get("GITHUB_REPO")
+    if not token or not repo:
+        return
+
+    url = f"https://api.github.com/repos/{repo}/contents/{caminho_no_repo}"
+    headers = {
+        "Authorization": f"token {token}",
+        "Accept": "application/vnd.github.v3+json"
+    }
+
+    resposta_get = requests.get(url, headers=headers)
+    if resposta_get.status_code == 200:
+        sha = resposta_get.json().get("sha")
+        dados = {
+            "message": mensagem_commit,
+            "sha": sha
+        }
+        requests.delete(url, json=dados, headers=headers)
+
+
 def gerar_pdf_os(dados_os, pasta_fotos):
+
     pdf = FPDF()
     pdf.add_page()
     pdf.set_auto_page_break(auto=False)  # Trava em 1 única página sem quebra automática
