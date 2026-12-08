@@ -513,7 +513,7 @@ if st.sidebar.button("🧹 Limpar Formulário", use_container_width=True):
 # --- TELA PRINCIPAL ---
 st.title("📋 Atendimento Técnico - Forth Refrigeração")
 
-# 1. VISÃO DOS TÉCNICOS (Apenas o download da O.S. recém-salva)
+# 1. VISÃO DOS TÉCNICOS (Download e Prévia da O.S. recém-salva)
 if "ultima_os_salva" in st.session_state:
     dados_recentes = st.session_state["ultima_os_salva"]
     pasta_fotos = Path(__file__).parent / "fotos_os"
@@ -529,12 +529,9 @@ if "ultima_os_salva" in st.session_state:
         type="primary"
     )
 
-    # Pré-visualização do PDF na tela antes de baixar
-    with st.expander("👁️ Visualizar PDF na Tela (Prévia)", expanded=True):
-        st.pdf(pdf_bytes)
+    exibir_previa_pdf(pdf_bytes, titulo="👁️ Visualizar PDF na Tela (Prévia)", aberto=True)
 else:
     st.info("👈 Preencha os dados do atendimento na aba lateral para gerar a Ordem de Serviço.")
-
 
 # 2. VISÃO DO ESCRITÓRIO (Protegida por senha)
 with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
