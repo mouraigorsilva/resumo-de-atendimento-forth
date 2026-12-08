@@ -74,6 +74,15 @@ def deletar_no_github(caminho_no_repo, mensagem_commit):
         }
         requests.delete(url, json=dados, headers=headers)
 
+def exibir_previa_pdf(pdf_bytes, titulo="👁️ Visualizar PDF na Tela (Prévia)", aberto=True):
+    """Exibe o PDF na tela usando st.pdf nativo ou iframe como alternativa."""
+    with st.expander(titulo, expanded=aberto):
+        if hasattr(st, "pdf"):
+            st.pdf(pdf_bytes)
+        else:
+            base64_pdf = base64.b64encode(pdf_bytes).decode("utf-8")
+            pdf_display = f'<iframe src="data:application/pdf;base64,{base64_pdf}" width="100%" height="650" type="application/pdf"></iframe>'
+            st.markdown(pdf_display, unsafe_allow_html=True)
 
 def gerar_pdf_os(dados_os, pasta_fotos):
 
