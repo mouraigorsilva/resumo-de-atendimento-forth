@@ -519,10 +519,13 @@ if "ultima_os_salva" in st.session_state:
         mime="application/pdf",
         type="primary"
     )
+
+    # Pré-visualização do PDF na tela antes de baixar
+    with st.expander("👁️ Visualizar PDF na Tela (Prévia)", expanded=True):
+        st.pdf(pdf_bytes)
 else:
     st.info("👈 Preencha os dados do atendimento na aba lateral para gerar a Ordem de Serviço.")
 
-st.divider()
 
 # 2. VISÃO DO ESCRITÓRIO (Protegida por senha)
 with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
