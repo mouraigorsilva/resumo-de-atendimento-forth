@@ -3,3 +3,5 @@ pandas
 plotly
 fpdf2
 Pillow
+requests
+streamlit-pdf
