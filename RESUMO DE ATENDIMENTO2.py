@@ -6,6 +6,8 @@ from fpdf import FPDF
 from PIL import Image, ImageOps
 import base64
 import requests
+import urllib.parse
+from datetime import datetime
 
 try:
     from pillow_heif import register_heif_opener
@@ -290,6 +292,15 @@ if "reset_form" not in st.session_state:
     st.session_state["reset_form"] = 0
 
 rf = st.session_state["reset_form"]
+# Lê parâmetros da URL apenas no carregamento inicial (antes de clicar em Limpar Formulário)
+params = st.query_params if rf == 0 else {}
+os_url = params.get("os", "")
+cli_url = params.get("cli", "")
+cont_url = params.get("cont", "")
+data_ab_url = params.get("dab", "")
+hora_ab_url = params.get("hab", "")
+eq_url = params.get("eq", "")
+prob_url = params.get("prob", "")
 
 # 1. CLIENTES
 if caminho_clientes.exists():
@@ -299,7 +310,10 @@ else:
     df_clientes.to_csv(caminho_clientes, index=False, sep=";", encoding="utf-8-sig")
 
 lista_clientes = sorted(df_clientes["CLIENTE"].unique().tolist())
-cliente = st.sidebar.selectbox("CLIENTE", [""] + lista_clientes, key=f"cliente_{rf}")
+opcoes_cli = [""] + lista_clientes
+idx_cli_inicial = opcoes_cli.index(cli_url) if cli_url in opcoes_cli else 0
+
+cliente = st.sidebar.selectbox("CLIENTE", opcoes_cli, index=idx_cli_inicial, key=f"cliente_{rf}")
 
 # Busca o contato cadastrado no CSV para comparação
 contato_atual = ""
@@ -308,11 +322,14 @@ if cliente:
     if not filtro.empty:
         contato_atual = str(filtro.values[0])
 
-# Só preenche o campo CONTATO quando o usuário realmente trocar de cliente (evita apagar ao digitar)
+# Só preenche o campo CONTATO quando o usuário trocar de cliente (ou vier no link inicial)
 chave_rastreador = f"cliente_anterior_{rf}"
 if chave_rastreador not in st.session_state or st.session_state[chave_rastreador] != cliente:
     st.session_state[chave_rastreador] = cliente
-    st.session_state[f"contato_{rf}"] = contato_atual
+    if rf == 0 and cont_url and cliente == cli_url:
+        st.session_state[f"contato_{rf}"] = cont_url
+    else:
+        st.session_state[f"contato_{rf}"] = contato_atual
 
 contato = st.sidebar.text_input("CONTATO", placeholder="Nome / Telefone", key=f"contato_{rf}")
 
@@ -347,16 +364,30 @@ if not resumo_de_atendimento.empty and "O.S. NUMERO" in resumo_de_atendimento.co
 else:
     proximo_numero = 1
 
+valor_inicial_os = int(os_url) if str(os_url).isdigit() else proximo_numero
+
 numero = st.sidebar.number_input(
     "NÚMERO DA O.S. (Automático)",
     min_value=1,
-    value=proximo_numero,
-    step=1
+    value=valor_inicial_os,
+    step=1,
+    key=f"num_os_{rf}"
 )
-data_abertura = st.sidebar.date_input("DATA DE ABERTURA", format="DD/MM/YYYY")
-data_atendimento = st.sidebar.date_input("DATA DE ATENDIMENTO", format="DD/MM/YYYY")
-hora_entrada = st.sidebar.time_input("HORA DE ENTRADA", value="now")
-hora_saida = st.sidebar.time_input("HORA DE SAÍDA", value=None)
+
+data_ab_inicial = "today"
+if data_ab_url:
+    try:
+        data_ab_inicial = datetime.strptime(data_ab_url, "%Y-%m-%d").date()
+    except ValueError:
+        data_ab_inicial = "today"
+
+data_abertura = st.sidebar.date_input("DATA DE ABERTURA", value=data_ab_inicial, format="DD/MM/YYYY", key=f"dab_{rf}")
+if hora_ab_url:
+    st.sidebar.caption(f"🕒 Chamado aberto às **{hora_ab_url}**")
+
+data_atendimento = st.sidebar.date_input("DATA DE ATENDIMENTO", format="DD/MM/YYYY", key=f"dat_{rf}")
+hora_entrada = st.sidebar.time_input("HORA DE ENTRADA", value="now", key=f"hin_{rf}")
+hora_saida = st.sidebar.time_input("HORA DE SAÍDA", value=None, key=f"hout_{rf}")
 
 # 3. EQUIPAMENTOS 
 if caminho_equipamentos.exists():
@@ -367,18 +398,18 @@ else:
 
 lista_equipamentos = sorted(df_equipamentos["EQUIPAMENTO"].unique().tolist())
 
-# Controla quantos campos de equipamento estão visíveis na tela
 if "qtd_equipamentos" not in st.session_state:
     st.session_state.qtd_equipamentos = 1
 
 equipamentos_selecionados = []
+opcoes_eq = [""] + lista_equipamentos
 for i in range(st.session_state.qtd_equipamentos):
     rotulo = "EQUIPAMENTO" if st.session_state.qtd_equipamentos == 1 else f"EQUIPAMENTO {i + 1}"
-    eq = st.sidebar.selectbox(rotulo, [""] + lista_equipamentos, key=f"eq_select_{i}_{rf}")
+    idx_eq_inicial = opcoes_eq.index(eq_url) if (i == 0 and eq_url in opcoes_eq) else 0
+    eq = st.sidebar.selectbox(rotulo, opcoes_eq, index=idx_eq_inicial, key=f"eq_select_{i}_{rf}")
     if eq:
         equipamentos_selecionados.append(eq)
 
-# Botões para adicionar ou remover caixas de equipamento sob demanda
 col_add, col_rem = st.sidebar.columns(2)
 if col_add.button("➕ Mais Eq.", use_container_width=True):
     st.session_state.qtd_equipamentos += 1
@@ -389,9 +420,7 @@ if st.session_state.qtd_equipamentos > 1:
         st.session_state.qtd_equipamentos -= 1
         st.rerun()
 
-# Junta todos os equipamentos escolhidos em um único texto para salvar no CSV e no PDF
 equipamento = ", ".join(equipamentos_selecionados)
-
 
 with st.sidebar.expander("➕ Adicionar Novo Equipamento"):
     novo_equipamento = st.text_input("Nome do Novo Equipamento").strip().upper()
@@ -402,20 +431,18 @@ with st.sidebar.expander("➕ Adicionar Novo Equipamento"):
             df_equipamentos.to_csv(caminho_equipamentos, index=False, sep=";", encoding="utf-8-sig")
             salvar_no_github(caminho_equipamentos, "equipamentos.csv", f"Adiciona equipamento {novo_equipamento}")
             st.success(f"{novo_equipamento} cadastrado!")
-
             st.rerun()
         elif novo_equipamento in lista_equipamentos:
             st.warning("Esse equipamento já está na lista.")
 
 # 4. RESTANTE DOS CAMPOS TÉCNICOS
-problema = st.sidebar.text_area("PROBLEMA", key=f"prob_{rf}")
+problema = st.sidebar.text_area("PROBLEMA", value=prob_url, key=f"prob_{rf}")
 parecer_tecnico = st.sidebar.text_area("PARECER TÉCNICO", key=f"par_{rf}")
 pecas_usadas = st.sidebar.text_area("PEÇAS USADAS", key=f"pu_{rf}")
 pecas_necessarias = st.sidebar.text_area("PEÇAS NECESSÁRIAS", key=f"pn_{rf}")
 funcionando = st.sidebar.selectbox("EQUIPAMENTO FUNCIONANDO?", ["SIM", "NÃO", "PARCIALMENTE"], key=f"func_{rf}")
 tecnico_responsavel = st.sidebar.selectbox("TÉCNICO RESPONSÁVEL", ["", "ALEXANDRE", "CAROLINA", "IGOR", "MOISÉS", "WALLACE"], key=f"tec_{rf}")
 
-# Opção 1: Anexar várias fotos que já estão na galeria
 fotos = st.sidebar.file_uploader(
     "📁 FOTOS DO ATENDIMENTO (GALERIA)", 
     accept_multiple_files=True, 
@@ -423,7 +450,6 @@ fotos = st.sidebar.file_uploader(
     key=f"gal_{rf}"
 )
 
-# Opção 2: Tirar foto na hora sem travar o navegador do celular
 foto_camera = st.sidebar.camera_input("📸 TIRAR FOTO NA HORA (CELULAR)", key=f"cam_{rf}")
 
 # --- BOTÃO PARA SALVAR ATENDIMENTO ---
