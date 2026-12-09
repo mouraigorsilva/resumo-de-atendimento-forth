@@ -649,12 +649,13 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
 
             st.divider()
 
-                       # --- CONSULTAR, EDITAR E GERAR PDF DE O.S. ANTERIOR ---
-            st.subheader("✏️ Editar O.S. Existente / Gerar PDF")
+            # --- CONSULTAR, EDITAR E GERAR PDF DE O.S. ANTERIOR ---
+            # Inverte a tabela para mostrar sempre a última O.S. primeiro (estilo e-mail)
+            df_os_recentes = resumo_de_atendimento.iloc[::-1]
 
             opcoes_os = [
                 f"O.S. {row['O.S. NUMERO']} - {row['CLIENTE']} ({row['DATA DE ATENDIMENTO']})"
-                for _, row in resumo_de_atendimento.iterrows()
+                for _, row in df_os_recentes.iterrows()
             ]
 
             os_para_editar = st.selectbox(
@@ -664,9 +665,11 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
             )
 
             if os_para_editar:
-                idx_ed = opcoes_os.index(os_para_editar)
-                dados_ed = resumo_de_atendimento.iloc[idx_ed].fillna("")
+                pos_lista = opcoes_os.index(os_para_editar)
+                idx_ed = df_os_recentes.index[pos_lista]
+                dados_ed = resumo_de_atendimento.loc[idx_ed].fillna("")
                 pasta_fotos = Path(__file__).parent / "fotos_os"
+
 
                 with st.form(key=f"form_edicao_{dados_ed['O.S. NUMERO']}"):
                     col_e1, col_e2 = st.columns(2)
