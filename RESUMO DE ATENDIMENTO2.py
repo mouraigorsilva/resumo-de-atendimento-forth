@@ -494,6 +494,36 @@ fotos = st.sidebar.file_uploader(
 
 foto_camera = st.sidebar.camera_input("📸 TIRAR FOTO NA HORA (CELULAR)", key=f"cam_{rf}")
 
+# --- QUADROS DE ASSINATURA DIGITAL ---
+st.sidebar.markdown("---")
+st.sidebar.markdown("### ✍️ Assinatura do Cliente")
+st.sidebar.caption("Assine com o dedo no quadro cinza abaixo:")
+with st.sidebar:
+    canvas_cliente = st_canvas(
+        fill_color="rgba(255, 255, 255, 0)",
+        stroke_width=3,
+        stroke_color="#000000",
+        background_color="#EAECEF",
+        height=120,
+        width=250,
+        drawing_mode="freedraw",
+        key=f"canvas_cli_{rf}"
+    )
+
+st.sidebar.markdown("### ✍️ Assinatura do Técnico")
+st.sidebar.caption("Assine com o dedo no quadro cinza abaixo:")
+with st.sidebar:
+    canvas_tecnico = st_canvas(
+        fill_color="rgba(255, 255, 255, 0)",
+        stroke_width=3,
+        stroke_color="#000000",
+        background_color="#EAECEF",
+        height=120,
+        width=250,
+        drawing_mode="freedraw",
+        key=f"canvas_tec_{rf}"
+    )
+
 # --- BOTÃO PARA SALVAR ATENDIMENTO ---
 if st.sidebar.button("💾 Salvar Atendimento", type="primary", use_container_width=True):
     if not cliente or not equipamento:
@@ -532,6 +562,17 @@ if st.sidebar.button("💾 Salvar Atendimento", type="primary", use_container_wi
             except Exception as erro:
                 houve_erro_foto = True
                 st.sidebar.error(f"Erro na foto {idx}: {erro}")
+
+        # 1.1 Salva as assinaturas (Cliente e Técnico) se tiverem sido preenchidas
+        nome_ass_cli = f"OS_{int(numero)}_ass_cliente.png"
+        caminho_ass_cli = pasta_fotos / nome_ass_cli
+        if salvar_assinatura_canvas(canvas_cliente, caminho_ass_cli):
+            salvar_no_github(caminho_ass_cli, f"fotos_os/{nome_ass_cli}", f"Assinatura cliente OS {int(numero)}")
+
+        nome_ass_tec = f"OS_{int(numero)}_ass_tecnico.png"
+        caminho_ass_tec = pasta_fotos / nome_ass_tec
+        if salvar_assinatura_canvas(canvas_tecnico, caminho_ass_tec):
+            salvar_no_github(caminho_ass_tec, f"fotos_os/{nome_ass_tec}", f"Assinatura tecnico OS {int(numero)}")
 
         # 2. Monta a nova linha de dados
         nova_os = pd.DataFrame([{
