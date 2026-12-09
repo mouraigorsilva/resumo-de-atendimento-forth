@@ -522,7 +522,8 @@ with st.sidebar:
         height=120,
         width=250,
         drawing_mode="freedraw",
-        update_streamlit=True,
+        realtime_update=True,
+        return_image_data=True,
         key=f"canvas_cli_{rf}"
     )
 
@@ -537,7 +538,8 @@ with st.sidebar:
         height=120,
         width=250,
         drawing_mode="freedraw",
-        update_streamlit=True,
+        realtime_update=True,
+        return_image_data=True,
         key=f"canvas_tec_{rf}"
     )
 
