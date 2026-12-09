@@ -8,6 +8,8 @@ import base64
 import requests
 import urllib.parse
 from datetime import datetime
+from streamlit_drawable_canvas import st_canvas
+import numpy as np
 
 try:
     from pillow_heif import register_heif_opener
@@ -176,6 +178,24 @@ def gerar_pdf_os(dados_os, pasta_fotos):
     # 2. POR ÚLTIMO: Bloco de Assinaturas fixo no final da página (Y = 278mm)
     pdf.set_y(278)
     y_assinatura = pdf.get_y()
+
+    # Busca e estampa as assinaturas digitais (se existirem) logo acima das linhas
+    num_os_limpo = str(dados_os.get("O.S. NUMERO", "")).replace(".0", "").strip()
+    caminho_ass_tec = Path(pasta_fotos) / f"OS_{num_os_limpo}_ass_tecnico.png"
+    caminho_ass_cli = Path(pasta_fotos) / f"OS_{num_os_limpo}_ass_cliente.png"
+
+    if caminho_ass_tec.exists():
+        try:
+            pdf.image(str(caminho_ass_tec), x=35, y=y_assinatura - 14, w=45, h=13, keep_aspect_ratio=True)
+        except Exception:
+            pass
+
+    if caminho_ass_cli.exists():
+        try:
+            pdf.image(str(caminho_ass_cli), x=130, y=y_assinatura - 14, w=45, h=13, keep_aspect_ratio=True)
+        except Exception:
+            pass
+
     pdf.line(20, y_assinatura, 95, y_assinatura)
     pdf.line(115, y_assinatura, 190, y_assinatura)
     pdf.set_font("Helvetica", "", 8.5)
@@ -183,6 +203,7 @@ def gerar_pdf_os(dados_os, pasta_fotos):
     pdf.cell(95, 5, "Assinatura do Cliente", align="C")
 
     return bytes(pdf.output())
+
 
 # --- CAMINHOS DOS ARQUIVOS ---
 caminho = Path(__file__).parent / "resumo de atendimento.csv"
@@ -834,7 +855,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                         st.success(f"✅ O.S. {dados_ed['O.S. NUMERO']} atualizada com sucesso!")
                         st.rerun()
 
-                               # --- PDF DA O.S. SELECIONADA LOGO ABAIXO DO BOTÃO DE SALVAR ---
+                # --- PDF DA O.S. SELECIONADA LOGO ABAIXO DO BOTÃO DE SALVAR ---
                 st.markdown("#### 📄 PDF desta Ordem de Serviço")
                 pdf_antigo = gerar_pdf_os(dados_ed, pasta_fotos)
 
