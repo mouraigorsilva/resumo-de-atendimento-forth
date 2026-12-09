@@ -90,15 +90,18 @@ def exibir_previa_pdf(pdf_bytes, titulo="👁️ Visualizar PDF na Tela (Prévia
 
 def salvar_assinatura_canvas(canvas_result, caminho_destino):
     """Salva a assinatura do canvas em PNG com fundo transparente se houver algum traço desenhado."""
-    if canvas_result is not None and canvas_result.image_data is not None:
-        img_array = canvas_result.image_data.astype(np.uint8)
-        if np.any(img_array[:, :, 3] > 0):
-            img_ass = Image.fromarray(img_array, mode="RGBA")
-            bbox = img_ass.getbbox()
-            if bbox:
-                img_ass = img_ass.crop(bbox)
-            img_ass.save(caminho_destino, format="PNG")
-            return True
+    try:
+        if canvas_result is not None and canvas_result.image_data is not None:
+            img_array = canvas_result.image_data.astype(np.uint8)
+            if np.any(img_array[:, :, 3] > 0):
+                img_ass = Image.fromarray(img_array, mode="RGBA")
+                bbox = img_ass.getbbox()
+                if bbox:
+                    img_ass = img_ass.crop(bbox)
+                img_ass.save(caminho_destino, format="PNG")
+                return True
+    except Exception:
+        pass
     return False
 
 def gerar_pdf_os(dados_os, pasta_fotos):
@@ -507,6 +510,7 @@ with st.sidebar:
         height=120,
         width=250,
         drawing_mode="freedraw",
+        update_streamlit=True,
         key=f"canvas_cli_{rf}"
     )
 
@@ -521,6 +525,7 @@ with st.sidebar:
         height=120,
         width=250,
         drawing_mode="freedraw",
+        update_streamlit=True,
         key=f"canvas_tec_{rf}"
     )
 
