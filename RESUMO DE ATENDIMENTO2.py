@@ -78,31 +78,43 @@ def deletar_no_github(caminho_no_repo, mensagem_commit):
         }
         requests.delete(url, json=dados, headers=headers)
 
-def exibir_previa_pdf(pdf_bytes, titulo="👁️ Visualizar PDF na Tela (Prévia)", aberto=True):
+def exibir_previa_pdf(pdf_bytes, titulo="👁️ Visualizar PDF na Tela (Prévia)", aberto=True, chave="pdf_previa"):
     """Exibe o PDF na tela usando st.pdf nativo ou iframe como alternativa."""
     with st.expander(titulo, expanded=aberto):
         if hasattr(st, "pdf"):
-            st.pdf(pdf_bytes)
+            st.pdf(pdf_bytes, key=chave)
         else:
             base64_pdf = base64.b64encode(pdf_bytes).decode("utf-8")
             pdf_display = f'<iframe src="data:application/pdf;base64,{base64_pdf}" width="100%" height="650" type="application/pdf"></iframe>'
             st.markdown(pdf_display, unsafe_allow_html=True)
 
 def salvar_assinatura_canvas(canvas_result, caminho_destino):
-    """Salva a assinatura do canvas em PNG com fundo transparente se houver algum traço desenhado."""
+    """Salva a assinatura do canvas em PNG transparente detectando os traços pretos."""
     try:
         if canvas_result is not None and canvas_result.image_data is not None:
             img_array = canvas_result.image_data.astype(np.uint8)
-            if np.any(img_array[:, :, 3] > 0):
+            # Verifica se há pixels escuros (traço da caneta) com opacidade
+            tem_traco = np.any((img_array[:, :, 3] > 0) & (img_array[:, :, 0] < 200))
+            if tem_traco:
                 img_ass = Image.fromarray(img_array, mode="RGBA")
+                # Torna o fundo cinza claro totalmente transparente caso tenha sido preenchido
+                datas = img_ass.getdata()
+                novos_dados = []
+                for item in datas:
+                    if item[0] > 200 and item[1] > 200 and item[2] > 200:
+                        novos_dados.append((255, 255, 255, 0))
+                    else:
+                        novos_dados.append(item)
+                img_ass.putdata(novos_dados)
                 bbox = img_ass.getbbox()
                 if bbox:
                     img_ass = img_ass.crop(bbox)
                 img_ass.save(caminho_destino, format="PNG")
                 return True
-    except Exception:
-        pass
+    except Exception as e:
+        st.sidebar.warning(f"Aviso na assinatura: {e}")
     return False
+
 
 def gerar_pdf_os(dados_os, pasta_fotos):
 
@@ -643,7 +655,7 @@ if "ultima_os_salva" in st.session_state:
         type="primary"
     )
 
-    exibir_previa_pdf(pdf_bytes, titulo="👁️ Visualizar PDF na Tela (Prévia)", aberto=True)
+    exibir_previa_pdf(pdf_bytes, titulo="👁️ Visualizar PDF na Tela (Prévia)", aberto=True, chave="pdf_tecnico")
 else:
     st.info("👈 Preencha os dados do atendimento na aba lateral para gerar a Ordem de Serviço.")
 
@@ -712,7 +724,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                 if data_fim:
                     df_filtrado = df_filtrado[datas_convertidas <= pd.to_datetime(data_fim)]
 
-                       # Filtro por Período (Data de Atendimento)
+            # Filtro por Período (Data de Atendimento)
             if data_ini or data_fim:
                 datas_convertidas = pd.to_datetime(df_filtrado["DATA DE ATENDIMENTO"], format="%d/%m/%Y", errors="coerce")
                 if data_ini:
@@ -925,7 +937,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                     mime="application/pdf"
                 )
 
-                exibir_previa_pdf(pdf_antigo, titulo=f"👁️ Pré-visualizar O.S. {dados_ed['O.S. NUMERO']}", aberto=False)
+                exibir_previa_pdf(pdf_antigo, titulo=f"👁️ Pré-visualizar O.S. {dados_ed['O.S. NUMERO']}", aberto=False, chave=f"pdf_edicao_{dados_ed['O.S. NUMERO']}")
 
             st.divider()
             st.subheader("📲 Gerar Link de Chamado para Técnico (WhatsApp)")
