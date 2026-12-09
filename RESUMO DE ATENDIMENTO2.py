@@ -930,7 +930,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                         st.success(f"✅ O.S. {dados_ed['O.S. NUMERO']} atualizada com sucesso!")
                         st.rerun()
 
-                               # --- PDF DA O.S. SELECIONADA LOGO ABAIXO DO BOTÃO DE SALVAR ---
+                              # --- PDF DA O.S. SELECIONADA LOGO ABAIXO DO BOTÃO DE SALVAR ---
                 st.markdown("#### 📄 PDF desta Ordem de Serviço")
                 pdf_antigo = gerar_pdf_os(dados_ed, pasta_fotos)
 
@@ -948,18 +948,25 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                 with col_pdf2:
                     if st.button(f"🖨️ Imprimir O.S. {dados_ed['O.S. NUMERO']} Direto", use_container_width=True, key=f"btn_print_{dados_ed['O.S. NUMERO']}"):
                         b64_print = base64.b64encode(pdf_antigo).decode("utf-8")
-                        html_impressao = f"""
-                        <iframe id="pdf_frame" src="data:application/pdf;base64,{b64_print}" style="display:none;"></iframe>
+                        html_impressao = """
                         <script>
-                            const iframe = document.getElementById('pdf_frame');
-                            iframe.onload = function() {{
-                                setTimeout(function() {{
-                                    iframe.contentWindow.focus();
-                                    iframe.contentWindow.print();
-                                }}, 300);
-                            }};
+                            const byteCharacters = atob("__B64__");
+                            const byteNumbers = new Array(byteCharacters.length);
+                            for (let i = 0; i < byteCharacters.length; i++) {
+                                byteNumbers[i] = byteCharacters.charCodeAt(i);
+                            }
+                            const byteArray = new Uint8Array(byteNumbers);
+                            const blob = new Blob([byteArray], {type: 'application/pdf'});
+                            const blobUrl = URL.createObjectURL(blob);
+                            const printWindow = window.open(blobUrl, '_blank');
+                            if (printWindow) {
+                                printWindow.onload = function() {
+                                    printWindow.focus();
+                                    printWindow.print();
+                                };
+                            }
                         </script>
-                        """
+                        """.replace("__B64__", b64_print)
                         components.html(html_impressao, height=0, width=0)
 
                 exibir_previa_pdf(pdf_antigo, titulo=f"👁️ Pré-visualizar O.S. {dados_ed['O.S. NUMERO']}", aberto=False, chave=f"pdf_edicao_{dados_ed['O.S. NUMERO']}")
