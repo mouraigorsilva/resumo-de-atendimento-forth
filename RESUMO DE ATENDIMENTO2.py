@@ -10,6 +10,8 @@ import urllib.parse
 from datetime import datetime
 from streamlit_drawable_canvas import st_canvas
 import numpy as np
+import streamlit.components.v1 as components
+
 
 try:
     from pillow_heif import register_heif_opener
@@ -928,16 +930,37 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                         st.success(f"✅ O.S. {dados_ed['O.S. NUMERO']} atualizada com sucesso!")
                         st.rerun()
 
-                # --- PDF DA O.S. SELECIONADA LOGO ABAIXO DO BOTÃO DE SALVAR ---
+                               # --- PDF DA O.S. SELECIONADA LOGO ABAIXO DO BOTÃO DE SALVAR ---
                 st.markdown("#### 📄 PDF desta Ordem de Serviço")
                 pdf_antigo = gerar_pdf_os(dados_ed, pasta_fotos)
 
-                st.download_button(
-                    label=f"⬇️ Baixar PDF da O.S. {dados_ed['O.S. NUMERO']}",
-                    data=pdf_antigo,
-                    file_name=f"OS_{dados_ed['O.S. NUMERO']}_{dados_ed['CLIENTE']}.pdf",
-                    mime="application/pdf"
-                )
+                col_pdf1, col_pdf2 = st.columns(2)
+
+                with col_pdf1:
+                    st.download_button(
+                        label=f"⬇️ Baixar PDF da O.S. {dados_ed['O.S. NUMERO']}",
+                        data=pdf_antigo,
+                        file_name=f"OS_{dados_ed['O.S. NUMERO']}_{dados_ed['CLIENTE']}.pdf",
+                        mime="application/pdf",
+                        use_container_width=True
+                    )
+
+                with col_pdf2:
+                    if st.button(f"🖨️ Imprimir O.S. {dados_ed['O.S. NUMERO']} Direto", use_container_width=True, key=f"btn_print_{dados_ed['O.S. NUMERO']}"):
+                        b64_print = base64.b64encode(pdf_antigo).decode("utf-8")
+                        html_impressao = f"""
+                        <iframe id="pdf_frame" src="data:application/pdf;base64,{b64_print}" style="display:none;"></iframe>
+                        <script>
+                            const iframe = document.getElementById('pdf_frame');
+                            iframe.onload = function() {{
+                                setTimeout(function() {{
+                                    iframe.contentWindow.focus();
+                                    iframe.contentWindow.print();
+                                }}, 300);
+                            }};
+                        </script>
+                        """
+                        components.html(html_impressao, height=0, width=0)
 
                 exibir_previa_pdf(pdf_antigo, titulo=f"👁️ Pré-visualizar O.S. {dados_ed['O.S. NUMERO']}", aberto=False, chave=f"pdf_edicao_{dados_ed['O.S. NUMERO']}")
 
