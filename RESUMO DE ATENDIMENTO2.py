@@ -920,6 +920,4 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
         st.error("❌ Senha incorreta.")
 
 
-
-
 # PARA RODAR CODIGO COLE ESSE COMANDO NO TERMINAL:  python -m streamlit run "c:/Users/Igor/OneDrive/Área de Trabalho/PYTHON/COD. RESUMO DE ATENDIMENTO/resumo deatendimento2/RESUMO DE ATENDIMENTO2.py"
