@@ -649,38 +649,16 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
 
             st.divider()
 
-            # --- REIMPRESSÃO DE PDF ---
-            st.subheader("📄 Gerar PDF de O.S. Anterior")
+                       # --- CONSULTAR, EDITAR E GERAR PDF DE O.S. ANTERIOR ---
+            st.subheader("✏️ Editar O.S. Existente / Gerar PDF")
 
-            # Cria a lista de O.S. primeiro para usar tanto no PDF quanto na Edição
             opcoes_os = [
                 f"O.S. {row['O.S. NUMERO']} - {row['CLIENTE']} ({row['DATA DE ATENDIMENTO']})"
                 for _, row in resumo_de_atendimento.iterrows()
             ]
 
-            os_selecionada = st.selectbox("Selecione o atendimento para gerar o PDF:", opcoes_os)
-
-            if os_selecionada:
-                indice = opcoes_os.index(os_selecionada)
-                dados_linha = resumo_de_atendimento.iloc[indice].fillna("")
-                pasta_fotos = Path(__file__).parent / "fotos_os"
-
-                pdf_antigo = gerar_pdf_os(dados_linha, pasta_fotos)
-
-                st.download_button(
-                    label="⬇️ Baixar Ordem de Serviço em PDF",
-                    data=pdf_antigo,
-                    file_name=f"OS_{dados_linha['O.S. NUMERO']}_{dados_linha['CLIENTE']}.pdf",
-                    mime="application/pdf"
-                )
-
-            st.divider()
-
-            # --- EDIÇÃO DE O.S. EXISTENTE E ADIÇÃO DE FOTOS ---
-            st.subheader("✏️ Editar O.S. Existente / Adicionar Mais Fotos")
-
             os_para_editar = st.selectbox(
-                "Selecione a O.S. que deseja editar ou anexar fotos:",
+                "Selecione a O.S. para editar, anexar fotos ou baixar PDF:",
                 opcoes_os,
                 key="select_editar_os"
             )
@@ -688,6 +666,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
             if os_para_editar:
                 idx_ed = opcoes_os.index(os_para_editar)
                 dados_ed = resumo_de_atendimento.iloc[idx_ed].fillna("")
+                pasta_fotos = Path(__file__).parent / "fotos_os"
 
                 with st.form(key=f"form_edicao_{dados_ed['O.S. NUMERO']}"):
                     col_e1, col_e2 = st.columns(2)
@@ -717,7 +696,6 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                     fotos_atuais_str = str(dados_ed.get("FOTOS", "")).strip()
                     lista_fotos_atuais = [f.strip() for f in fotos_atuais_str.split(",") if f.strip() and f.strip().lower() != "nan"]
                     
-                    pasta_fotos = Path(__file__).parent / "fotos_os"
                     fotos_para_remover = []
 
                     if lista_fotos_atuais:
@@ -818,6 +796,19 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
 
                         st.success(f"✅ O.S. {dados_ed['O.S. NUMERO']} atualizada com sucesso!")
                         st.rerun()
+
+                # --- PDF DA O.S. SELECIONADA LOGO ABAIXO DO BOTÃO DE SALVAR ---
+                st.markdown("#### 📄 PDF desta Ordem de Serviço")
+                pdf_antigo = gerar_pdf_os(dados_ed, pasta_fotos)
+
+                st.download_button(
+                    label=f"⬇️ Baixar PDF da O.S. {dados_ed['O.S. NUMERO']}",
+                    data=pdf_antigo,
+                    file_name=f"OS_{dados_ed['O.S. NUMERO']}_{dados_ed['CLIENTE']}.pdf",
+                    mime="application/pdf"
+                )
+
+                exibir_previa_pdf(pdf_antigo, titulo=f"👁️ Pré-visualizar O.S. {dados_ed['O.S. NUMERO']}", aberto=False)
 
     elif senha_digitada != "":
         st.error("❌ Senha incorreta.")
