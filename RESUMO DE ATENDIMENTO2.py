@@ -88,6 +88,19 @@ def exibir_previa_pdf(pdf_bytes, titulo="👁️ Visualizar PDF na Tela (Prévia
             pdf_display = f'<iframe src="data:application/pdf;base64,{base64_pdf}" width="100%" height="650" type="application/pdf"></iframe>'
             st.markdown(pdf_display, unsafe_allow_html=True)
 
+def salvar_assinatura_canvas(canvas_result, caminho_destino):
+    """Salva a assinatura do canvas em PNG com fundo transparente se houver algum traço desenhado."""
+    if canvas_result is not None and canvas_result.image_data is not None:
+        img_array = canvas_result.image_data.astype(np.uint8)
+        if np.any(img_array[:, :, 3] > 0):
+            img_ass = Image.fromarray(img_array, mode="RGBA")
+            bbox = img_ass.getbbox()
+            if bbox:
+                img_ass = img_ass.crop(bbox)
+            img_ass.save(caminho_destino, format="PNG")
+            return True
+    return False
+
 def gerar_pdf_os(dados_os, pasta_fotos):
 
     pdf = FPDF()
