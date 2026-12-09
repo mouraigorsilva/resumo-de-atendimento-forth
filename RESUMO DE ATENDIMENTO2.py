@@ -280,9 +280,17 @@ colunas = [
 ]
 
 if caminho.exists():
-    resumo_de_atendimento = pd.read_csv(caminho, sep=";", encoding="utf-8-sig")
+    resumo_de_atendimento = pd.read_csv(caminho, sep=";", encoding="utf-8-sig", dtype=str).fillna("")
 else:
     resumo_de_atendimento = pd.DataFrame(columns=colunas)
+
+if not resumo_de_atendimento.empty and "O.S. NUMERO" in resumo_de_atendimento.columns:
+    resumo_de_atendimento["O.S. NUMERO"] = (
+        resumo_de_atendimento["O.S. NUMERO"]
+        .astype(str)
+        .str.replace(r"\.0$", "", regex=True)
+        .str.strip()
+    )
 
 # --- INÍCIO DA BARRA LATERAL ---
 st.sidebar.write("# FORTH REFRIGERAÇÃO")
