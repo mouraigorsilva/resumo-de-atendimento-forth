@@ -834,7 +834,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                         st.success(f"✅ O.S. {dados_ed['O.S. NUMERO']} atualizada com sucesso!")
                         st.rerun()
 
-                # --- PDF DA O.S. SELECIONADA LOGO ABAIXO DO BOTÃO DE SALVAR ---
+                               # --- PDF DA O.S. SELECIONADA LOGO ABAIXO DO BOTÃO DE SALVAR ---
                 st.markdown("#### 📄 PDF desta Ordem de Serviço")
                 pdf_antigo = gerar_pdf_os(dados_ed, pasta_fotos)
 
@@ -845,7 +845,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                     mime="application/pdf"
                 )
 
-                               exibir_previa_pdf(pdf_antigo, titulo=f"👁️ Pré-visualizar O.S. {dados_ed['O.S. NUMERO']}", aberto=False)
+                exibir_previa_pdf(pdf_antigo, titulo=f"👁️ Pré-visualizar O.S. {dados_ed['O.S. NUMERO']}", aberto=False)
 
             st.divider()
             st.subheader("📲 Gerar Link de Chamado para Técnico (WhatsApp)")
@@ -877,7 +877,6 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
 
             link_problema = st.text_area("Problema Relatado pelo Cliente", key="link_prob")
 
-            # ATENÇÃO: Substitua pelo endereço exato do seu app (copie da barra do navegador)
             url_base_app = "https://resumo-de-atendimento-forth-refrigeracao.streamlit.app"
 
             parametros_url = {
