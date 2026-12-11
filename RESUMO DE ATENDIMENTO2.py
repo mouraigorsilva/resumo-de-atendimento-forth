@@ -680,55 +680,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
 
             st.divider()
 
-                       # Gráfico de barras por cliente / filial com filtro Contrato vs. Avulso
-            st.subheader("📊 Ranking de Atendimentos por Cliente / Filial")
-
-            # Garante que df_clientes tenha a coluna TIPO mesmo se houver linhas vazias
-            if "TIPO" not in df_clientes.columns:
-                df_clientes["TIPO"] = "AVULSO"
-            df_clientes["TIPO"] = df_clientes["TIPO"].replace("", "AVULSO")
-
-            # Cruza as O.S. com o cadastro de clientes para identificar Contrato x Avulso
-            mapa_tipo = dict(zip(df_clientes["CLIENTE"], df_clientes["TIPO"]))
-            df_grafico = resumo_de_atendimento[resumo_de_atendimento["CLIENTE"] != ""].copy()
-            df_grafico["TIPO_CLIENTE"] = df_grafico["CLIENTE"].map(mapa_tipo).fillna("AVULSO")
-
-            filtro_tipo_graf = st.radio(
-                "Filtrar visualização do gráfico por:",
-                ["TODOS", "CONTRATO", "AVULSO"],
-                horizontal=True,
-                key="filtro_tipo_grafico"
-            )
-
-            if filtro_tipo_graf != "TODOS":
-                df_grafico = df_grafico[df_grafico["TIPO_CLIENTE"] == filtro_tipo_graf]
-
-            if not df_grafico.empty:
-                df_cliente = (
-                    df_grafico.groupby(["CLIENTE", "TIPO_CLIENTE"])
-                    .size()
-                    .reset_index(name="QUANTIDADE")
-                    .sort_values(by="QUANTIDADE", ascending=False)
-                )
-
-                fig_cliente = px.bar(
-                    df_cliente,
-                    x="CLIENTE",
-                    y="QUANTIDADE",
-                    color="TIPO_CLIENTE",
-                    text="QUANTIDADE",
-                    title=f"Chamados por Cliente / Filial ({filtro_tipo_graf})",
-                    labels={"CLIENTE": "Cliente / Filial", "QUANTIDADE": "Qtd. de O.S.", "TIPO_CLIENTE": "Modalidade"},
-                    color_discrete_map={"CONTRATO": "#1f77b4", "AVULSO": "#ff7f0e"}
-                )
-                fig_cliente.update_traces(textposition="outside")
-                fig_cliente.update_layout(xaxis_tickangle=-35)
-                st.plotly_chart(fig_cliente, use_container_width=True)
-            else:
-                st.info(f"Nenhum atendimento registrado para clientes do tipo **{filtro_tipo_graf}**.")
-
-            st.divider()
-
+                       
             # --- FILTROS E EXPORTAÇÃO DE RELATÓRIOS ---
             st.subheader("📊 Histórico e Exportação de Relatórios")
 
@@ -1052,8 +1004,94 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
             st.markdown("**🔗 Link pronto para enviar ao técnico (clique no ícone de copiar no canto direito):**")
             st.code(link_final, language="text")
 
+               st.divider()
+            # --- 1. GRÁFICO DE BARRAS (RANKING CONTRATO VS AVULSO) ---
+            st.subheader("📊 Ranking de Atendimentos por Cliente / Filial")
+
+            if "TIPO" not in df_clientes.columns:
+                df_clientes["TIPO"] = "AVULSO"
+            df_clientes["TIPO"] = df_clientes["TIPO"].replace("", "AVULSO")
+
+            mapa_tipo = dict(zip(df_clientes["CLIENTE"], df_clientes["TIPO"]))
+            df_grafico = resumo_de_atendimento[resumo_de_atendimento["CLIENTE"] != ""].copy()
+            df_grafico["TIPO_CLIENTE"] = df_grafico["CLIENTE"].map(mapa_tipo).fillna("AVULSO")
+
+            filtro_tipo_graf = st.radio(
+                "Filtrar visualização do gráfico de barras por:",
+                ["TODOS", "CONTRATO", "AVULSO"],
+                horizontal=True,
+                key="filtro_tipo_grafico"
+            )
+
+            if filtro_tipo_graf != "TODOS":
+                df_grafico = df_grafico[df_grafico["TIPO_CLIENTE"] == filtro_tipo_graf]
+
+            if not df_grafico.empty:
+                df_cliente = (
+                    df_grafico.groupby(["CLIENTE", "TIPO_CLIENTE"])
+                    .size()
+                    .reset_index(name="QUANTIDADE")
+                    .sort_values(by="QUANTIDADE", ascending=False)
+                )
+
+                fig_cliente = px.bar(
+                    df_cliente,
+                    x="CLIENTE",
+                    y="QUANTIDADE",
+                    color="TIPO_CLIENTE",
+                    text="QUANTIDADE",
+                    title=f"Chamados por Cliente / Filial ({filtro_tipo_graf})",
+                    labels={"CLIENTE": "Cliente / Filial", "QUANTIDADE": "Qtd. de O.S.", "TIPO_CLIENTE": "Modalidade"},
+                    color_discrete_map={"CONTRATO": "#1f77b4", "AVULSO": "#ff7f0e"}
+                )
+                fig_cliente.update_traces(textposition="outside")
+                fig_cliente.update_layout(xaxis_tickangle=-35)
+                st.plotly_chart(fig_cliente, use_container_width=True)
+            else:
+                st.info(f"Nenhum atendimento registrado para clientes do tipo **{filtro_tipo_graf}**.")
+
+            st.divider()
+
+            # --- 2. GRÁFICO DE PIZZA PERSONALIZADO (APENAS CLIENTES SELECIONADOS) ---
+            st.subheader("🥧 Comparativo em Pizza (Clientes Selecionados)")
+
+            clientes_com_os = sorted(resumo_de_atendimento[resumo_de_atendimento["CLIENTE"] != ""]["CLIENTE"].unique().tolist())
+
+            # Sugere por padrão os 5 clientes com mais chamados, mas você pode adicionar ou remover qualquer um
+            top_5_padrao = (
+                resumo_de_atendimento[resumo_de_atendimento["CLIENTE"] != ""]["CLIENTE"]
+                .value_counts()
+                .head(5)
+                .index.tolist()
+            )
+
+            clientes_pizza = st.multiselect(
+                "Escolha os clientes ou filiais que deseja comparar no gráfico de pizza:",
+                options=clientes_com_os,
+                default=top_5_padrao,
+                key="multiselect_pizza_clientes"
+            )
+
+            if clientes_pizza:
+                df_pizza = resumo_de_atendimento[resumo_de_atendimento["CLIENTE"].isin(clientes_pizza)]
+                contagem_pizza = df_pizza["CLIENTE"].value_counts().reset_index()
+                contagem_pizza.columns = ["CLIENTE", "QUANTIDADE"]
+
+                fig_pizza = px.pie(
+                    contagem_pizza,
+                    names="CLIENTE",
+                    values="QUANTIDADE",
+                    title="Proporção de Atendimentos entre os Clientes Escolhidos",
+                    hole=0.35  # Estilo rosca moderno (fácil de ler as porcentagens)
+                )
+                fig_pizza.update_traces(textinfo="percent+label+value")
+                st.plotly_chart(fig_pizza, use_container_width=True)
+            else:
+                st.info("Selecione pelo menos um cliente acima para montar o gráfico de pizza.")
+
     elif senha_digitada != "":
         st.error("❌ Senha incorreta.")
+
 
 
 # PARA RODAR CODIGO COLE ESSE COMANDO NO TERMINAL:  python -m streamlit run "c:/Users/Igor/OneDrive/Área de Trabalho/PYTHON/COD. RESUMO DE ATENDIMENTO/resumo deatendimento2/RESUMO DE ATENDIMENTO2.py"
