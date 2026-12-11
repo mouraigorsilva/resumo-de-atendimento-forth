@@ -22,6 +22,7 @@ def salvar_no_github(caminho_local, caminho_no_repo, mensagem_commit):
         "Accept": "application/vnd.github.v3+json"
     }
 
+
     sha = None
     resposta_get = requests.get(url, headers=headers)
     if resposta_get.status_code == 200:
