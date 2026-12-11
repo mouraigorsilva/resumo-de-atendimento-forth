@@ -1004,7 +1004,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
             st.markdown("**🔗 Link pronto para enviar ao técnico (clique no ícone de copiar no canto direito):**")
             st.code(link_final, language="text")
 
-               st.divider()
+            st.divider()
             # --- 1. GRÁFICO DE BARRAS (RANKING CONTRATO VS AVULSO) ---
             st.subheader("📊 Ranking de Atendimentos por Cliente / Filial")
 
