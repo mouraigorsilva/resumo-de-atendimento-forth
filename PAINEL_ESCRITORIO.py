@@ -237,4 +237,48 @@ with aba_cadastros:
             df_clientes,
             num_rows="dynamic",
             use_container_width=True,
+            key="editor_clientes",
+            column_config={
+                "TIPO": st.column_config.SelectboxColumn("TIPO", options=["CONTRATO", "AVULSO"], required=True)
+            }
+        )
+        if st.button("💾 Salvar Clientes", type="primary", use_container_width=True):
+            df_cli_edit["CLIENTE"] = df_cli_edit["CLIENTE"].astype(str).str.strip().str.upper()
+            df_cli_edit = df_cli_edit[df_cli_edit["CLIENTE"] != ""]
+            df_cli_edit.to_csv(caminho_clientes, index=False, sep=";", encoding="utf-8-sig")
+            salvar_no_github(caminho_clientes, "clientes.csv", "Atualiza cadastro de clientes pelo Painel Escritorio")
+            st.success("Clientes salvos e sincronizados!")
+            st.rerun()
+
+    with c2:
+        st.markdown("### ❄️ Equipamentos")
+        df_eq_edit = st.data_editor(
+            df_equipamentos,
+            num_rows="dynamic",
+            use_container_width=True,
+            key="editor_equipamentos"
+        )
+        if st.button("💾 Salvar Equipamentos", type="primary", use_container_width=True):
+            df_eq_edit["EQUIPAMENTO"] = df_eq_edit["EQUIPAMENTO"].astype(str).str.strip().str.upper()
+            df_eq_edit = df_eq_edit[df_eq_edit["EQUIPAMENTO"] != ""]
+            df_eq_edit.to_csv(caminho_equipamentos, index=False, sep=";", encoding="utf-8-sig")
+            salvar_no_github(caminho_equipamentos, "equipamentos.csv", "Atualiza equipamentos pelo Painel Escritorio")
+            st.success("Equipamentos salvos e sincronizados!")
+            st.rerun()
+
+    with c3:
+        st.markdown("### 🔩 Catálogo de Peças")
+        df_pecas_edit = st.data_editor(
+            df_pecas,
+            num_rows="dynamic",
+            use_container_width=True,
+            key="editor_pecas"
+        )
+        if st.button("💾 Salvar Peças", type="primary", use_container_width=True):
+            df_pecas_edit["PECA"] = df_pecas_edit["PECA"].astype(str).str.strip().str.upper()
+            df_pecas_edit = df_pecas_edit[df_pecas_edit["PECA"] != ""]
+            df_pecas_edit.to_csv(caminho_pecas, index=False, sep=";", encoding="utf-8-sig")
+            salvar_no_github(caminho_pecas, "pecas.csv", "Atualiza catalogo de pecas pelo Painel Escritorio")
+            st.success("Catálogo de peças salvo no GitHub!")
+            st.rerun()
 
