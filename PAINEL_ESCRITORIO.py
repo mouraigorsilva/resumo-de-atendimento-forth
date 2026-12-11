@@ -65,7 +65,7 @@ if not st.session_state["autenticado_escritorio"]:
 # --- CABEÇALHO DO PAINEL ---
 col_topo1, col_topo2 = st.columns([4, 1])
 with col_topo1:
-    st.title("❄️ FORTH REFRIGERAÇÃO — Gestão & Inteligência")
+    st.title("❄️ FORTH REFRIGERAÇÃO — Engenharia Gestão & Inteligência")
 with col_topo2:
     if st.button("🚪 Sair", use_container_width=True):
         st.session_state["autenticado_escritorio"] = False
