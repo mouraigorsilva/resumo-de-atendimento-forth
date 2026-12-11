@@ -497,13 +497,17 @@ with st.sidebar.expander("➕ Adicionar Novo Equipamento"):
 # 4. RESTANTE DOS CAMPOS TÉCNICOS
 problema = st.sidebar.text_area("PROBLEMA", value=prob_url, key=f"prob_{rf}")
 parecer_tecnico = st.sidebar.text_area("PARECER TÉCNICO", key=f"par_{rf}")
-# Carrega o catálogo de peças (pecas.csv)
+# Carrega o catálogo de peças (pecas.csv) aceitando tanto UTF-8 quanto Excel Windows (latin-1)
 caminho_pecas = Path(__file__).parent / "pecas.csv"
 if caminho_pecas.exists():
-    df_pecas_cat = pd.read_csv(caminho_pecas, sep=";", encoding="utf-8-sig").fillna("")
-    lista_pecas_cat = sorted(df_pecas_cat["PECA"].unique().tolist())
+    try:
+        df_pecas_cat = pd.read_csv(caminho_pecas, sep=";", encoding="utf-8-sig").fillna("")
+    except UnicodeDecodeError:
+        df_pecas_cat = pd.read_csv(caminho_pecas, sep=";", encoding="latin-1").fillna("")
+    lista_pecas_cat = sorted(df_pecas_cat["PECA"].astype(str).unique().tolist())
 else:
     lista_pecas_cat = []
+
 
 pecas_usadas_sel = st.sidebar.multiselect("PEÇAS USADAS (Selecione)", lista_pecas_cat, key=f"pu_sel_{rf}")
 pecas_usadas_obs = st.sidebar.text_input("Qtd. / Detalhe Peças Usadas (Opcional)", key=f"pu_obs_{rf}")
