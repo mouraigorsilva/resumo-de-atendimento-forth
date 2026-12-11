@@ -672,6 +672,9 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
         if resumo_de_atendimento.empty:
             st.info("Nenhum atendimento registrado ainda.")
         else:
+            
+            st.divider()
+            
             # Métricas rápidas no topo
             col1, col2, col3 = st.columns(3)
             col1.metric("Total de O.S.", len(resumo_de_atendimento))
@@ -679,7 +682,6 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
             col3.metric("Pendentes (NÃO / PARCIAL)", (resumo_de_atendimento["EQUIPAMENTO FUNCIONANDO?"] != "SIM").sum())
 
             st.divider()
-
                        
             # --- FILTROS E EXPORTAÇÃO DE RELATÓRIOS ---
             st.subheader("📊 Histórico e Exportação de Relatórios")
