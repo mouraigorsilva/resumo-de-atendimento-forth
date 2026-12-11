@@ -497,8 +497,22 @@ with st.sidebar.expander("➕ Adicionar Novo Equipamento"):
 # 4. RESTANTE DOS CAMPOS TÉCNICOS
 problema = st.sidebar.text_area("PROBLEMA", value=prob_url, key=f"prob_{rf}")
 parecer_tecnico = st.sidebar.text_area("PARECER TÉCNICO", key=f"par_{rf}")
-pecas_usadas = st.sidebar.text_area("PEÇAS USADAS", key=f"pu_{rf}")
-pecas_necessarias = st.sidebar.text_area("PEÇAS NECESSÁRIAS", key=f"pn_{rf}")
+# Carrega o catálogo de peças (pecas.csv)
+caminho_pecas = Path(__file__).parent / "pecas.csv"
+if caminho_pecas.exists():
+    df_pecas_cat = pd.read_csv(caminho_pecas, sep=";", encoding="utf-8-sig").fillna("")
+    lista_pecas_cat = sorted(df_pecas_cat["PECA"].unique().tolist())
+else:
+    lista_pecas_cat = []
+
+pecas_usadas_sel = st.sidebar.multiselect("PEÇAS USADAS (Selecione)", lista_pecas_cat, key=f"pu_sel_{rf}")
+pecas_usadas_obs = st.sidebar.text_input("Qtd. / Detalhe Peças Usadas (Opcional)", key=f"pu_obs_{rf}")
+pecas_usadas = ", ".join(pecas_usadas_sel) + (f" ({pecas_usadas_obs})" if pecas_usadas_obs else "")
+
+pecas_nec_sel = st.sidebar.multiselect("PEÇAS NECESSÁRIAS (Selecione)", lista_pecas_cat, key=f"pn_sel_{rf}")
+pecas_nec_obs = st.sidebar.text_input("Qtd. / Detalhe Peças Necessárias (Opcional)", key=f"pn_obs_{rf}")
+pecas_necessarias = ", ".join(pecas_nec_sel) + (f" ({pecas_nec_obs})" if pecas_nec_obs else "")
+
 funcionando = st.sidebar.selectbox("EQUIPAMENTO FUNCIONANDO?", ["SIM", "NÃO", "PARCIALMENTE"], key=f"func_{rf}")
 tecnico_responsavel = st.sidebar.selectbox("TÉCNICO RESPONSÁVEL", ["", "ALEXANDRE", "CAROLINA", "IGOR", "MOISÉS", "WALLACE"], key=f"tec_{rf}")
 
