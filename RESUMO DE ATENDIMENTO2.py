@@ -764,6 +764,55 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
 
             st.divider()
 
+            st.subheader("📲 Gerar Link de Chamado para Técnico (WhatsApp)")
+
+            # Calcula o próximo número de O.S. disponível como sugestão
+            if not resumo_de_atendimento.empty and "O.S. NUMERO" in resumo_de_atendimento.columns:
+                nums = pd.to_numeric(resumo_de_atendimento["O.S. NUMERO"], errors="coerce").dropna()
+                prox_os_link = int(nums.max()) + 1 if not nums.empty else 1
+            else:
+                prox_os_link = 1
+
+            col_l1, col_l2, col_l3 = st.columns([1, 2, 2])
+            link_os = col_l1.number_input("Nº da O.S.", min_value=1, value=prox_os_link, step=1, key="link_os")
+            link_cliente = col_l2.selectbox("Cliente do Chamado", [""] + lista_clientes, key="link_cli")
+
+            # Busca contato automático ao escolher o cliente
+            contato_sugerido = ""
+            if link_cliente:
+                f_cont = df_clientes.loc[df_clientes["CLIENTE"] == link_cliente, "CONTATO"]
+                if not f_cont.empty:
+                    contato_sugerido = str(f_cont.values[0])
+
+            link_contato = col_l3.text_input("Contato", value=contato_sugerido, key=f"link_cont_{link_cliente}")
+
+            col_l4, col_l5, col_l6 = st.columns([1, 1, 2])
+            link_data_ab = col_l4.date_input("Data de Abertura", format="DD/MM/YYYY", key="link_dab")
+            link_hora_ab = col_l5.time_input("Hora de Abertura", value="now", key="link_hab")
+            link_equipamento = col_l6.selectbox("Equipamento", [""] + lista_equipamentos, key="link_eq")
+
+            link_problema = st.text_area("Problema Relatado pelo Cliente", key="link_prob")
+
+            url_base_app = "https://resumo-de-atendimento-forth-refrigeracao.streamlit.app"
+
+            parametros_url = {
+                "os": str(int(link_os)),
+                "cli": link_cliente,
+                "cont": link_contato,
+                "dab": link_data_ab.strftime("%Y-%m-%d"),
+                "hab": link_hora_ab.strftime("%H:%M") if link_hora_ab else "",
+                "eq": link_equipamento,
+                "prob": link_problema
+            }
+            parametros_limpos = {k: v for k, v in parametros_url.items() if v}
+            query_string = urllib.parse.urlencode(parametros_limpos)
+            link_final = f"{url_base_app}/?{query_string}"
+
+            st.markdown("**🔗 Link pronto para enviar ao técnico (clique no ícone de copiar no canto direito):**")
+            st.code(link_final, language="text")
+
+            st.divider()
+
             # --- CONSULTAR, EDITAR E GERAR PDF DE O.S. ANTERIOR ---
             # Inverte a tabela para mostrar sempre a última O.S. primeiro (estilo e-mail)
             df_os_recentes = resumo_de_atendimento.iloc[::-1]
@@ -957,54 +1006,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                 exibir_previa_pdf(pdf_antigo, titulo=f"👁️ Pré-visualizar O.S. {dados_ed['O.S. NUMERO']}", aberto=False, chave=f"pdf_edicao_{dados_ed['O.S. NUMERO']}")
 
             st.divider()
-            st.subheader("📲 Gerar Link de Chamado para Técnico (WhatsApp)")
-
-            # Calcula o próximo número de O.S. disponível como sugestão
-            if not resumo_de_atendimento.empty and "O.S. NUMERO" in resumo_de_atendimento.columns:
-                nums = pd.to_numeric(resumo_de_atendimento["O.S. NUMERO"], errors="coerce").dropna()
-                prox_os_link = int(nums.max()) + 1 if not nums.empty else 1
-            else:
-                prox_os_link = 1
-
-            col_l1, col_l2, col_l3 = st.columns([1, 2, 2])
-            link_os = col_l1.number_input("Nº da O.S.", min_value=1, value=prox_os_link, step=1, key="link_os")
-            link_cliente = col_l2.selectbox("Cliente do Chamado", [""] + lista_clientes, key="link_cli")
-
-            # Busca contato automático ao escolher o cliente
-            contato_sugerido = ""
-            if link_cliente:
-                f_cont = df_clientes.loc[df_clientes["CLIENTE"] == link_cliente, "CONTATO"]
-                if not f_cont.empty:
-                    contato_sugerido = str(f_cont.values[0])
-
-            link_contato = col_l3.text_input("Contato", value=contato_sugerido, key=f"link_cont_{link_cliente}")
-
-            col_l4, col_l5, col_l6 = st.columns([1, 1, 2])
-            link_data_ab = col_l4.date_input("Data de Abertura", format="DD/MM/YYYY", key="link_dab")
-            link_hora_ab = col_l5.time_input("Hora de Abertura", value="now", key="link_hab")
-            link_equipamento = col_l6.selectbox("Equipamento", [""] + lista_equipamentos, key="link_eq")
-
-            link_problema = st.text_area("Problema Relatado pelo Cliente", key="link_prob")
-
-            url_base_app = "https://resumo-de-atendimento-forth-refrigeracao.streamlit.app"
-
-            parametros_url = {
-                "os": str(int(link_os)),
-                "cli": link_cliente,
-                "cont": link_contato,
-                "dab": link_data_ab.strftime("%Y-%m-%d"),
-                "hab": link_hora_ab.strftime("%H:%M") if link_hora_ab else "",
-                "eq": link_equipamento,
-                "prob": link_problema
-            }
-            parametros_limpos = {k: v for k, v in parametros_url.items() if v}
-            query_string = urllib.parse.urlencode(parametros_limpos)
-            link_final = f"{url_base_app}/?{query_string}"
-
-            st.markdown("**🔗 Link pronto para enviar ao técnico (clique no ícone de copiar no canto direito):**")
-            st.code(link_final, language="text")
-
-            st.divider()
+           
             # --- 1. GRÁFICO DE BARRAS (RANKING CONTRATO VS AVULSO) ---
             st.subheader("📊 Ranking de Atendimentos por Cliente / Filial")
 
