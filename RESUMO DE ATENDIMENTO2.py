@@ -680,19 +680,52 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
 
             st.divider()
 
-            # Gráfico de barras por cliente
-            df_cliente = resumo_de_atendimento[resumo_de_atendimento["CLIENTE"] != ""]["CLIENTE"].value_counts().reset_index()
-            df_cliente.columns = ["CLIENTE", "QUANTIDADE"]
+                       # Gráfico de barras por cliente / filial com filtro Contrato vs. Avulso
+            st.subheader("📊 Ranking de Atendimentos por Cliente / Filial")
 
-            fig_cliente = px.bar(
-                df_cliente,
-                x="CLIENTE",
-                y="QUANTIDADE",
-                title="Chamados por Cliente",
-                text_auto=True,
-                color="CLIENTE"
+            # Garante que df_clientes tenha a coluna TIPO mesmo se houver linhas vazias
+            if "TIPO" not in df_clientes.columns:
+                df_clientes["TIPO"] = "AVULSO"
+            df_clientes["TIPO"] = df_clientes["TIPO"].replace("", "AVULSO")
+
+            # Cruza as O.S. com o cadastro de clientes para identificar Contrato x Avulso
+            mapa_tipo = dict(zip(df_clientes["CLIENTE"], df_clientes["TIPO"]))
+            df_grafico = resumo_de_atendimento[resumo_de_atendimento["CLIENTE"] != ""].copy()
+            df_grafico["TIPO_CLIENTE"] = df_grafico["CLIENTE"].map(mapa_tipo).fillna("AVULSO")
+
+            filtro_tipo_graf = st.radio(
+                "Filtrar visualização do gráfico por:",
+                ["TODOS", "CONTRATO", "AVULSO"],
+                horizontal=True,
+                key="filtro_tipo_grafico"
             )
-            st.plotly_chart(fig_cliente, use_container_width=True)
+
+            if filtro_tipo_graf != "TODOS":
+                df_grafico = df_grafico[df_grafico["TIPO_CLIENTE"] == filtro_tipo_graf]
+
+            if not df_grafico.empty:
+                df_cliente = (
+                    df_grafico.groupby(["CLIENTE", "TIPO_CLIENTE"])
+                    .size()
+                    .reset_index(name="QUANTIDADE")
+                    .sort_values(by="QUANTIDADE", ascending=False)
+                )
+
+                fig_cliente = px.bar(
+                    df_cliente,
+                    x="CLIENTE",
+                    y="QUANTIDADE",
+                    color="TIPO_CLIENTE",
+                    text="QUANTIDADE",
+                    title=f"Chamados por Cliente / Filial ({filtro_tipo_graf})",
+                    labels={"CLIENTE": "Cliente / Filial", "QUANTIDADE": "Qtd. de O.S.", "TIPO_CLIENTE": "Modalidade"},
+                    color_discrete_map={"CONTRATO": "#1f77b4", "AVULSO": "#ff7f0e"}
+                )
+                fig_cliente.update_traces(textposition="outside")
+                fig_cliente.update_layout(xaxis_tickangle=-35)
+                st.plotly_chart(fig_cliente, use_container_width=True)
+            else:
+                st.info(f"Nenhum atendimento registrado para clientes do tipo **{filtro_tipo_graf}**.")
 
             st.divider()
 
