@@ -134,5 +134,6 @@ RACK  DE RESFRIADOS : COMPRESSOR INOPERANTE :
 TÚNEL 01 : BAIXO NÉVEL DE ÓLEO NO CÁRTER DO COMPRESSOR,  
 CONTAINER DE CONGELAÇÃO : BAIXO RENDIMENTO.";"C. CONGELADOS U.C.03 : Rearme do DELTA PII, realizado procedimento para retornar o óleo do cárter do compressor e ajuste na carga de gás refrigerante no sistema.
 RACK  DE RESFRIADOS : Relé de excesso de partida avariado. feito manobra para manter o compressor operante.
-TÚNEL 01 : BAIXO NÉVEL DE ÓLEO NO CÁRTER DO COMPRESSOR,  
-CONTAINER DE CONGELAÇÃO : BAIXO RENDIMENTO.";;;SIM;IGOR;
+TÚNEL 01 : Realizado procedimento para retornar o óleo do cárter do compressor e reconfigurado controlador tc 900 no parametro F08 de 300 para 240.
+CONTAINER DE CONGELAÇÃO : Reconfigurado o controlador da VEE e ajuste na carga de gás refrigerante do sistema.";"02 Pç. BOTIJAS DE GÁS REFRIGERANTE R404A
+";01 Pç. RELÉ TEMPORIZADOR DE 01MIN 220VAC.;SIM;IGOR;
