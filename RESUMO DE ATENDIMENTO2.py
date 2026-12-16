@@ -814,7 +814,8 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
             st.code(link_final, language="text")
 
             st.divider()
-
+            
+            st.subheader("Editor de Ordem de Serviço")
             # --- CONSULTAR, EDITAR E GERAR PDF DE O.S. ANTERIOR ---
             # Inverte a tabela para mostrar sempre a última O.S. primeiro (estilo e-mail)
             df_os_recentes = resumo_de_atendimento.iloc[::-1]
