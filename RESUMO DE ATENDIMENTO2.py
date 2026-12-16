@@ -830,13 +830,36 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                 key="select_editar_os"
             )
 
-            if os_para_editar:
+                       if os_para_editar:
                 pos_lista = opcoes_os.index(os_para_editar)
                 idx_ed = df_os_recentes.index[pos_lista]
                 dados_ed = resumo_de_atendimento.loc[idx_ed].fillna("")
                 pasta_fotos = Path(__file__).parent / "fotos_os"
+                os_num_atual = dados_ed["O.S. NUMERO"]
 
-                # --- ASSISTENTE DE PADRONIZAÇÃO DE PEÇAS (RASCUNHO -> OFICIAL) ---
+                # --- PARTE 1: DADOS GERAIS, PROBLEMA E PARECER TÉCNICO ---
+                col_e1, col_e2 = st.columns(2)
+                ed_cliente = col_e1.text_input("Cliente", value=str(dados_ed["CLIENTE"]), key=f"ed_cli_{os_num_atual}")
+                ed_contato = col_e2.text_input("Contato", value=str(dados_ed["CONTATO"]), key=f"ed_cont_{os_num_atual}")
+
+                col_e3, col_e4, col_e5 = st.columns(3)
+                ed_data_ab = col_e3.text_input("Data Abertura", value=str(dados_ed["DATA DE ABERTURA"]), key=f"ed_dab_{os_num_atual}")
+                ed_data_at = col_e4.text_input("Data Atendimento", value=str(dados_ed["DATA DE ATENDIMENTO"]), key=f"ed_dat_{os_num_atual}")
+                ed_equipamento = col_e5.text_input("Equipamento", value=str(dados_ed["EQUIPAMENTO"]), key=f"ed_eq_{os_num_atual}")
+
+                col_e6, col_e7, col_e8, col_e9 = st.columns(4)
+                ed_hora_in = col_e6.text_input("Hora Entrada", value=str(dados_ed["HORA DE ENTRADA"]), key=f"ed_hin_{os_num_atual}")
+                ed_hora_out = col_e7.text_input("Hora Saída", value=str(dados_ed["HORA DE SAÍDA"]), key=f"ed_hout_{os_num_atual}")
+                
+                opcoes_func = ["SIM", "NÃO", "PARCIALMENTE"]
+                idx_func = opcoes_func.index(str(dados_ed["EQUIPAMENTO FUNCIONANDO?"])) if str(dados_ed["EQUIPAMENTO FUNCIONANDO?"]) in opcoes_func else 0
+                ed_func = col_e8.selectbox("Funcionando?", opcoes_func, index=idx_func, key=f"ed_func_{os_num_atual}")
+                ed_tecnico = col_e9.text_input("Técnico", value=str(dados_ed["TECNICO"]), key=f"ed_tec_{os_num_atual}")
+
+                ed_problema = st.text_area("Problema Relatado", value=str(dados_ed["PROBLEMA"]), key=f"ed_prob_{os_num_atual}")
+                ed_parecer = st.text_area("Parecer Técnico", value=str(dados_ed["PARECER TECNICO"]), key=f"ed_par_{os_num_atual}")
+
+                # --- MEIO: ASSISTENTE DE PADRONIZAÇÃO DE PEÇAS (ENTRE PARECER E PEÇAS USADAS) ---
                 caminho_pecas = Path(__file__).parent / "pecas.csv"
                 if caminho_pecas.exists():
                     try:
@@ -848,7 +871,6 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                 else:
                     lista_pecas_cat = []
 
-                os_num_atual = dados_ed["O.S. NUMERO"]
                 if f"ed_pu_txt_{os_num_atual}" not in st.session_state:
                     st.session_state[f"ed_pu_txt_{os_num_atual}"] = str(dados_ed["PECAS USADAS"])
                 if f"ed_pn_txt_{os_num_atual}" not in st.session_state:
@@ -873,27 +895,8 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                             st.session_state[chave_alvo] = (texto_atual + "\n" + linha_formatada).strip()
                             st.rerun()
 
-                with st.form(key=f"form_edicao_{dados_ed['O.S. NUMERO']}"):
-                    col_e1, col_e2 = st.columns(2)
-                    ed_cliente = col_e1.text_input("Cliente", value=str(dados_ed["CLIENTE"]))
-                    ed_contato = col_e2.text_input("Contato", value=str(dados_ed["CONTATO"]))
-
-                    col_e3, col_e4, col_e5 = st.columns(3)
-                    ed_data_ab = col_e3.text_input("Data Abertura", value=str(dados_ed["DATA DE ABERTURA"]))
-                    ed_data_at = col_e4.text_input("Data Atendimento", value=str(dados_ed["DATA DE ATENDIMENTO"]))
-                    ed_equipamento = col_e5.text_input("Equipamento", value=str(dados_ed["EQUIPAMENTO"]))
-
-                    col_e6, col_e7, col_e8, col_e9 = st.columns(4)
-                    ed_hora_in = col_e6.text_input("Hora Entrada", value=str(dados_ed["HORA DE ENTRADA"]))
-                    ed_hora_out = col_e7.text_input("Hora Saída", value=str(dados_ed["HORA DE SAÍDA"]))
-                    
-                    opcoes_func = ["SIM", "NÃO", "PARCIALMENTE"]
-                    idx_func = opcoes_func.index(str(dados_ed["EQUIPAMENTO FUNCIONANDO?"])) if str(dados_ed["EQUIPAMENTO FUNCIONANDO?"]) in opcoes_func else 0
-                    ed_func = col_e8.selectbox("Funcionando?", opcoes_func, index=idx_func)
-                    ed_tecnico = col_e9.text_input("Técnico", value=str(dados_ed["TECNICO"]))
-
-                    ed_problema = st.text_area("Problema Relatado", value=str(dados_ed["PROBLEMA"]))
-                    ed_parecer = st.text_area("Parecer Técnico", value=str(dados_ed["PARECER TECNICO"]))
+                # --- PARTE 2: PEÇAS, FOTOS E BOTÃO DE SALVAR ---
+                with st.form(key=f"form_edicao_{os_num_atual}"):
                     ed_pecas_usadas = st.text_area("Peças Usadas", key=f"ed_pu_txt_{os_num_atual}")
                     ed_pecas_nec = st.text_area("Peças Necessárias", key=f"ed_pn_txt_{os_num_atual}")
 
