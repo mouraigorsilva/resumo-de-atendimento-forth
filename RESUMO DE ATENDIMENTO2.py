@@ -830,12 +830,48 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                 key="select_editar_os"
             )
 
-            if os_para_editar:
+                       if os_para_editar:
                 pos_lista = opcoes_os.index(os_para_editar)
                 idx_ed = df_os_recentes.index[pos_lista]
                 dados_ed = resumo_de_atendimento.loc[idx_ed].fillna("")
                 pasta_fotos = Path(__file__).parent / "fotos_os"
 
+                # --- ASSISTENTE DE PADRONIZAÇÃO DE PEÇAS (RASCUNHO -> OFICIAL) ---
+                caminho_pecas = Path(__file__).parent / "pecas.csv"
+                if caminho_pecas.exists():
+                    try:
+                        df_pecas_cat = pd.read_csv(caminho_pecas, sep=None, engine="python", encoding="utf-8-sig").fillna("")
+                    except UnicodeDecodeError:
+                        df_pecas_cat = pd.read_csv(caminho_pecas, sep=None, engine="python", encoding="latin-1").fillna("")
+                    col_pecas = df_pecas_cat.iloc[:, 0].astype(str).str.strip()
+                    lista_pecas_cat = sorted([p for p in col_pecas.unique().tolist() if p and p.upper() not in ("PECA", "PEÇA")])
+                else:
+                    lista_pecas_cat = []
+
+                os_num_atual = dados_ed["O.S. NUMERO"]
+                if f"ed_pu_txt_{os_num_atual}" not in st.session_state:
+                    st.session_state[f"ed_pu_txt_{os_num_atual}"] = str(dados_ed["PECAS USADAS"])
+                if f"ed_pn_txt_{os_num_atual}" not in st.session_state:
+                    st.session_state[f"ed_pn_txt_{os_num_atual}"] = str(dados_ed["PECAS NECESSARIAS"])
+
+                with st.expander("🔩 Padronizar Peças do Catálogo (Formatar Rascunho para PDF Oficial)", expanded=False):
+                    c_p1, c_p2, c_p3, c_p4 = st.columns([1.2, 1, 1, 2.5])
+                    destino_peca = c_p1.selectbox("Inserir em:", ["PEÇAS USADAS", "PEÇAS NECESSÁRIAS"], key=f"dest_p_{os_num_atual}")
+                    qtd_ed_p = c_p2.number_input("Qtd", min_value=1, value=1, step=1, key=f"qtd_p_{os_num_atual}")
+                    un_ed_p = c_p3.selectbox("Unid.", ["PÇ", "UN", "MT", "KG", "LT", "CX", "JG"], key=f"un_p_{os_num_atual}")
+                    peca_ed_sel = c_p4.selectbox("Peça do Catálogo", [""] + lista_pecas_cat, key=f"sel_p_{os_num_atual}")
+
+                    c_p5, c_p6 = st.columns([3, 1])
+                    comp_ed_p = c_p5.text_input("Detalhe / Medida (ex: DE 5HP, 1/2)", key=f"comp_p_{os_num_atual}").strip().upper()
+                    limpar_antes = c_p6.checkbox("Substituir rascunho", value=False, key=f"sub_p_{os_num_atual}")
+
+                    if st.button("➕ Inserir Peça Formatada na O.S.", key=f"btn_add_p_{os_num_atual}"):
+                        if peca_ed_sel:
+                            linha_formatada = f"{qtd_ed_p:02d} {un_ed_p} {peca_ed_sel}" + (f" {comp_ed_p}" if comp_ed_p else "")
+                            chave_alvo = f"ed_pu_txt_{os_num_atual}" if destino_peca == "PEÇAS USADAS" else f"ed_pn_txt_{os_num_atual}"
+                            texto_atual = "" if limpar_antes else st.session_state[chave_alvo].strip()
+                            st.session_state[chave_alvo] = (texto_atual + "\n" + linha_formatada).strip()
+                            st.rerun()
 
                 with st.form(key=f"form_edicao_{dados_ed['O.S. NUMERO']}"):
                     col_e1, col_e2 = st.columns(2)
