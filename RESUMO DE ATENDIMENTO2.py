@@ -497,25 +497,75 @@ with st.sidebar.expander("➕ Adicionar Novo Equipamento"):
 # 4. RESTANTE DOS CAMPOS TÉCNICOS
 problema = st.sidebar.text_area("PROBLEMA", value=prob_url, key=f"prob_{rf}")
 parecer_tecnico = st.sidebar.text_area("PARECER TÉCNICO", key=f"par_{rf}")
-# Carrega o catálogo de peças (pecas.csv) aceitando tanto UTF-8 quanto Excel Windows (latin-1)
+# Carrega o catálogo de peças (pecas.csv) de forma blindada
 caminho_pecas = Path(__file__).parent / "pecas.csv"
 if caminho_pecas.exists():
     try:
-        df_pecas_cat = pd.read_csv(caminho_pecas, sep=";", encoding="utf-8-sig").fillna("")
+        df_pecas_cat = pd.read_csv(caminho_pecas, sep=None, engine="python", encoding="utf-8-sig").fillna("")
     except UnicodeDecodeError:
-        df_pecas_cat = pd.read_csv(caminho_pecas, sep=";", encoding="latin-1").fillna("")
-    lista_pecas_cat = sorted(df_pecas_cat["PECA"].astype(str).unique().tolist())
+        df_pecas_cat = pd.read_csv(caminho_pecas, sep=None, engine="python", encoding="latin-1").fillna("")
+    col_pecas = df_pecas_cat.iloc[:, 0].astype(str).str.strip()
+    lista_pecas_cat = sorted([p for p in col_pecas.unique().tolist() if p and p.upper() not in ("PECA", "PEÇA")])
 else:
     lista_pecas_cat = []
 
+unidades_medida = ["PÇ", "UN", "MT", "KG", "LT", "CX", "JG"]
 
-pecas_usadas_sel = st.sidebar.multiselect("PEÇAS USADAS (Selecione)", lista_pecas_cat, key=f"pu_sel_{rf}")
-pecas_usadas_obs = st.sidebar.text_input("Qtd. / Detalhe Peças Usadas (Opcional)", key=f"pu_obs_{rf}")
-pecas_usadas = ", ".join(pecas_usadas_sel) + (f" ({pecas_usadas_obs})" if pecas_usadas_obs else "")
+# --- PEÇAS USADAS (FORMATO: 01 PÇ NOME DA PEÇA COMPLEMENTO) ---
+st.sidebar.markdown("**🔩 PEÇAS USADAS**")
+if "qtd_linhas_pu" not in st.session_state:
+    st.session_state.qtd_linhas_pu = 1
 
-pecas_nec_sel = st.sidebar.multiselect("PEÇAS NECESSÁRIAS (Selecione)", lista_pecas_cat, key=f"pn_sel_{rf}")
-pecas_nec_obs = st.sidebar.text_input("Qtd. / Detalhe Peças Necessárias (Opcional)", key=f"pn_obs_{rf}")
-pecas_necessarias = ", ".join(pecas_nec_sel) + (f" ({pecas_nec_obs})" if pecas_nec_obs else "")
+linhas_pu = []
+for i in range(st.session_state.qtd_linhas_pu):
+    c_qtd, c_un = st.sidebar.columns([1, 1])
+    qtd = c_qtd.number_input("Qtd", min_value=1, value=1, step=1, key=f"pu_qtd_{i}_{rf}")
+    un = c_un.selectbox("Unid.", unidades_medida, key=f"pu_un_{i}_{rf}")
+    peca = st.sidebar.selectbox(f"Peça Usada {i+1}", [""] + lista_pecas_cat, key=f"pu_peca_{i}_{rf}")
+    comp = st.sidebar.text_input("Detalhe/Medida (ex: 5HP, 1/2)", key=f"pu_comp_{i}_{rf}").strip().upper()
+    if peca:
+        texto_linha = f"{qtd:02d} {un} {peca}" + (f" {comp}" if comp else "")
+        linhas_pu.append(texto_linha)
+
+b_pu1, b_pu2 = st.sidebar.columns(2)
+if b_pu1.button("➕ Mais Peça Usada", use_container_width=True):
+    st.session_state.qtd_linhas_pu += 1
+    st.rerun()
+if st.session_state.qtd_linhas_pu > 1:
+    if b_pu2.button("➖ Remover Usada", use_container_width=True):
+        st.session_state.qtd_linhas_pu -= 1
+        st.rerun()
+
+# Junta com quebra de linha (\n) para sair exatamente 1 item por linha no PDF
+pecas_usadas = "\n".join(linhas_pu)
+
+# --- PEÇAS NECESSÁRIAS (FORMATO: 01 PÇ NOME DA PEÇA COMPLEMENTO) ---
+st.sidebar.markdown("**🛒 PEÇAS NECESSÁRIAS**")
+if "qtd_linhas_pn" not in st.session_state:
+    st.session_state.qtd_linhas_pn = 1
+
+linhas_pn = []
+for i in range(st.session_state.qtd_linhas_pn):
+    c_qtd_n, c_un_n = st.sidebar.columns([1, 1])
+    qtd_n = c_qtd_n.number_input("Qtd", min_value=1, value=1, step=1, key=f"pn_qtd_{i}_{rf}")
+    un_n = c_un_n.selectbox("Unid.", unidades_medida, key=f"pn_un_{i}_{rf}")
+    peca_n = st.sidebar.selectbox(f"Peça Necessária {i+1}", [""] + lista_pecas_cat, key=f"pn_peca_{i}_{rf}")
+    comp_n = st.sidebar.text_input("Detalhe/Medida (ex: 5HP, 1/2)", key=f"pn_comp_{i}_{rf}").strip().upper()
+    if peca_n:
+        texto_linha_n = f"{qtd_n:02d} {un_n} {peca_n}" + (f" {comp_n}" if comp_n else "")
+        linhas_pn.append(texto_linha_n)
+
+b_pn1, b_pn2 = st.sidebar.columns(2)
+if b_pn1.button("➕ Mais Peça Nec.", use_container_width=True):
+    st.session_state.qtd_linhas_pn += 1
+    st.rerun()
+if st.session_state.qtd_linhas_pn > 1:
+    if b_pn2.button("➖ Remover Nec.", use_container_width=True):
+        st.session_state.qtd_linhas_pn -= 1
+        st.rerun()
+
+pecas_necessarias = "\n".join(linhas_pn)
+
 
 funcionando = st.sidebar.selectbox("EQUIPAMENTO FUNCIONANDO?", ["SIM", "NÃO", "PARCIALMENTE"], key=f"func_{rf}")
 tecnico_responsavel = st.sidebar.selectbox("TÉCNICO RESPONSÁVEL", ["", "ALEXANDRE", "CAROLINA", "IGOR", "MOISÉS", "WALLACE"], key=f"tec_{rf}")
