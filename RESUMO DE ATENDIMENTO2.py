@@ -830,7 +830,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                 key="select_editar_os"
             )
 
-                       if os_para_editar:
+            if os_para_editar:
                 pos_lista = opcoes_os.index(os_para_editar)
                 idx_ed = df_os_recentes.index[pos_lista]
                 dados_ed = resumo_de_atendimento.loc[idx_ed].fillna("")
