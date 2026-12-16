@@ -894,8 +894,9 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
 
                     ed_problema = st.text_area("Problema Relatado", value=str(dados_ed["PROBLEMA"]))
                     ed_parecer = st.text_area("Parecer Técnico", value=str(dados_ed["PARECER TECNICO"]))
-                    ed_pecas_usadas = st.text_area("Peças Usadas", value=str(dados_ed["PECAS USADAS"]))
-                    ed_pecas_nec = st.text_area("Peças Necessárias", value=str(dados_ed["PECAS NECESSARIAS"]))
+                    ed_pecas_usadas = st.text_area("Peças Usadas", key=f"ed_pu_txt_{os_num_atual}")
+                    ed_pecas_nec = st.text_area("Peças Necessárias", key=f"ed_pn_txt_{os_num_atual}")
+
 
                     # Mostra as fotos já anexadas com prévia visual e opção de exclusão
                     fotos_atuais_str = str(dados_ed.get("FOTOS", "")).strip()
