@@ -142,11 +142,6 @@ CONTAINER DE CONGELAÇÃO : Reconfigurado o controlador da VEE e ajuste na carga
 Informo que o sistema onde esse compressor opera se estende a outros ambiente como a câmara de resfriados que durante a visita sua temperatura interna era 4°C.";Não;"01 PÇ. COMPRESSOR HERMÉTICO DANFOSS MT 64 220V TRIFASICO, 
 01 PÇ. FILTRO SECADOR DE ROSCA 1/2 DML 164.
 01 LT. ÓLEO 160P PARA GÁS R22.";PARCIALMENTE;WALLACE;OS_38_foto1.jpg, OS_38_foto2.jpg, OS_38_foto3.jpg
-40;SPK SÃO MATEUS;MAYCON / JAIR;16/12/2026;16/12/2026;13:00;13:55;BALCÃO ILHA DE CONGELADOS, BALCÃO ILHA DE CONGELADOS;BAIXO RENDIMENTO;"ilha 12 : controlador travando na temperatura e sem conseguir entrar nos parâmetros 
-
-Foi realizado a substituição do mesmo 
-
-Ilha 15: mercadorias estar tampando a saída de ar do condensador
-Assim não havendo uma respiração adequada para a ilha 
-
-Recomendado afastar  a mercadoria no mínimo 15 cm da saída de ar ";CONTROLADOR MT512;NÃO;SIM;WALLACE;OS_40_foto1.jpg
+40;SPK SÃO MATEUS;MAYCON / JAIR;16/12/2026;16/12/2026;13:00;13:55;BALCÃO ILHA DE CONGELADOS 12, BALCÃO ILHA DE CONGELADOS 15;BAIXO RENDIMENTO;"Ilha 12: O controlador apresentava travamento na leitura de temperatura e bloqueio no acesso aos parâmetros. Foi realizada a substituição do componente.
+Ilha 15: Constatou-se que mercadorias estavam obstruindo a saída de ar do condensador, prejudicando a troca térmica adequada do equipamento. Recomendou-se o afastamento das mercadorias em, no mínimo, 15 cm da saída de ar.
+";01 PÇ CONTROLADOR RESFRIADOS MT512E 2HP, FULL GAUGE;NÃO;SIM;WALLACE;OS_40_foto1.jpg
