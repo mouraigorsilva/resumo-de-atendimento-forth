@@ -536,9 +536,12 @@ if data_ab_url:
     except ValueError:
         data_ab_inicial = "today"
 
-data_abertura = st.sidebar.date_input("DATA DE ABERTURA", value=data_ab_inicial, format="DD/MM/YYYY", key=f"dab_{rf}")
-if hora_ab_url:
-    st.sidebar.caption(f"🕒 Chamado aberto às **{hora_ab_url}**")
+data_abertura = datetime.now().date()
+if data_ab_url:
+    try:
+        data_abertura = datetime.strptime(data_ab_url, "%Y-%m-%d").date()
+    except ValueError:
+        pass
 
 data_atendimento = st.sidebar.date_input("DATA DE ATENDIMENTO", format="DD/MM/YYYY", key=f"dat_{rf}")
 hora_entrada = st.sidebar.time_input("HORA DE ENTRADA", value="now", key=f"hin_{rf}")
