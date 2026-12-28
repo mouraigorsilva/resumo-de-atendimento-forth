@@ -122,7 +122,7 @@ def gerar_pdf_os(dados_os, pasta_fotos):
 
     pdf = FPDF()
     pdf.add_page()
-    pdf.set_auto_page_break(auto=False)  # Trava em 1 única página sem quebra automática
+    pdf.set_auto_page_break(auto=False)  # Evita quebra automática indesejada
 
     # --- CABEÇALHO COM LOGO ---
     caminho_logo = Path(__file__).parent / "logo2.jpeg"
@@ -177,46 +177,10 @@ def gerar_pdf_os(dados_os, pasta_fotos):
         pdf.multi_cell(0, 5, conteudo, border=1)
         pdf.ln(2)
 
-    # 1. PRIMEIRO: Anexar Fotos (se existirem) logo abaixo dos relatórios
-    fotos_str = str(dados_os.get("FOTOS", "")).strip()
-    lista_fotos = [f.strip() for f in fotos_str.split(",") if f.strip() and f.strip().lower() != "nan"]
-    caminhos_validos = [pasta_fotos / nome for nome in lista_fotos if (pasta_fotos / nome).exists()]
-
-    if caminhos_validos:
-        pdf.ln(2)
-        pdf.set_font("Helvetica", "B", 9)
-        pdf.set_fill_color(230, 230, 230)
-        pdf.cell(0, 6, " REGISTRO FOTOGRÁFICO DO ATENDIMENTO", ln=True, fill=True)
-        pdf.ln(3)
-
-        y_inicio_fotos = pdf.get_y()
-        # Aproveita todo o espaço vertical livre até a linha das assinaturas (Y = 265)
-        espaco_disponivel = max(45, 265 - y_inicio_fotos)
-
-        # Se tiver até 4 fotos, usa 2 colunas (fotos bem maiores). Se tiver 5 ou 6, usa 3 colunas.
-        num_colunas = 2 if len(caminhos_validos) <= 4 else 3
-        espaco_x = 6
-        largura_total_util = 190  # De X=10 até X=200
-        largura_foto = (largura_total_util - (num_colunas - 1) * espaco_x) / num_colunas
-
-        num_linhas = 2 if len(caminhos_validos) > num_colunas else 1
-        h_atual = (espaco_disponivel - (num_linhas - 1) * 4) / num_linhas
-
-        for idx, caminho_img in enumerate(caminhos_validos[:6]):
-            coluna = idx % num_colunas
-            linha = idx // num_colunas
-
-            pos_x = 10 + coluna * (largura_foto + espaco_x)
-            pos_y = y_inicio_fotos + linha * (h_atual + 4)
-
-            pdf.image(str(caminho_img), x=pos_x, y=pos_y, w=largura_foto, h=h_atual, keep_aspect_ratio=True)
-
-
-    # 2. POR ÚLTIMO: Bloco de Assinaturas fixo no final da página (Y = 278mm)
+    # 1. PRIMEIRO: Bloco de Assinaturas fixo no final da 1ª página (Y = 278mm)
     pdf.set_y(278)
     y_assinatura = pdf.get_y()
 
-    # Busca e estampa as assinaturas digitais (se existirem) logo acima das linhas
     num_os_limpo = str(dados_os.get("O.S. NUMERO", "")).replace(".0", "").strip()
     caminho_ass_tec = Path(pasta_fotos) / f"OS_{num_os_limpo}_ass_tecnico.png"
     caminho_ass_cli = Path(pasta_fotos) / f"OS_{num_os_limpo}_ass_cliente.png"
@@ -239,8 +203,54 @@ def gerar_pdf_os(dados_os, pasta_fotos):
     pdf.cell(95, 5, "Assinatura do Técnico", align="C")
     pdf.cell(95, 5, "Assinatura do Cliente", align="C")
 
-    return bytes(pdf.output())
+    # 2. POR ÚLTIMO: Abre uma 2ª página exclusiva para as Fotos Grandes (se existirem)
+    fotos_str = str(dados_os.get("FOTOS", "")).strip()
+    lista_fotos = [f.strip() for f in fotos_str.split(",") if f.strip() and f.strip().lower() != "nan"]
+    caminhos_validos = [pasta_fotos / nome for nome in lista_fotos if (pasta_fotos / nome).exists()]
 
+    if caminhos_validos:
+        pdf.add_page()
+
+        # Cabeçalho da 2ª página com logo e identificação da O.S.
+        if caminho_logo.exists():
+            pdf.image(str(caminho_logo), x=10, y=8, w=42)
+
+        pdf.set_font("Helvetica", "B", 13)
+        pdf.cell(0, 7, "FORTH REFRIGERAÇÃO", ln=True, align="C")
+        pdf.set_font("Helvetica", "", 9.5)
+        pdf.cell(0, 5, f"ANEXO FOTOGRÁFICO - O.S. Nº {dados_os['O.S. NUMERO']} ({dados_os['CLIENTE']})", ln=True, align="C")
+        pdf.ln(4)
+
+        pdf.line(10, pdf.get_y(), 200, pdf.get_y())
+        pdf.ln(3)
+
+        pdf.set_font("Helvetica", "B", 9.5)
+        pdf.set_fill_color(230, 230, 230)
+        pdf.cell(0, 6, " REGISTRO FOTOGRÁFICO DO ATENDIMENTO", ln=True, fill=True)
+        pdf.ln(4)
+
+        y_inicio_fotos = pdf.get_y()
+        espaco_x = 8
+        espaco_y = 6
+        num_colunas = 2  # 2 colunas largas (~91 mm cada)
+
+        total_fotos = len(caminhos_validos[:6])
+        num_linhas = (total_fotos + 1) // 2
+
+        largura_foto = (190 - espaco_x) / num_colunas
+        altura_total_util = 282 - y_inicio_fotos
+        altura_foto = min(115, (altura_total_util - (num_linhas - 1) * espaco_y) / num_linhas)
+
+        for idx, caminho_img in enumerate(caminhos_validos[:6]):
+            coluna = idx % num_colunas
+            linha = idx // num_colunas
+
+            pos_x = 10 + coluna * (largura_foto + espaco_x)
+            pos_y = y_inicio_fotos + linha * (altura_foto + espaco_y)
+
+            pdf.image(str(caminho_img), x=pos_x, y=pos_y, w=largura_foto, h=altura_foto, keep_aspect_ratio=True)
+
+    return bytes(pdf.output())
 
 # --- CAMINHOS DOS ARQUIVOS ---
 caminho = Path(__file__).parent / "resumo de atendimento.csv"
