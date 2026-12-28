@@ -142,6 +142,9 @@ CONTAINER DE CONGELAÇÃO : Reconfigurado o controlador da VEE e ajuste na carga
 Informo que o sistema onde esse compressor opera se estende a outros ambiente como a câmara de resfriados que durante a visita sua temperatura interna era 4°C.";Não;"01 PÇ. COMPRESSOR HERMÉTICO DANFOSS MT 64 220V TRIFASICO, 
 01 PÇ. FILTRO SECADOR DE ROSCA 1/2 DML 164.
 01 LT. ÓLEO 160P PARA GÁS R22.";PARCIALMENTE;WALLACE;OS_38_foto1.jpg, OS_38_foto2.jpg, OS_38_foto3.jpg
+39;SPK GUADALUPE;EVERSON / JESSÉ;16/12/2026;16/12/2026;18:02;;CAMARA DE CONGELADOS;BAIXO RENDIMENTO / EM ALTA;"Constatou-se que os dois evaporadores estavam bloqueados por gelo, sendo realizado o desbloqueio manual de ambos. Efetuaram-se as medições na unidade condensadora e realizou-se o ajuste da carga de fluido refrigerante.
+Observações: Ressalta-se que o bloqueio dos evaporadores pode ter sido ocasionado pelo excesso de tempo em que a porta permanece aberta. Além disso, produtos resfriados também estão sendo armazenados na câmara de congelados, uma vez que a câmara de resfriados ainda se encontra parada. Durante todo o período em que a equipe esteve na loja realizando o atendimento, a porta da câmara permaneceu aberta sem que ninguém a fechasse.
+";02 KG GÁS REFRIGERANTE R22.;NÃO;SIM;WALLACE;
 40;SPK SÃO MATEUS;MAYCON / JAIR;16/12/2026;16/12/2026;13:00;13:55;BALCÃO ILHA DE CONGELADOS 12, BALCÃO ILHA DE CONGELADOS 15;BAIXO RENDIMENTO;"Ilha 12: O controlador apresentava travamento na leitura de temperatura e bloqueio no acesso aos parâmetros. Foi realizada a substituição do componente.
 Ilha 15: Constatou-se que mercadorias estavam obstruindo a saída de ar do condensador, prejudicando a troca térmica adequada do equipamento. Recomendou-se o afastamento das mercadorias em, no mínimo, 15 cm da saída de ar.
 ";01 PÇ CONTROLADOR RESFRIADOS MT512E 2HP, FULL GAUGE;NÃO;SIM;WALLACE;OS_40_foto1.jpg
@@ -150,9 +153,6 @@ Ilha 15: Constatou-se que mercadorias estavam obstruindo a saída de ar do conde
 ";SIM;;OS_41_foto1.jpg
 42;FRIGANSO SJM;MÁRCIO / VALINHO;16/12/2026;16/12/2026;10:00;;SALA DE PORCIONADOS FRANGO;SERTOR DO FRANGO COM BAIXO RENDIMENTO;"Carga térmica devido as condições climáticas do ambiente externo.
 Feito o resfriamento dos condensadores não só dessa máquina com as de mais. .";Não ;Não ;SIM;MOISÉS;OS_42_foto1.jpg
-39;SPK GUADALUPE;EVERSON / JESSÉ;16/12/2026;16/12/2026;18:02;;CAMARA DE CONGELADOS;BAIXO RENDIMENTO / EM ALTA;"Constatou-se que os dois evaporadores estavam bloqueados por gelo, sendo realizado o desbloqueio manual de ambos. Efetuaram-se as medições na unidade condensadora e realizou-se o ajuste da carga de fluido refrigerante.
-Observações: Ressalta-se que o bloqueio dos evaporadores pode ter sido ocasionado pelo excesso de tempo em que a porta permanece aberta. Além disso, produtos resfriados também estão sendo armazenados na câmara de congelados, uma vez que a câmara de resfriados ainda se encontra parada. Durante todo o período em que a equipe esteve na loja realizando o atendimento, a porta da câmara permaneceu aberta sem que ninguém a fechasse.
-";02 KG GÁS REFRIGERANTE R22.;NÃO;SIM;WALLACE;
 43;FRIGANSO SJM;MÁRCIO / VALINHO;17/12/2026;17/12/2026;10:00;17:00;TUNEL 2, CONTAINER-REFRIGERADO, CAMARA DE RESFRIADOS;"TÚNEL 2: Não está gealndo.
 CONTAINER: Revisão.
 CÂMARA DE RESFRIADOS RUA 2: Hélice batendo";"TÚNEL 2: Reset do pressostato de óleo DELTA PII, segue em observação.
@@ -194,27 +194,6 @@ Obs.: necessário retornar com lava jato para limpeza completa do condensador e 
 
 Temperatura inicial: -6 °C.
 Temperatura na saída: -12 °C.";;;SIM;IGOR;OS_51_foto1.jpg, OS_51_foto2.jpg, OS_51_foto3.jpg, OS_51_foto4.jpg
-52;SPK GUADALUPE;EVERSON / JESSÉ;18/12/2026;18/12/2026;13:30;17:00;CAMARA DE CONGELADOS;BAIXO RENDIMENTO;"Atendendo ao chamado para a câmara de congelados com baixo rendimento, observou-se que a porta do equipamento estava aberta, faltando tiras da cortina de PVC e com produtos oriundos das câmaras de laticínios e do açougue armazenados em seu interior. Ambas as câmaras fazem parte de um sistema único, no qual o compressor de refrigeração está sendo reparado em oficina especializada. Por conta disso, houve um aumento excessivo na movimentação e abertura da porta para a retirada de mercadorias destinadas à reposição dos balcões.
-
-Constatando que essa operação prejudicou o funcionamento da câmara, fazendo com que os produtos congelados passassem a descongelar — perdendo suas características e qualidade —, orientou-se a gerência a remanejar os produtos. A orientação foi atendida e também foram recolocadas as tiras da cortina de PVC que faltavam na porta.
-
-Temperatura inicial: -6 °C
-Temperatura final: -12 °C
-";NÃO;NÃO;SIM;;
-52;SPK GUADALUPE;EVERSON / JESSÉ;18/12/2026;18/12/2026;13:30;17:00;CAMARA DE CONGELADOS;BAIXO RENDIMENTO;"Atendendo ao chamado para a câmara de congelados com baixo rendimento, observou-se que a porta do equipamento estava aberta, faltando tiras da cortina de PVC e com produtos oriundos das câmaras de laticínios e do açougue armazenados em seu interior. Ambas as câmaras fazem parte de um sistema único, no qual o compressor de refrigeração está sendo reparado em oficina especializada. Por conta disso, houve um aumento excessivo na movimentação e abertura da porta para a retirada de mercadorias destinadas à reposição dos balcões.
-
-Constatando que essa operação prejudicou o funcionamento da câmara, fazendo com que os produtos congelados passassem a descongelar (Perdendo suas características e qualidade), orientou-se a gerência a remanejar os produtos. A orientação foi atendida e também foram recolocadas as tiras da cortina de PVC que faltavam na porta.
-
-Temperatura inicial: -6 °C
-Temperatura final: -12 °C
-";NÃO;NÃO;SIM;IGOR;
-52;SPK GUADALUPE;EVERSON / JESSÉ;18/12/2026;18/12/2026;13:30;17:00;CAMARA DE CONGELADOS;BAIXO RENDIMENTO;"Atendendo ao chamado para a câmara de congelados com baixo rendimento, observou-se que a porta do equipamento estava aberta, faltando tiras da cortina de PVC e com produtos oriundos das câmaras de laticínios e do açougue armazenados em seu interior. Ambas as câmaras fazem parte de um sistema único, no qual o compressor de refrigeração está sendo reparado em oficina especializada. Por conta disso, houve um aumento excessivo na movimentação e abertura da porta para a retirada de mercadorias destinadas à reposição dos balcões.
-
-Constatando que essa operação prejudicou o funcionamento da câmara, fazendo com que os produtos congelados passassem a descongelar (Perdendo suas características e qualidade), orientou-se a gerência a remanejar os produtos. A orientação foi atendida e também foram recolocadas as tiras da cortina de PVC que faltavam na porta.
-
-Temperatura inicial: -6 °C
-Temperatura final: -12 °C
-";NÃO;NÃO;SIM;IGOR;
 53;SPK GUADALUPE;EVERSON / JESSÉ;18/12/2026;18/12/2026;13:30;17:00;CAMARA DE CONGELADOS;BAIXO RENDIMENTO;"Atendendo ao chamado para a câmara de congelados com baixo rendimento, observou-se que a porta da câmara estava aberta, faltando tiras da cortina de PVC e com produtos oriundos das câmaras de laticínios e do açougue armazenados em seu interior. Ambas as câmaras fazem parte de um sistema único, no qual o compressor de refrigeração está sendo reparado em oficina especializada. Por conta disso, houve um aumento excessivo na movimentação e abertura da porta para a retirada de mercadorias destinadas à reposição dos balcões.
 
 Constatando que essa operação prejudicou o funcionamento da câmara, fazendo com que os produtos congelados passassem a descongelar (Perdendo suas características e qualidade), orientou-se a gerência a remanejar os produtos. A orientação foi atendida e também foram recolocadas as tiras da cortina de PVC que faltavam na porta.
