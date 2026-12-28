@@ -124,21 +124,45 @@ def gerar_pdf_os(dados_os, pasta_fotos):
     pdf.add_page()
     pdf.set_auto_page_break(auto=False)  # Evita quebra automática indesejada
 
-    # --- CABEÇALHO COM LOGO ---
+       # --- CABEÇALHO COM LOGO E DADOS DA EMPRESA ---
     caminho_logo = Path(__file__).parent / "logo2.jpeg"
     if caminho_logo.exists():
         pdf.image(str(caminho_logo), x=10, y=8, w=56)
 
-    pdf.set_font("Helvetica", "B", 15)
-    pdf.cell(0, 8, "FORTH REFRIGERAÇÃO", ln=True, align="C")
-    pdf.set_font("Helvetica", "", 10)
-    pdf.cell(0, 6, f"ORDEM DE SERVIÇO Nº {dados_os['O.S. NUMERO']}", ln=True, align="C")
-    pdf.ln(5)
+    # Coluna Central: Título e Número da O.S. (entre X=68 e X=145)
+    pdf.set_xy(68, 9)
+    pdf.set_font("Helvetica", "B", 13)
+    pdf.cell(77, 6, "FORTH REFRIGERAÇÃO", ln=True, align="C")
 
-    # Linha divisória
+    pdf.set_x(68)
+    pdf.set_font("Helvetica", "B", 10)
+    pdf.cell(77, 5, f"ORDEM DE SERVIÇO Nº {dados_os['O.S. NUMERO']}", ln=True, align="C")
+
+    pdf.set_x(68)
+    pdf.set_font("Helvetica", "", 8)
+    pdf.cell(77, 4, "Engenharia Mecânica e Refrigeração", ln=True, align="C")
+
+    # Coluna Direita: Preenche a área em branco (X=146 até X=200)
+    pdf.set_xy(146, 9)
+    pdf.set_font("Helvetica", "B", 8)
+    pdf.cell(54, 4, "CNPJ: 00.000.000/0001-00", ln=True, align="R")
+
+    pdf.set_x(146)
+    pdf.set_font("Helvetica", "", 8)
+    pdf.cell(54, 4, "Tel/WhatsApp: (21) 99999-9999", ln=True, align="R")
+
+    pdf.set_x(146)
+    pdf.cell(54, 4, "contato@forthrefrigeracao.com.br", ln=True, align="R")
+
+    pdf.set_x(146)
+    pdf.cell(54, 4, "São João de Meriti - RJ", ln=True, align="R")
+
+    # Garante que a linha divisória fique sempre abaixo do logo (Y = 28)
+    pdf.set_y(28)
     pdf.line(10, pdf.get_y(), 200, pdf.get_y())
     pdf.ln(3)
     # --- FIM DO CABEÇALHO ---
+
 
     # Campos de texto simples
     campos_curtos = [
