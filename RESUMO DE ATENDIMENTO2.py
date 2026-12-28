@@ -939,10 +939,11 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                 ed_cliente = col_e1.text_input("Cliente", value=str(dados_ed["CLIENTE"]), key=f"ed_cli_{os_num_atual}")
                 ed_contato = col_e2.text_input("Contato", value=str(dados_ed["CONTATO"]), key=f"ed_cont_{os_num_atual}")
 
-                col_e3, col_e4, col_e5 = st.columns(3)
-                ed_data_ab = col_e3.text_input("Data Abertura", value=str(dados_ed["DATA DE ABERTURA"]), key=f"ed_dab_{os_num_atual}")
-                ed_data_at = col_e4.text_input("Data Atendimento", value=str(dados_ed["DATA DE ATENDIMENTO"]), key=f"ed_dat_{os_num_atual}")
-                ed_equipamento = col_e5.text_input("Equipamento", value=str(dados_ed["EQUIPAMENTO"]), key=f"ed_eq_{os_num_atual}")
+                col_e3, col_e4, col_e4b, col_e5 = st.columns([1, 1, 1, 2])
+                ed_data_ab = col_e3.text_input("Data Abertura", value=str(dados_ed.get("DATA DE ABERTURA", "")), key=f"ed_dab_{os_num_atual}")
+                ed_hora_ab = col_e4.text_input("Hora Abertura", value=str(dados_ed.get("HORA DE ABERTURA", "")), key=f"ed_hab_{os_num_atual}")
+                ed_data_at = col_e4b.text_input("Data Atendimento", value=str(dados_ed.get("DATA DE ATENDIMENTO", "")), key=f"ed_dat_{os_num_atual}")
+                ed_equipamento = col_e5.text_input("Equipamento", value=str(dados_ed.get("EQUIPAMENTO", "")), key=f"ed_eq_{os_num_atual}")
 
                 col_e6, col_e7, col_e8, col_e9 = st.columns(4)
                 ed_hora_in = col_e6.text_input("Hora Entrada", value=str(dados_ed["HORA DE ENTRADA"]), key=f"ed_hin_{os_num_atual}")
