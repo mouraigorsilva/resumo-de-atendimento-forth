@@ -164,25 +164,80 @@ def gerar_pdf_os(dados_os, pasta_fotos):
     # --- FIM DO CABEÇALHO ---
 
 
-    # Campos de texto simples
-    campos_curtos = [
-        ("Cliente", dados_os["CLIENTE"]),
-        ("Contato", dados_os["CONTATO"]),
-        ("Data de Abertura", dados_os["DATA DE ABERTURA"]),
-        ("Data de Atendimento", dados_os["DATA DE ATENDIMENTO"]),
-        ("Horário", f"{dados_os['HORA DE ENTRADA']} às {dados_os['HORA DE SAÍDA']}"),
-        ("Equipamento", dados_os["EQUIPAMENTO"]),
-        ("Equipamento Funcionando?", dados_os["EQUIPAMENTO FUNCIONANDO?"]),
-        ("Técnico Responsável", dados_os["TECNICO"]),
+       # --- CÁLCULO AUTOMÁTICO DO TEMPO DE PERMANÊNCIA ---
+    tempo_permanencia = "Não informado"
+    h_in_str = str(dados_os.get("HORA DE ENTRADA", "")).strip()
+    h_out_str = str(dados_os.get("HORA DE SAÍDA", "")).strip()
+
+    if h_in_str and h_out_str:
+        try:
+            t_in = datetime.strptime(h_in_str[:5], "%H:%M")
+            t_out = datetime.strptime(h_out_str[:5], "%H:%M")
+            diff = t_out - t_in
+            # Se o atendimento virou a meia-noite (ex: 22:00 às 02:00)
+            if diff.total_seconds() < 0:
+                diff += timedelta(days=1)
+            total_minutos = int(diff.total_seconds() // 60)
+            horas, minutos = divmod(total_minutos, 60)
+            tempo_permanencia = f"{horas:02d}h {minutos:02d}min"
+        except Exception:
+            tempo_permanencia = "-"
+
+    # --- BUSCA CNPJ E ENDEREÇO NO CADASTRO DE CLIENTES (clientes.csv) ---
+    cnpj_cli = str(dados_os.get("CNPJ", "")).strip()
+    end_cli = str(dados_os.get("ENDERECO", dados_os.get("ENDEREÇO", ""))).strip()
+
+    caminho_clientes = Path(__file__).parent / "clientes.csv"
+    if (not cnpj_cli or not end_cli) and caminho_clientes.exists():
+        try:
+            df_cli_pdf = pd.read_csv(caminho_clientes, sep=None, engine="python", encoding="utf-8-sig").fillna("")
+        except UnicodeDecodeError:
+            df_cli_pdf = pd.read_csv(caminho_clientes, sep=None, engine="python", encoding="latin-1").fillna("")
+
+        if "CLIENTE" in df_cli_pdf.columns:
+            linha_cli = df_cli_pdf[df_cli_pdf["CLIENTE"].astype(str).str.strip() == str(dados_os["CLIENTE"]).strip()]
+            if not linha_cli.empty:
+                if not cnpj_cli and "CNPJ" in df_cli_pdf.columns:
+                    cnpj_cli = str(linha_cli["CNPJ"].values[0]).strip()
+                for col_end in ["ENDERECO", "ENDEREÇO", "LOGRADOURO"]:
+                    if not end_cli and col_end in df_cli_pdf.columns:
+                        end_cli = str(linha_cli[col_end].values[0]).strip()
+
+    # --- CAMPOS DE TEXTO SIMPLES EM 2 COLUNAS ---
+    hora_abertura_txt = str(dados_os.get("HORA DE ABERTURA", "")).strip()
+    abertura_completa = f"{dados_os['DATA DE ABERTURA']}" + (f" às {hora_abertura_txt}" if hora_abertura_txt else "")
+
+    linhas_duplas = [
+        ("Cliente:", str(dados_os["CLIENTE"]), "CNPJ:", cnpj_cli or "Não informado"),
+        ("Endereço:", end_cli or "Não informado", None, None),  # Ocupa a linha inteira para caber endereços longos
+        ("Contato:", str(dados_os["CONTATO"]), "Técnico:", str(dados_os["TECNICO"])),
+        ("Abertura:", abertura_completa, "Atendimento:", str(dados_os["DATA DE ATENDIMENTO"])),
+        ("Horário:", f"{h_in_str} às {h_out_str}", "Permanência:", tempo_permanencia),
+        ("Equipamento:", str(dados_os["EQUIPAMENTO"]), "Funcionando?:", str(dados_os["EQUIPAMENTO FUNCIONANDO?"])),
     ]
 
-    for titulo, valor in campos_curtos:
-        pdf.set_font("Helvetica", "B", 9.5)
-        pdf.cell(52, 6, f"{titulo}:", border=0)
-        pdf.set_font("Helvetica", "", 9.5)
-        pdf.cell(0, 6, str(valor), ln=True)
+    for rot1, val1, rot2, val2 in linhas_duplas:
+        if rot2 is None:
+            # Linha inteira para o Endereço
+            pdf.set_font("Helvetica", "B", 9.5)
+            pdf.cell(28, 6, rot1, border=0)
+            pdf.set_font("Helvetica", "", 9.5)
+            pdf.cell(0, 6, val1, ln=True)
+        else:
+            # Coluna Esquerda (largura total 100mm)
+            pdf.set_font("Helvetica", "B", 9.5)
+            pdf.cell(28, 6, rot1, border=0)
+            pdf.set_font("Helvetica", "", 9.5)
+            pdf.cell(72, 6, val1[:36], border=0)
+
+            # Coluna Direita (largura total 90mm)
+            pdf.set_font("Helvetica", "B", 9.5)
+            pdf.cell(28, 6, rot2, border=0)
+            pdf.set_font("Helvetica", "", 9.5)
+            pdf.cell(0, 6, val2, ln=True)
 
     pdf.ln(2)
+
 
     # Campos de texto longo (Relatórios)
     campos_longos = [
