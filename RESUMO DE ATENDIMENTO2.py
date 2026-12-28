@@ -190,20 +190,27 @@ def gerar_pdf_os(dados_os, pasta_fotos):
         pdf.ln(3)
 
         y_inicio_fotos = pdf.get_y()
-        # Reserva espaço até Y=265 para deixar os últimos 30mm livres para as assinaturas
-        espaco_disponivel = max(30, min(60, 265 - y_inicio_fotos))
-        largura_foto = 58
-        espaco_x = 8
+        # Aproveita todo o espaço vertical livre até a linha das assinaturas (Y = 265)
+        espaco_disponivel = max(45, 265 - y_inicio_fotos)
+
+        # Se tiver até 4 fotos, usa 2 colunas (fotos bem maiores). Se tiver 5 ou 6, usa 3 colunas.
+        num_colunas = 2 if len(caminhos_validos) <= 4 else 3
+        espaco_x = 6
+        largura_total_util = 190  # De X=10 até X=200
+        largura_foto = (largura_total_util - (num_colunas - 1) * espaco_x) / num_colunas
+
+        num_linhas = 2 if len(caminhos_validos) > num_colunas else 1
+        h_atual = (espaco_disponivel - (num_linhas - 1) * 4) / num_linhas
 
         for idx, caminho_img in enumerate(caminhos_validos[:6]):
-            coluna = idx % 3
-            linha = idx // 3
+            coluna = idx % num_colunas
+            linha = idx // num_colunas
 
-            h_atual = (espaco_disponivel / 2 - 2) if len(caminhos_validos) > 3 else espaco_disponivel
             pos_x = 10 + coluna * (largura_foto + espaco_x)
             pos_y = y_inicio_fotos + linha * (h_atual + 4)
 
             pdf.image(str(caminho_img), x=pos_x, y=pos_y, w=largura_foto, h=h_atual, keep_aspect_ratio=True)
+
 
     # 2. POR ÚLTIMO: Bloco de Assinaturas fixo no final da página (Y = 278mm)
     pdf.set_y(278)
