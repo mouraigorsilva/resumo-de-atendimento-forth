@@ -527,7 +527,7 @@ data_atendimento = st.sidebar.date_input("DATA DE ATENDIMENTO", format="DD/MM/YY
 hora_entrada = st.sidebar.time_input("HORA DE ENTRADA", value="now", key=f"hin_{rf}")
 hora_saida = st.sidebar.time_input("HORA DE SAÍDA", value=None, key=f"hout_{rf}")
 
-# 3. EQUIPAMENTOS 
+# 3. EQUIPAMENTOS
 if caminho_equipamentos.exists():
     df_equipamentos = pd.read_csv(caminho_equipamentos, sep=";", encoding="utf-8-sig").fillna("")
 else:
@@ -535,43 +535,10 @@ else:
     df_equipamentos.to_csv(caminho_equipamentos, index=False, sep=";", encoding="utf-8-sig")
 
 lista_equipamentos = sorted(df_equipamentos["EQUIPAMENTO"].unique().tolist())
-
-if "qtd_equipamentos" not in st.session_state:
-    st.session_state.qtd_equipamentos = 1
-
-equipamentos_selecionados = []
 opcoes_eq = [""] + lista_equipamentos
-for i in range(st.session_state.qtd_equipamentos):
-    rotulo = "EQUIPAMENTO" if st.session_state.qtd_equipamentos == 1 else f"EQUIPAMENTO {i + 1}"
-    idx_eq_inicial = opcoes_eq.index(eq_url) if (i == 0 and eq_url in opcoes_eq) else 0
-    eq = st.sidebar.selectbox(rotulo, opcoes_eq, index=idx_eq_inicial, key=f"eq_select_{i}_{rf}")
-    if eq:
-        equipamentos_selecionados.append(eq)
+idx_eq_inicial = opcoes_eq.index(eq_url) if eq_url in opcoes_eq else 0
 
-col_add, col_rem = st.sidebar.columns(2)
-if col_add.button("➕ Mais Eq.", use_container_width=True):
-    st.session_state.qtd_equipamentos += 1
-    st.rerun()
-
-if st.session_state.qtd_equipamentos > 1:
-    if col_rem.button("➖ Remover", use_container_width=True):
-        st.session_state.qtd_equipamentos -= 1
-        st.rerun()
-
-equipamento = ", ".join(equipamentos_selecionados)
-
-with st.sidebar.expander("➕ Adicionar Novo Equipamento"):
-    novo_equipamento = st.text_input("Nome do Novo Equipamento").strip().upper()
-    if st.button("Salvar Equipamento"):
-        if novo_equipamento and novo_equipamento not in lista_equipamentos:
-            nova_linha_eq = pd.DataFrame([{"EQUIPAMENTO": novo_equipamento}])
-            df_equipamentos = pd.concat([df_equipamentos, nova_linha_eq], ignore_index=True)
-            df_equipamentos.to_csv(caminho_equipamentos, index=False, sep=";", encoding="utf-8-sig")
-            salvar_no_github(caminho_equipamentos, "equipamentos.csv", f"Adiciona equipamento {novo_equipamento}")
-            st.success(f"{novo_equipamento} cadastrado!")
-            st.rerun()
-        elif novo_equipamento in lista_equipamentos:
-            st.warning("Esse equipamento já está na lista.")
+equipamento = st.sidebar.selectbox("EQUIPAMENTO", opcoes_eq, index=idx_eq_inicial, key=f"eq_select_{rf}")
 
 # 4. RESTANTE DOS CAMPOS TÉCNICOS
 problema = st.sidebar.text_area("PROBLEMA", value=prob_url, key=f"prob_{rf}")
