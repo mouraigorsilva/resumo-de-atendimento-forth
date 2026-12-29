@@ -466,7 +466,24 @@ hora_ab_url = params.get("hab", "")
 eq_url = params.get("eq", "")
 prob_url = params.get("prob", "")
 
-# 1. CLIENTES
+# 1. NÚMERO DA O.S. (AGORA NO TOPO, ANTES DO CLIENTE)
+if not resumo_de_atendimento.empty and "O.S. NUMERO" in resumo_de_atendimento.columns:
+    numeros_salvos = pd.to_numeric(resumo_de_atendimento["O.S. NUMERO"], errors="coerce").dropna()
+    proximo_numero = int(numeros_salvos.max()) + 1 if not numeros_salvos.empty else 1
+else:
+    proximo_numero = 1
+
+valor_inicial_os = int(os_url) if str(os_url).isdigit() else proximo_numero
+
+numero = st.sidebar.number_input(
+    "NÚMERO DA O.S. (Automático)",
+    min_value=1,
+    value=valor_inicial_os,
+    step=1,
+    key=f"num_os_{rf}"
+)
+
+# 2. CLIENTES
 if caminho_clientes.exists():
     df_clientes = pd.read_csv(caminho_clientes, sep=";", encoding="utf-8-sig").fillna("")
 else:
@@ -521,30 +538,7 @@ with st.sidebar.expander("➕ Adicionar Novo Cliente / Contato"):
         elif novo_cliente in lista_clientes:
             st.warning("Cliente já existe. Selecione ele acima para alterar o contato.")
 
-# 2. DADOS DA O.S. (NÚMERO AUTOMÁTICO, DATAS E HORAS)
-if not resumo_de_atendimento.empty and "O.S. NUMERO" in resumo_de_atendimento.columns:
-    numeros_salvos = pd.to_numeric(resumo_de_atendimento["O.S. NUMERO"], errors="coerce").dropna()
-    proximo_numero = int(numeros_salvos.max()) + 1 if not numeros_salvos.empty else 1
-else:
-    proximo_numero = 1
-
-valor_inicial_os = int(os_url) if str(os_url).isdigit() else proximo_numero
-
-numero = st.sidebar.number_input(
-    "NÚMERO DA O.S. (Automático)",
-    min_value=1,
-    value=valor_inicial_os,
-    step=1,
-    key=f"num_os_{rf}"
-)
-
-data_ab_inicial = "today"
-if data_ab_url:
-    try:
-        data_ab_inicial = datetime.strptime(data_ab_url, "%Y-%m-%d").date()
-    except ValueError:
-        data_ab_inicial = "today"
-
+# 3. DATAS E HORAS
 data_abertura = datetime.now().date()
 if data_ab_url:
     try:
