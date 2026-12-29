@@ -155,7 +155,7 @@ def gerar_pdf_os(dados_os, pasta_fotos):
     pdf.cell(54, 4, "forthrefrigeracao@gmail.com", ln=True, align="R")
 
     pdf.set_x(146)
-    pdf.cell(54, 4, "Rua da Farimha, nº 215, Loja C", ln=True, align="R")
+    pdf.cell(54, 4, "Rua da Farinha, nº 215, Loja C", ln=True, align="R")
     
     pdf.set_x(146)
     pdf.cell(54, 4, "Penha Circular, Rio de Janeiro - RJ", ln=True, align="R")
