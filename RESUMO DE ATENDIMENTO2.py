@@ -139,6 +139,10 @@ def gerar_pdf_os(dados_os, pasta_fotos):
     pdf.cell(77, 4, "Engenharia Mecânica e Refrigeração", ln=True, align="C")
 
     pdf.set_x(68)
+    pdf.set_font("Helvetica", "", 8)
+    pdf.cell(77, 4, "", ln=True, align="C")
+
+    pdf.set_x(68)
     pdf.set_font("Helvetica", "B", 10)
     pdf.cell(77, 5, f"ORDEM DE SERVIÇO Nº {dados_os['O.S. NUMERO']}", ln=True, align="C")
 
