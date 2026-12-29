@@ -893,7 +893,78 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
             st.code(link_final, language="text")
 
             st.divider()
-            
+                        st.subheader("🏢 Cadastro e Edição de Clientes (CNPJ e Endereço)")
+
+            # Garante que as colunas novas existam no arquivo clientes.csv
+            for col_obrigatoria in ["CLIENTE", "CONTATO", "CNPJ", "ENDERECO", "TIPO"]:
+                if col_obrigatoria not in df_clientes.columns:
+                    df_clientes[col_obrigatoria] = "AVULSO" if col_obrigatoria == "TIPO" else ""
+
+            tab_novo_cli, tab_edit_cli = st.tabs(["➕ Cadastrar Novo Cliente", "✏️ Editar Cliente Existente"])
+
+            # --- ABA 1: CADASTRAR NOVO CLIENTE ---
+            with tab_novo_cli:
+                c_nc1, c_nc2, c_nc3 = st.columns([2, 1.5, 1])
+                novo_cliente = c_nc1.text_input("Nome do Cliente / Filial", key="adm_novo_cli").strip().upper()
+                novo_contato = c_nc2.text_input("Contato (Nome / Telefone)", key="adm_novo_cont").strip()
+                novo_tipo = c_nc3.selectbox("Modalidade", ["AVULSO", "CONTRATO"], key="adm_novo_tipo")
+
+                c_nc4, c_nc5 = st.columns([1.2, 2.8])
+                novo_cnpj = c_nc4.text_input("CNPJ", placeholder="00.000.000/0001-00", key="adm_novo_cnpj").strip()
+                novo_end = c_nc5.text_input("Endereço Completo", placeholder="Rua, Número, Bairro, Cidade - UF", key="adm_novo_end").strip()
+
+                if st.button("💾 Salvar Novo Cliente", type="primary", key="btn_adm_salvar_cli"):
+                    if not novo_cliente:
+                        st.warning("⚠️ Informe o nome do cliente.")
+                    elif novo_cliente in lista_clientes:
+                        st.warning("⚠️ Este cliente já está cadastrado. Use a aba 'Editar Cliente Existente'.")
+                    else:
+                        nova_linha_cli = pd.DataFrame([{
+                            "CLIENTE": novo_cliente,
+                            "CONTATO": novo_contato,
+                            "CNPJ": novo_cnpj,
+                            "ENDERECO": novo_end,
+                            "TIPO": novo_tipo
+                        }])
+                        df_clientes = pd.concat([df_clientes, nova_linha_cli], ignore_index=True)
+                        df_clientes.fillna("").to_csv(caminho_clientes, index=False, sep=";", encoding="utf-8-sig")
+                        salvar_no_github(caminho_clientes, "clientes.csv", f"Cadastra cliente {novo_cliente}")
+                        st.success(f"✅ Cliente **{novo_cliente}** cadastrado com sucesso!")
+                        st.rerun()
+
+            # --- ABA 2: EDITAR CLIENTE EXISTENTE ---
+            with tab_edit_cli:
+                cli_editar_sel = st.selectbox("Selecione o cliente para editar:", [""] + lista_clientes, key="adm_sel_edit_cli")
+                if cli_editar_sel:
+                    idx_cli = df_clientes[df_clientes["CLIENTE"] == cli_editar_sel].index[0]
+                    dados_cli_atual = df_clientes.loc[idx_cli].fillna("")
+
+                    c_ec1, c_ec2, c_ec3 = st.columns([2, 1.5, 1])
+                    ed_cli_nome = c_ec1.text_input("Nome do Cliente", value=str(dados_cli_atual["CLIENTE"]), key=f"ed_nome_{cli_editar_sel}").strip().upper()
+                    ed_cli_cont = c_ec2.text_input("Contato", value=str(dados_cli_atual["CONTATO"]), key=f"ed_cont_{cli_editar_sel}").strip()
+                    
+                    tipos_cli = ["AVULSO", "CONTRATO"]
+                    idx_tipo_c = tipos_cli.index(str(dados_cli_atual["TIPO"])) if str(dados_cli_atual["TIPO"]) in tipos_cli else 0
+                    ed_cli_tipo = c_ec3.selectbox("Modalidade", tipos_cli, index=idx_tipo_c, key=f"ed_tipo_{cli_editar_sel}")
+
+                    c_ec4, c_ec5 = st.columns([1.2, 2.8])
+                    ed_cli_cnpj = c_ec4.text_input("CNPJ", value=str(dados_cli_atual["CNPJ"]), key=f"ed_cnpj_{cli_editar_sel}").strip()
+                    ed_cli_end = c_ec5.text_input("Endereço Completo", value=str(dados_cli_atual["ENDERECO"]), key=f"ed_end_{cli_editar_sel}").strip()
+
+                    if st.button("💾 Atualizar Cadastro do Cliente", type="primary", key="btn_adm_atualizar_cli"):
+                        df_clientes.loc[idx_cli, "CLIENTE"] = ed_cli_nome
+                        df_clientes.loc[idx_cli, "CONTATO"] = ed_cli_cont
+                        df_clientes.loc[idx_cli, "CNPJ"] = ed_cli_cnpj
+                        df_clientes.loc[idx_cli, "ENDERECO"] = ed_cli_end
+                        df_clientes.loc[idx_cli, "TIPO"] = ed_cli_tipo
+
+                        df_clientes.fillna("").to_csv(caminho_clientes, index=False, sep=";", encoding="utf-8-sig")
+                        salvar_no_github(caminho_clientes, "clientes.csv", f"Atualiza cadastro de {ed_cli_nome}")
+                        st.success(f"✅ Cadastro de **{ed_cli_nome}** atualizado com sucesso!")
+                        st.rerun()
+
+            st.divider()
+
             st.subheader("📋 Editor de Ordem de Serviço")
             # --- CONSULTAR, EDITAR E GERAR PDF DE O.S. ANTERIOR ---
             # Inverte a tabela para mostrar sempre a última O.S. primeiro (estilo e-mail)
