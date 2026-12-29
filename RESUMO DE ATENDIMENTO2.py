@@ -161,7 +161,7 @@ def gerar_pdf_os(dados_os, pasta_fotos):
     pdf.cell(54, 4, "Penha Circular, Rio de Janeiro - RJ", ln=True, align="R")
 
     
-    # Garante que a linha divisória fique sempre abaixo do logo (Y = 28)
+    # Garante que a linha divisória fique sempre abaixo do logo (Y = 30)
     pdf.set_y(30)
     pdf.line(10, pdf.get_y(), 200, pdf.get_y())
     pdf.ln(3)
