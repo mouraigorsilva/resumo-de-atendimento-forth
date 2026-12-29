@@ -149,13 +149,13 @@ def gerar_pdf_os(dados_os, pasta_fotos):
 
     pdf.set_x(146)
     pdf.set_font("Helvetica", "", 8)
-    pdf.cell(54, 4, "Tel/WhatsApp: (21) 99999-9999", ln=True, align="R")
+    pdf.cell(54, 4, "Tel/WhatsApp: (21) 4132-4213", ln=True, align="R")
 
     pdf.set_x(146)
-    pdf.cell(54, 4, "contato@forthrefrigeracao.com.br", ln=True, align="R")
+    pdf.cell(54, 4, "forthrefrigeracao@gmail.com", ln=True, align="R")
 
     pdf.set_x(146)
-    pdf.cell(54, 4, "São João de Meriti - RJ", ln=True, align="R")
+    pdf.cell(54, 4, "Penha Circular - RJ", ln=True, align="R")
 
     # Garante que a linha divisória fique sempre abaixo do logo (Y = 28)
     pdf.set_y(28)
