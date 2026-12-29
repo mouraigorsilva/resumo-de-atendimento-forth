@@ -893,7 +893,8 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
             st.code(link_final, language="text")
 
             st.divider()
-                        st.subheader("🏢 Cadastro e Edição de Clientes (CNPJ e Endereço)")
+            
+            st.subheader("🏢 Cadastro e Edição de Clientes (CNPJ e Endereço)")
 
             # Garante que as colunas novas existam no arquivo clientes.csv
             for col_obrigatoria in ["CLIENTE", "CONTATO", "CNPJ", "ENDERECO", "TIPO"]:
