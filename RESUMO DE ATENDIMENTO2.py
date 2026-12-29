@@ -162,7 +162,7 @@ def gerar_pdf_os(dados_os, pasta_fotos):
 
     
     # Garante que a linha divisória fique sempre abaixo do logo (Y = 28)
-    pdf.set_y(28)
+    pdf.set_y(30)
     pdf.line(10, pdf.get_y(), 200, pdf.get_y())
     pdf.ln(3)
     # --- FIM DO CABEÇALHO ---
