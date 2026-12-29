@@ -145,7 +145,7 @@ def gerar_pdf_os(dados_os, pasta_fotos):
     # Coluna Direita: Preenche a área em branco (X=146 até X=200)
     pdf.set_xy(146, 9)
     pdf.set_font("Helvetica", "B", 8)
-    pdf.cell(54, 4, "CNPJ: 00.000.000/0001-00", ln=True, align="R")
+    pdf.cell(54, 4, "CNPJ: 49.003.850/0001-32", ln=True, align="R")
 
     pdf.set_x(146)
     pdf.set_font("Helvetica", "", 8)
