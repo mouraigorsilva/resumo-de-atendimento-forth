@@ -163,7 +163,7 @@ def gerar_pdf_os(dados_os, pasta_fotos):
     pdf.cell(54, 4, "Rua da Farinha, nº 215, Loja C", ln=True, align="R")
     
     pdf.set_x(146)
-    pdf.cell(54, 4, "Penha Circular, Rio de Janeiro - RJ, CEP 21011-040", ln=True, align="R")
+    pdf.cell(54, 4, "Penha Circular, Rio de Janeiro, RJ, 21011-040", ln=True, align="R")
 
     
     # Garante que a linha divisória fique sempre abaixo do logo (Y = 30)
