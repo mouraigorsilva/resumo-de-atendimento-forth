@@ -422,6 +422,7 @@ colunas = [
     "CLIENTE",
     "CONTATO",
     "DATA DE ABERTURA",
+    "HORA DE ABERTURA",
     "DATA DE ATENDIMENTO",
     "HORA DE ENTRADA",
     "HORA DE SAÍDA",
