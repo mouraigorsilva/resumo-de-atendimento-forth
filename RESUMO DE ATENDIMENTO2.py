@@ -465,6 +465,8 @@ data_ab_url = params.get("dab", "")
 hora_ab_url = params.get("hab", "")
 eq_url = params.get("eq", "")
 prob_url = params.get("prob", "")
+# Define a hora de abertura nos bastidores (usa a do link ou o horário atual de Brasília/RJ)
+hora_abertura = hora_ab_url if hora_ab_url else (datetime.utcnow() - timedelta(hours=3)).strftime("%H:%M")
 
 # 1. NÚMERO DA O.S. (AGORA NO TOPO, ANTES DO CLIENTE)
 if not resumo_de_atendimento.empty and "O.S. NUMERO" in resumo_de_atendimento.columns:
