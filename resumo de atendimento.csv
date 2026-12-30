@@ -201,11 +201,14 @@ Temperatura final: -12 °C
 
 O EVAPORADOR ESTÁ COM UM  VENTILADOR  QUEIMADO E DEVE SER SUBSTITUIDO.";RESISTÊNCIAS USADA FORNECIDA PELO CLIENTE.;MOTO VENTILADOR DE 450MM SOPRANTE.;SIM;IGOR;
 ;;;;;;;;;;;;;;
-55;SEL D'IPANEMA BEACH CLUB;Carlos;28/12/2026;29/12/2026;12:10;;SALA DE PREPARO DE ALIMENTOS;BAIXO RENDIMENTO;"Após verificar constatou baixa carga de gás refrigerante no sistema. 
-Feito o ajuste da carga ficando em observação.
-
-Recomendo a pressurização do sistema.
-
-Temperatura inicial, +25°C.
-Temperatura final, +
-Pressão inicial, 18PSI";Gás refrigerante R404a fornecido pelo cliente.;;SIM;;
+55;SEL D'IPANEMA BEACH CLUB;Carlos;28/12/2026;29/12/2026;12:10;;SALA DE PREPARO DE ALIMENTOS;BAIXO RENDIMENTO;"Após verificação técnica, constatou-se baixa carga de fluido refrigerante no sistema. Foi realizado o ajuste da carga, permanecendo o equipamento em observação. Recomenda-se a pressurização do sistema para investigação e eliminação de possíveis vazamentos.
+Parâmetros Medidos:
+Temperatura inicial: +25 °C
+Temperatura final: +21 °C
+Pressão inicial: 18 psig
+Pressão final: 28 psig
+Não Conformidades e Ações Recomendadas:
+Contator do compressor avariado: Realizar a substituição.
+Tampa lateral do evaporador avariada: Realizar reparo (serviço de serralheria) ou substituição.
+Orifício da válvula de expansão inoperante ou subdimensionado: Realizar a substituição.
+Objetos acomodados sobre a unidade condensadora: Providenciar a remoção imediata (para não obstruir a troca térmica).";Gás refrigerante R404a fornecido pelo cliente.;01 pç contator tripolar 220Vac 25.;SIM;;
