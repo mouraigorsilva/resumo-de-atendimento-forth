@@ -201,7 +201,7 @@ Temperatura final: -12 °C
 
 O EVAPORADOR ESTÁ COM UM  VENTILADOR  QUEIMADO E DEVE SER SUBSTITUIDO.";RESISTÊNCIAS USADA FORNECIDA PELO CLIENTE.;MOTO VENTILADOR DE 450MM SOPRANTE.;SIM;IGOR;
 ;;;;;;;;;;;;;;
-55;SEL D'IPANEMA BEACH CLUB;Carlos;28/12/2026;29/12/2026;12:10;;SALA DE PREPARO DE ALIMENTOS;BAIXO RENDIMENTO;"Após verificação técnica, constatou-se baixa carga de fluido refrigerante no sistema. Foi realizado o ajuste da carga, permanecendo o equipamento em observação. Recomenda-se a pressurização do sistema para investigação e eliminação de possíveis vazamentos.
+55;SEL D'IPANEMA BEACH CLUB;Carlos;28/12/2026;29/12/2026;12:10;15:20;SALA DE PREPARO DE ALIMENTOS;BAIXO RENDIMENTO;"Após verificação técnica, constatou-se baixa carga de fluido refrigerante no sistema. Foi realizado o ajuste da carga, permanecendo o equipamento em observação. Recomenda-se a pressurização do sistema para investigação e eliminação de possíveis vazamentos.
 Parâmetros Medidos:
 Temperatura inicial: +25 °C
 Temperatura final: +21 °C
@@ -211,5 +211,5 @@ Não Conformidades e Ações Recomendadas:
 Contator do compressor avariado: Realizar a substituição.
 Tampa lateral do evaporador avariada: Realizar reparo (serviço de serralheria) ou substituição.
 Orifício da válvula de expansão inoperante ou subdimensionado: Realizar a substituição.
-Objetos acomodados sobre a unidade condensadora: Providenciar a remoção imediata (para não obstruir a troca térmica).";Gás refrigerante R404a fornecido pelo cliente.;"01 pç contator tripolar 220Vac 25.
-01 pç orifício n°2 da válvula de expansão Danfoss T2 ";SIM;;OS_55_foto1.jpg, OS_55_foto2.jpg, OS_55_foto3.jpg, OS_55_foto4.jpg, OS_55_foto5.jpg
+Objetos acomodados sobre a unidade condensadora: Providenciar a remoção imediata (para não obstruir a troca térmica).";Gás refrigerante R404a fornecido pelo cliente.;"01 PÇ ORIFÍCIO N°2 DA VÁLVULA DE EXPANSÃO TERMOSTÁTICA DANFOSS T2.
+01 PÇ CONTATOR  TRIPOLAR DE 25APÉRES 220VAC.";SIM;IGOR;OS_55_foto1.jpg, OS_55_foto2.jpg, OS_55_foto3.jpg, OS_55_foto4.jpg, OS_55_foto5.jpg
