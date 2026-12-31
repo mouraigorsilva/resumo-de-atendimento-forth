@@ -519,12 +519,15 @@ contato = st.sidebar.text_input("CONTATO", placeholder="Nome / Telefone", key=f"
 
 
 # 3. DATAS E HORAS
-data_abertura = datetime.now().date()
+agora_rj = datetime.utcnow() - timedelta(hours=3)
+data_abertura = agora_rj.date()
 if data_ab_url:
     try:
         data_abertura = datetime.strptime(data_ab_url, "%Y-%m-%d").date()
     except ValueError:
         pass
+
+hora_abertura = hora_ab_url if hora_ab_url else agora_rj.strftime("%H:%M")
 
 data_atendimento = st.sidebar.date_input("DATA DE ATENDIMENTO", format="DD/MM/YYYY", key=f"dat_{rf}")
 hora_entrada = st.sidebar.time_input("HORA DE ENTRADA", value="now", key=f"hin_{rf}")
