@@ -1131,9 +1131,6 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                             novos_nomes = []
                             if novas_fotos_ed:
                                 for offset, foto in enumerate(novas_fotos_ed):
-
-                            if novas_fotos_ed:
-                                for offset, foto in enumerate(novas_fotos_ed):
                                     try:
                                         num_foto = proximo_idx_foto + offset
                                         nome_arq = f"OS_{dados_ed['O.S. NUMERO']}_foto{num_foto}.jpg"
@@ -1153,31 +1150,32 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                                     except Exception as erro:
                                         st.error(f"Erro ao processar foto: {erro}")
 
-                        todas_fotos_finais = fotos_mantidas + novos_nomes
+                            todas_fotos_finais = fotos_mantidas + novos_nomes
 
-                        # 3. Atualiza os dados na linha exata do DataFrame
-                        resumo_de_atendimento.loc[idx_ed, "CLIENTE"] = ed_cliente
-                        resumo_de_atendimento.loc[idx_ed, "CONTATO"] = ed_contato
-                        resumo_de_atendimento.loc[idx_ed, "DATA DE ABERTURA"] = ed_data_ab
-                        resumo_de_atendimento.loc[idx_ed, "HORA DE ABERTURA"] = ed_hora_ab
-                        resumo_de_atendimento.loc[idx_ed, "DATA DE ATENDIMENTO"] = ed_data_at
-                        resumo_de_atendimento.loc[idx_ed, "HORA DE ENTRADA"] = ed_hora_in
-                        resumo_de_atendimento.loc[idx_ed, "HORA DE SAÍDA"] = ed_hora_out
-                        resumo_de_atendimento.loc[idx_ed, "EQUIPAMENTO"] = ed_equipamento
-                        resumo_de_atendimento.loc[idx_ed, "PROBLEMA"] = ed_problema
-                        resumo_de_atendimento.loc[idx_ed, "PARECER TECNICO"] = ed_parecer
-                        resumo_de_atendimento.loc[idx_ed, "PECAS USADAS"] = ed_pecas_usadas
-                        resumo_de_atendimento.loc[idx_ed, "PECAS NECESSARIAS"] = ed_pecas_nec
-                        resumo_de_atendimento.loc[idx_ed, "EQUIPAMENTO FUNCIONANDO?"] = ed_func
-                        resumo_de_atendimento.loc[idx_ed, "TECNICO"] = ed_tecnico
-                        resumo_de_atendimento.loc[idx_ed, "FOTOS"] = ", ".join(todas_fotos_finais)
+                            # 3. Atualiza os dados na linha exata do DataFrame
+                            resumo_de_atendimento.loc[idx_ed, "CLIENTE"] = ed_cliente
+                            resumo_de_atendimento.loc[idx_ed, "CONTATO"] = ed_contato
+                            resumo_de_atendimento.loc[idx_ed, "DATA DE ABERTURA"] = ed_data_ab
+                            resumo_de_atendimento.loc[idx_ed, "HORA DE ABERTURA"] = ed_hora_ab
+                            resumo_de_atendimento.loc[idx_ed, "DATA DE ATENDIMENTO"] = ed_data_at
+                            resumo_de_atendimento.loc[idx_ed, "HORA DE ENTRADA"] = ed_hora_in
+                            resumo_de_atendimento.loc[idx_ed, "HORA DE SAÍDA"] = ed_hora_out
+                            resumo_de_atendimento.loc[idx_ed, "EQUIPAMENTO"] = ed_equipamento
+                            resumo_de_atendimento.loc[idx_ed, "PROBLEMA"] = ed_problema
+                            resumo_de_atendimento.loc[idx_ed, "PARECER TECNICO"] = ed_parecer
+                            resumo_de_atendimento.loc[idx_ed, "PECAS USADAS"] = ed_pecas_usadas
+                            resumo_de_atendimento.loc[idx_ed, "PECAS NECESSARIAS"] = ed_pecas_nec
+                            resumo_de_atendimento.loc[idx_ed, "EQUIPAMENTO FUNCIONANDO?"] = ed_func
+                            resumo_de_atendimento.loc[idx_ed, "TECNICO"] = ed_tecnico
+                            resumo_de_atendimento.loc[idx_ed, "FOTOS"] = ", ".join(todas_fotos_finais)
 
-                        # 4. Salva no disco e sincroniza com o GitHub
-                        resumo_de_atendimento.fillna("").to_csv(caminho, index=False, sep=";", encoding="utf-8-sig")
-                        salvar_no_github(caminho, "resumo de atendimento.csv", f"Edita OS {dados_ed['O.S. NUMERO']}")
+                            # 4. Salva no disco e sincroniza com o GitHub
+                            resumo_de_atendimento.fillna("").to_csv(caminho, index=False, sep=";", encoding="utf-8-sig")
+                            salvar_no_github(caminho, "resumo de atendimento.csv", f"Edita OS {dados_ed['O.S. NUMERO']}")
 
-                        st.success(f"✅ O.S. {dados_ed['O.S. NUMERO']} atualizada com sucesso!")
-                        st.rerun()
+                            st.success(f"✅ O.S. {dados_ed['O.S. NUMERO']} atualizada com sucesso!")
+                            st.rerun()
+
 
                 # --- PDF DA O.S. SELECIONADA LOGO ABAIXO DO BOTÃO DE SALVAR ---
                 st.markdown("#### 📄 PDF desta Ordem de Serviço")
