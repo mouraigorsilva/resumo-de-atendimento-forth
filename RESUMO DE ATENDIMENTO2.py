@@ -1133,14 +1133,14 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                                 for offset, foto in enumerate(novas_fotos_ed):
 
                                     try:
-                                    num_foto = proximo_idx_foto + offset
-                                    nome_arq = f"OS_{dados_ed['O.S. NUMERO']}_foto{num_foto}.jpg"
-                                    caminho_f = pasta_fotos / nome_arq
+                                        num_foto = proximo_idx_foto + offset
+                                        nome_arq = f"OS_{dados_ed['O.S. NUMERO']}_foto{num_foto}.jpg"
+                                        caminho_f = pasta_fotos / nome_arq
 
-                                    foto.seek(0)
-                                    img = Image.open(foto)
-                                    img = ImageOps.exif_transpose(img)
-                                    if img.mode != "RGB":
+                                        foto.seek(0)
+                                        img = Image.open(foto)
+                                        img = ImageOps.exif_transpose(img)
+                                     if img.mode != "RGB":
                                         img = img.convert("RGB")
 
                                     img.thumbnail((1200, 1200))
