@@ -744,89 +744,75 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
 
             st.divider()
                        
-            # --- FILTROS E EXPORTAÇÃO DE RELATÓRIOS ---
-            st.subheader("📊 Histórico e Exportação de Relatórios")
+                       # --- 1. HISTÓRICO E EXPORTAÇÃO DE RELATÓRIOS ---
+            with st.expander("📊 Histórico e Exportação de Relatórios", expanded=False):
+                col_f1, col_f2, col_f3, col_f4 = st.columns(4)
 
-            col_f1, col_f2, col_f3, col_f4 = st.columns(4)
-            
-            lista_clientes_filtro = ["TODOS"] + sorted({str(c).strip() for c in resumo_de_atendimento["CLIENTE"].dropna() if str(c).strip()})
-            lista_tecnicos_filtro = ["TODOS"] + sorted({str(t).strip() for t in resumo_de_atendimento["TECNICO"].dropna() if str(t).strip()})
+                lista_clientes_filtro = ["TODOS"] + sorted({str(c).strip() for c in resumo_de_atendimento["CLIENTE"].dropna() if str(c).strip()})
+                lista_tecnicos_filtro = ["TODOS"] + sorted({str(t).strip() for t in resumo_de_atendimento["TECNICO"].dropna() if str(t).strip()})
 
+                cliente_filtro = col_f1.selectbox("Filtrar por Cliente:", lista_clientes_filtro)
+                tecnico_filtro = col_f2.selectbox("Filtrar por Técnico:", lista_tecnicos_filtro)
+                data_ini = col_f3.date_input("Data Inicial:", value=None, format="DD/MM/YYYY")
+                data_fim = col_f4.date_input("Data Final:", value=None, format="DD/MM/YYYY")
 
-            cliente_filtro = col_f1.selectbox("Filtrar por Cliente:", lista_clientes_filtro)
-            tecnico_filtro = col_f2.selectbox("Filtrar por Técnico:", lista_tecnicos_filtro)
-            data_ini = col_f3.date_input("Data Inicial:", value=None, format="DD/MM/YYYY")
-            data_fim = col_f4.date_input("Data Final:", value=None, format="DD/MM/YYYY")
+                df_filtrado = resumo_de_atendimento.copy()
 
-            df_filtrado = resumo_de_atendimento.copy()
+                # Filtro por Cliente
+                if cliente_filtro != "TODOS":
+                    df_filtrado = df_filtrado[df_filtrado["CLIENTE"] == cliente_filtro]
 
-            # Filtro por Cliente
-            if cliente_filtro != "TODOS":
-                df_filtrado = df_filtrado[df_filtrado["CLIENTE"] == cliente_filtro]
+                # Filtro por Técnico
+                if tecnico_filtro != "TODOS":
+                    df_filtrado = df_filtrado[df_filtrado["TECNICO"] == tecnico_filtro]
 
-            # Filtro por Técnico
-            if tecnico_filtro != "TODOS":
-                df_filtrado = df_filtrado[df_filtrado["TECNICO"] == tecnico_filtro]
+                # Filtro por Período (Data de Atendimento)
+                if data_ini or data_fim:
+                    datas_convertidas = pd.to_datetime(df_filtrado["DATA DE ATENDIMENTO"], format="%d/%m/%Y", errors="coerce")
+                    if data_ini:
+                        df_filtrado = df_filtrado[datas_convertidas >= pd.to_datetime(data_ini)]
+                    if data_fim:
+                        df_filtrado = df_filtrado[datas_convertidas <= pd.to_datetime(data_fim)]
 
-            # Filtro por Período (Data de Atendimento)
-            if data_ini or data_fim:
-                datas_convertidas = pd.to_datetime(df_filtrado["DATA DE ATENDIMENTO"], format="%d/%m/%Y", errors="coerce")
-                if data_ini:
-                    df_filtrado = df_filtrado[datas_convertidas >= pd.to_datetime(data_ini)]
-                if data_fim:
-                    df_filtrado = df_filtrado[datas_convertidas <= pd.to_datetime(data_fim)]
+                st.caption("💡 Dê dois cliques em qualquer célula para editar ou selecione a caixa à esquerda da linha e aperte Delete para excluir.")
 
-            # Filtro por Período (Data de Atendimento)
-            if data_ini or data_fim:
-                datas_convertidas = pd.to_datetime(df_filtrado["DATA DE ATENDIMENTO"], format="%d/%m/%Y", errors="coerce")
-                if data_ini:
-                    df_filtrado = df_filtrado[datas_convertidas >= pd.to_datetime(data_ini)]
-                if data_fim:
-                    df_filtrado = df_filtrado[datas_convertidas <= pd.to_datetime(data_fim)]
+                # Tabela editável
+                df_editado = st.data_editor(
+                    df_filtrado,
+                    num_rows="dynamic",
+                    use_container_width=True,
+                    key="editor_os"
+                )
 
-            st.caption("💡 Dê dois cliques em qualquer célula para editar ou selecione a caixa à esquerda da linha e aperte Delete para excluir.")
+                # Botão para gravar as alterações no arquivo CSV
+                if st.button("💾 Salvar Alterações / Exclusões na Tabela", type="primary"):
+                    indices_filtrados = df_filtrado.index
+                    resumo_sem_filtrados = resumo_de_atendimento.drop(index=indices_filtrados)
+                    resumo_atualizado = pd.concat([resumo_sem_filtrados, df_editado], ignore_index=True)
 
-            # Tabela editável (substitui o antigo st.dataframe)
-            df_editado = st.data_editor(
-                df_filtrado,
-                num_rows="dynamic",
-                use_container_width=True,
-                key="editor_os"
-            )
+                    # Reordena pelo número da O.S.
+                    resumo_atualizado["ordem_temp"] = pd.to_numeric(resumo_atualizado["O.S. NUMERO"], errors="coerce")
+                    resumo_atualizado = resumo_atualizado.sort_values("ordem_temp").drop(columns=["ordem_temp"])
 
-           # Botão para gravar as alterações no arquivo CSV
-            if st.button("💾 Salvar Alterações / Exclusões na Tabela", type="primary"):
-                indices_filtrados = df_filtrado.index
-                resumo_sem_filtrados = resumo_de_atendimento.drop(index=indices_filtrados)
-                resumo_atualizado = pd.concat([resumo_sem_filtrados, df_editado], ignore_index=True)
+                    # Garante texto vazio no lugar de None e salva localmente
+                    resumo_atualizado.fillna("").to_csv(caminho, index=False, sep=";", encoding="utf-8-sig")
 
-                # Reordena pelo número da O.S.
-                resumo_atualizado["ordem_temp"] = pd.to_numeric(resumo_atualizado["O.S. NUMERO"], errors="coerce")
-                resumo_atualizado = resumo_atualizado.sort_values("ordem_temp").drop(columns=["ordem_temp"])
+                    # ---> ENVIA O CSV ATUALIZADO PARA O GITHUB <---
+                    salvar_no_github(caminho, "resumo de atendimento.csv", "Atualiza/Exclui OS pelo painel")
 
-                # Garante texto vazio no lugar de None e salva localmente
-                resumo_atualizado.fillna("").to_csv(caminho, index=False, sep=";", encoding="utf-8-sig")
-                
-                # ---> ENVIA O CSV ATUALIZADO PARA O GITHUB <---
-                salvar_no_github(caminho, "resumo de atendimento.csv", "Atualiza/Exclui OS pelo painel")
+                    st.success("✅ Alterações salvas com sucesso!")
+                    st.rerun()
 
-                st.success("✅ Alterações salvas com sucesso!")
-                st.rerun()
+                # Botão para baixar a tabela filtrada (abre direto no Excel com acentos corretos)
+                csv_export = df_filtrado.to_csv(index=False, sep=";", encoding="utf-8-sig").encode("utf-8-sig")
+                nome_arquivo_relatorio = f"Relatorio_Forth_{cliente_filtro.replace(' ', '_')}.csv"
 
-
-            # Botão para baixar a tabela filtrada (abre direto no Excel com acentos corretos)
-            csv_export = df_filtrado.to_csv(index=False, sep=";", encoding="utf-8-sig").encode("utf-8-sig")
-            nome_arquivo_relatorio = f"Relatorio_Forth_{cliente_filtro.replace(' ', '_')}.csv"
-
-            st.download_button(
-                label="📥 Baixar Relatório Filtrado (Planilha Excel/CSV)",
-                data=csv_export,
-                file_name=nome_arquivo_relatorio,
-                mime="text/csv"
-            )
-
-            st.divider()
-
+                st.download_button(
+                    label="📥 Baixar Relatório Filtrado (Planilha Excel/CSV)",
+                    data=csv_export,
+                    file_name=nome_arquivo_relatorio,
+                    mime="text/csv"
+                )
             st.subheader("📲 Gerar Link de Chamado para Técnico (WhatsApp)")
 
             # Calcula o próximo número de O.S. disponível como sugestão
