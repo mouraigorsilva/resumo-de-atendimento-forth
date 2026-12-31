@@ -441,13 +441,12 @@ if caminho.exists():
 else:
     resumo_de_atendimento = pd.DataFrame(columns=colunas)
 
-if not resumo_de_atendimento.empty and "O.S. NUMERO" in resumo_de_atendimento.columns:
-    resumo_de_atendimento["O.S. NUMERO"] = (
-        resumo_de_atendimento["O.S. NUMERO"]
-        .astype(str)
-        .str.replace(r"\.0$", "", regex=True)
-        .str.strip()
-    )
+# Garante que todas as colunas oficiais (incluindo HORA DE ABERTURA) existam mesmo em CSVs antigos
+for col in colunas:
+    if col not in resumo_de_atendimento.columns:
+        resumo_de_atendimento[col] = ""
+resumo_de_atendimento = resumo_de_atendimento[colunas]
+
 
 # --- INÍCIO DA BARRA LATERAL ---
 st.sidebar.write("# FORTH REFRIGERAÇÃO")
