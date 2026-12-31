@@ -1132,6 +1132,8 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                             if novas_fotos_ed:
                                 for offset, foto in enumerate(novas_fotos_ed):
 
+                            if novas_fotos_ed:
+                                for offset, foto in enumerate(novas_fotos_ed):
                                     try:
                                         num_foto = proximo_idx_foto + offset
                                         nome_arq = f"OS_{dados_ed['O.S. NUMERO']}_foto{num_foto}.jpg"
@@ -1140,16 +1142,16 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                                         foto.seek(0)
                                         img = Image.open(foto)
                                         img = ImageOps.exif_transpose(img)
-                                     if img.mode != "RGB":
-                                        img = img.convert("RGB")
+                                        if img.mode != "RGB":
+                                            img = img.convert("RGB")
 
-                                    img.thumbnail((1200, 1200))
-                                    img.save(caminho_f, format="JPEG", quality=85)
+                                        img.thumbnail((1200, 1200))
+                                        img.save(caminho_f, format="JPEG", quality=85)
 
-                                    salvar_no_github(caminho_f, f"fotos_os/{nome_arq}", f"Adiciona foto {nome_arq} na OS {dados_ed['O.S. NUMERO']}")
-                                    novos_nomes.append(nome_arq)
-                                except Exception as erro:
-                                    st.error(f"Erro ao processar foto: {erro}")
+                                        salvar_no_github(caminho_f, f"fotos_os/{nome_arq}", f"Adiciona foto {nome_arq} na OS {dados_ed['O.S. NUMERO']}")
+                                        novos_nomes.append(nome_arq)
+                                    except Exception as erro:
+                                        st.error(f"Erro ao processar foto: {erro}")
 
                         todas_fotos_finais = fotos_mantidas + novos_nomes
 
