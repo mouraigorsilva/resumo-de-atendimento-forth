@@ -734,15 +734,6 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
             st.info("Nenhum atendimento registrado ainda.")
         else:
             
-            st.divider()
-            
-            # Métricas rápidas no topo
-            col1, col2, col3 = st.columns(3)
-            col1.metric("Total de O.S.", len(resumo_de_atendimento))
-            col2.metric("Funcionando (SIM)", (resumo_de_atendimento["EQUIPAMENTO FUNCIONANDO?"] == "SIM").sum())
-            col3.metric("Pendentes (NÃO / PARCIAL)", (resumo_de_atendimento["EQUIPAMENTO FUNCIONANDO?"] != "SIM").sum())
-
-            st.divider()
                        
                        # --- 1. HISTÓRICO E EXPORTAÇÃO DE RELATÓRIOS ---
             with st.expander("📊 Histórico e Exportação de Relatórios", expanded=False):
@@ -1303,6 +1294,16 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                     st.plotly_chart(fig_pizza, use_container_width=True)
                 else:
                     st.info("Selecione pelo menos um cliente acima para montar o gráfico de pizza.")
+                    
+            st.divider()
+            
+            # Métricas rápidas no topo
+            col1, col2, col3 = st.columns(3)
+            col1.metric("Total de O.S.", len(resumo_de_atendimento))
+            col2.metric("Funcionando (SIM)", (resumo_de_atendimento["EQUIPAMENTO FUNCIONANDO?"] == "SIM").sum())
+            col3.metric("Pendentes (NÃO / PARCIAL)", (resumo_de_atendimento["EQUIPAMENTO FUNCIONANDO?"] != "SIM").sum())
+
+            st.divider()
 
     elif senha_digitada != "":
         st.error("❌ Senha incorreta.")
