@@ -647,12 +647,13 @@ if st.sidebar.button("💾 Salvar Atendimento", type="primary", use_container_wi
         if salvar_assinatura_canvas(canvas_tecnico, caminho_ass_tec):
             salvar_no_github(caminho_ass_tec, f"fotos_os/{nome_ass_tec}", f"Assinatura tecnico OS {int(numero)}")
 
-        # 2. Monta a nova linha de dados
+               # 2. Monta a nova linha de dados
         nova_os = pd.DataFrame([{
             "O.S. NUMERO": str(int(numero)),
             "CLIENTE": cliente,
             "CONTATO": contato,
             "DATA DE ABERTURA": data_abertura.strftime("%d/%m/%Y"),
+            "HORA DE ABERTURA": hora_abertura,
             "DATA DE ATENDIMENTO": data_atendimento.strftime("%d/%m/%Y"),
             "HORA DE ENTRADA": hora_entrada.strftime("%H:%M") if hora_entrada else "",
             "HORA DE SAÍDA": hora_saida.strftime("%H:%M") if hora_saida else "",
@@ -665,6 +666,7 @@ if st.sidebar.button("💾 Salvar Atendimento", type="primary", use_container_wi
             "TECNICO": tecnico_responsavel,
             "FOTOS": ", ".join(nomes_fotos)
         }])
+
 
         # 3. Re-lê o CSV atual antes de salvar para nunca perder registros anteriores
         if caminho.exists():
