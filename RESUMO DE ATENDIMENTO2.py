@@ -1301,7 +1301,6 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
             col1.metric("Total de O.S.", len(resumo_de_atendimento))
             col2.metric("Funcionando (SIM)", (resumo_de_atendimento["EQUIPAMENTO FUNCIONANDO?"] == "SIM").sum())
             col3.metric("Pendentes (NÃO / PARCIAL)", (resumo_de_atendimento["EQUIPAMENTO FUNCIONANDO?"] != "SIM").sum())
-
             st.divider()
 
     elif senha_digitada != "":
