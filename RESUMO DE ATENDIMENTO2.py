@@ -674,10 +674,18 @@ if st.sidebar.button("💾 Salvar Atendimento", type="primary", use_container_wi
         else:
             df_atual = pd.DataFrame(columns=colunas)
 
-        resumo_de_atendimento = pd.concat([df_atual, nova_os], ignore_index=True)
+        resumo_de_atendimento = pd.concat([df_atual, nova_os], ignore_index=True).fillna("")
+
+        # Garante que todas as colunas oficiais existam e fiquem na ordem certa
+        for col in colunas:
+            if col not in resumo_de_atendimento.columns:
+                resumo_de_atendimento[col] = ""
+        resumo_de_atendimento = resumo_de_atendimento[colunas]
+
         resumo_de_atendimento.to_csv(caminho, index=False, sep=";", encoding="utf-8-sig")
 
         salvar_no_github(caminho, "resumo de atendimento.csv", f"Salva OS {int(numero)}")
+
 
         # 4. Confirma, guarda a última O.S. para baixar o PDF e mantém os dados na tela
         if not houve_erro_foto:
