@@ -912,142 +912,141 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                             st.success(f"🗑️ Equipamento **{eq_editar_sel}** removido!")
                             st.rerun()
             
-            st.subheader("🏢 Cadastro e Edição de Clientes (CNPJ e Endereço)")
+                        # --- CADASTRO E EDIÇÃO DE CLIENTES (CNPJ E ENDEREÇO) ---
+            with st.expander("🏢 Cadastro e Edição de Clientes (CNPJ e Endereço)", expanded=False):
+                # Garante que as colunas novas existam no arquivo clientes.csv
+                for col_obrigatoria in ["CLIENTE", "CONTATO", "CNPJ", "ENDERECO", "TIPO"]:
+                    if col_obrigatoria not in df_clientes.columns:
+                        df_clientes[col_obrigatoria] = "AVULSO" if col_obrigatoria == "TIPO" else ""
 
-            # Garante que as colunas novas existam no arquivo clientes.csv
-            for col_obrigatoria in ["CLIENTE", "CONTATO", "CNPJ", "ENDERECO", "TIPO"]:
-                if col_obrigatoria not in df_clientes.columns:
-                    df_clientes[col_obrigatoria] = "AVULSO" if col_obrigatoria == "TIPO" else ""
+                tab_novo_cli, tab_edit_cli = st.tabs(["➕ Cadastrar Novo Cliente", "✏️ Editar Cliente Existente"])
 
-            tab_novo_cli, tab_edit_cli = st.tabs(["➕ Cadastrar Novo Cliente", "✏️ Editar Cliente Existente"])
+                # --- ABA 1: CADASTRAR NOVO CLIENTE ---
+                with tab_novo_cli:
+                    c_nc1, c_nc2, c_nc3 = st.columns([2, 1.5, 1])
+                    novo_cliente = c_nc1.text_input("Nome do Cliente / Filial", key="adm_novo_cli").strip().upper()
+                    novo_contato = c_nc2.text_input("Contato (Nome / Telefone)", key="adm_novo_cont").strip()
+                    novo_tipo = c_nc3.selectbox("Modalidade", ["AVULSO", "CONTRATO"], key="adm_novo_tipo")
 
-            # --- ABA 1: CADASTRAR NOVO CLIENTE ---
-            with tab_novo_cli:
-                c_nc1, c_nc2, c_nc3 = st.columns([2, 1.5, 1])
-                novo_cliente = c_nc1.text_input("Nome do Cliente / Filial", key="adm_novo_cli").strip().upper()
-                novo_contato = c_nc2.text_input("Contato (Nome / Telefone)", key="adm_novo_cont").strip()
-                novo_tipo = c_nc3.selectbox("Modalidade", ["AVULSO", "CONTRATO"], key="adm_novo_tipo")
+                    c_nc4, c_nc5 = st.columns([1.2, 2.8])
+                    novo_cnpj = c_nc4.text_input("CNPJ", placeholder="00.000.000/0001-00", key="adm_novo_cnpj").strip()
+                    novo_end = c_nc5.text_input("Endereço Completo", placeholder="Rua, Número, Bairro, Cidade - UF", key="adm_novo_end").strip()
 
-                c_nc4, c_nc5 = st.columns([1.2, 2.8])
-                novo_cnpj = c_nc4.text_input("CNPJ", placeholder="00.000.000/0001-00", key="adm_novo_cnpj").strip()
-                novo_end = c_nc5.text_input("Endereço Completo", placeholder="Rua, Número, Bairro, Cidade - UF", key="adm_novo_end").strip()
+                    if st.button("💾 Salvar Novo Cliente", type="primary", key="btn_adm_salvar_cli"):
+                        if not novo_cliente:
+                            st.warning("⚠️ Informe o nome do cliente.")
+                        elif novo_cliente in lista_clientes:
+                            st.warning("⚠️ Este cliente já está cadastrado. Use a aba 'Editar Cliente Existente'.")
+                        else:
+                            nova_linha_cli = pd.DataFrame([{
+                                "CLIENTE": novo_cliente,
+                                "CONTATO": novo_contato,
+                                "CNPJ": novo_cnpj,
+                                "ENDERECO": novo_end,
+                                "TIPO": novo_tipo
+                            }])
+                            df_clientes = pd.concat([df_clientes, nova_linha_cli], ignore_index=True)
+                            df_clientes.fillna("").to_csv(caminho_clientes, index=False, sep=";", encoding="utf-8-sig")
+                            salvar_no_github(caminho_clientes, "clientes.csv", f"Cadastra cliente {novo_cliente}")
+                            st.success(f"✅ Cliente **{novo_cliente}** cadastrado com sucesso!")
+                            st.rerun()
 
-                if st.button("💾 Salvar Novo Cliente", type="primary", key="btn_adm_salvar_cli"):
-                    if not novo_cliente:
-                        st.warning("⚠️ Informe o nome do cliente.")
-                    elif novo_cliente in lista_clientes:
-                        st.warning("⚠️ Este cliente já está cadastrado. Use a aba 'Editar Cliente Existente'.")
+                # --- ABA 2: EDITAR CLIENTE EXISTENTE ---
+                with tab_edit_cli:
+                    cli_editar_sel = st.selectbox("Selecione o cliente para editar:", [""] + lista_clientes, key="adm_sel_edit_cli")
+                    if cli_editar_sel:
+                        idx_cli = df_clientes[df_clientes["CLIENTE"] == cli_editar_sel].index[0]
+                        dados_cli_atual = df_clientes.loc[idx_cli].fillna("")
+
+                        c_ec1, c_ec2, c_ec3 = st.columns([2, 1.5, 1])
+                        ed_cli_nome = c_ec1.text_input("Nome do Cliente", value=str(dados_cli_atual["CLIENTE"]), key=f"ed_nome_{cli_editar_sel}").strip().upper()
+                        ed_cli_cont = c_ec2.text_input("Contato", value=str(dados_cli_atual["CONTATO"]), key=f"ed_cont_{cli_editar_sel}").strip()
+
+                        tipos_cli = ["AVULSO", "CONTRATO"]
+                        idx_tipo_c = tipos_cli.index(str(dados_cli_atual["TIPO"])) if str(dados_cli_atual["TIPO"]) in tipos_cli else 0
+                        ed_cli_tipo = c_ec3.selectbox("Modalidade", tipos_cli, index=idx_tipo_c, key=f"ed_tipo_{cli_editar_sel}")
+
+                        c_ec4, c_ec5 = st.columns([1.2, 2.8])
+                        ed_cli_cnpj = c_ec4.text_input("CNPJ", value=str(dados_cli_atual["CNPJ"]), key=f"ed_cnpj_{cli_editar_sel}").strip()
+                        ed_cli_end = c_ec5.text_input("Endereço Completo", value=str(dados_cli_atual["ENDERECO"]), key=f"ed_end_{cli_editar_sel}").strip()
+
+                        if st.button("💾 Atualizar Cadastro do Cliente", type="primary", key="btn_adm_atualizar_cli"):
+                            df_clientes.loc[idx_cli, "CLIENTE"] = ed_cli_nome
+                            df_clientes.loc[idx_cli, "CONTATO"] = ed_cli_cont
+                            df_clientes.loc[idx_cli, "CNPJ"] = ed_cli_cnpj
+                            df_clientes.loc[idx_cli, "ENDERECO"] = ed_cli_end
+                            df_clientes.loc[idx_cli, "TIPO"] = ed_cli_tipo
+
+                            df_clientes.fillna("").to_csv(caminho_clientes, index=False, sep=";", encoding="utf-8-sig")
+                            salvar_no_github(caminho_clientes, "clientes.csv", f"Atualiza cadastro de {ed_cli_nome}")
+                            st.success(f"✅ Cadastro de **{ed_cli_nome}** atualizado com sucesso!")
+                            st.rerun()
+
+
+            # --- EDITOR DE ORDEM DE SERVIÇO ---
+            with st.expander("📋 Editor de Ordem de Serviço", expanded=False):
+                # Inverte a tabela para mostrar sempre a última O.S. primeiro (estilo e-mail)
+                df_os_recentes = resumo_de_atendimento.iloc[::-1]
+
+                opcoes_os = [
+                    f"O.S. {row['O.S. NUMERO']} - {row['CLIENTE']} ({row['DATA DE ATENDIMENTO']})"
+                    for _, row in df_os_recentes.iterrows()
+                ]
+
+                os_para_editar = st.selectbox(
+                    "Selecione a O.S. para editar, anexar fotos ou baixar PDF:",
+                    opcoes_os,
+                    key="select_editar_os"
+                )
+
+                if os_para_editar:
+                    pos_lista = opcoes_os.index(os_para_editar)
+                    idx_ed = df_os_recentes.index[pos_lista]
+                    dados_ed = resumo_de_atendimento.loc[idx_ed].fillna("")
+                    pasta_fotos = Path(__file__).parent / "fotos_os"
+                    os_num_atual = dados_ed["O.S. NUMERO"]
+
+                    # --- PARTE 1: DADOS GERAIS, PROBLEMA E PARECER TÉCNICO ---
+                    col_e1, col_e2 = st.columns(2)
+                    ed_cliente = col_e1.text_input("Cliente", value=str(dados_ed["CLIENTE"]), key=f"ed_cli_{os_num_atual}")
+                    ed_contato = col_e2.text_input("Contato", value=str(dados_ed["CONTATO"]), key=f"ed_cont_{os_num_atual}")
+
+                    col_e3, col_e4, col_e4b, col_e5 = st.columns([1, 1, 1, 2])
+                    ed_data_ab = col_e3.text_input("Data Abertura", value=str(dados_ed.get("DATA DE ABERTURA", "")), key=f"ed_dab_{os_num_atual}")
+                    ed_hora_ab = col_e4.text_input("Hora Abertura", value=str(dados_ed.get("HORA DE ABERTURA", "")), key=f"ed_hab_{os_num_atual}")
+                    ed_data_at = col_e4b.text_input("Data Atendimento", value=str(dados_ed.get("DATA DE ATENDIMENTO", "")), key=f"ed_dat_{os_num_atual}")
+                    ed_equipamento = col_e5.text_input("Equipamento", value=str(dados_ed.get("EQUIPAMENTO", "")), key=f"ed_eq_{os_num_atual}")
+
+                    col_e6, col_e7, col_e8, col_e9 = st.columns(4)
+                    ed_hora_in = col_e6.text_input("Hora Entrada", value=str(dados_ed["HORA DE ENTRADA"]), key=f"ed_hin_{os_num_atual}")
+                    ed_hora_out = col_e7.text_input("Hora Saída", value=str(dados_ed["HORA DE SAÍDA"]), key=f"ed_hout_{os_num_atual}")
+
+                    opcoes_func = ["SIM", "NÃO", "PARCIALMENTE"]
+                    idx_func = opcoes_func.index(str(dados_ed["EQUIPAMENTO FUNCIONANDO?"])) if str(dados_ed["EQUIPAMENTO FUNCIONANDO?"]) in opcoes_func else 0
+                    ed_func = col_e8.selectbox("Funcionando?", opcoes_func, index=idx_func, key=f"ed_func_{os_num_atual}")
+                    ed_tecnico = col_e9.text_input("Técnico", value=str(dados_ed["TECNICO"]), key=f"ed_tec_{os_num_atual}")
+
+                    ed_problema = st.text_area("Problema Relatado", value=str(dados_ed["PROBLEMA"]), key=f"ed_prob_{os_num_atual}")
+                    ed_parecer = st.text_area("Parecer Técnico", value=str(dados_ed["PARECER TECNICO"]), key=f"ed_par_{os_num_atual}")
+
+                    # --- MEIO: ASSISTENTE DE PADRONIZAÇÃO DE PEÇAS ---
+                    caminho_pecas = Path(__file__).parent / "pecas.csv"
+                    if caminho_pecas.exists():
+                        try:
+                            df_pecas_cat = pd.read_csv(caminho_pecas, sep=None, engine="python", encoding="utf-8-sig").fillna("")
+                        except UnicodeDecodeError:
+                            df_pecas_cat = pd.read_csv(caminho_pecas, sep=None, engine="python", encoding="latin-1").fillna("")
+                        col_pecas = df_pecas_cat.iloc[:, 0].astype(str).str.strip()
+                        lista_pecas_cat = sorted([p for p in col_pecas.unique().tolist() if p and p.upper() not in ("PECA", "PEÇA")])
                     else:
-                        nova_linha_cli = pd.DataFrame([{
-                            "CLIENTE": novo_cliente,
-                            "CONTATO": novo_contato,
-                            "CNPJ": novo_cnpj,
-                            "ENDERECO": novo_end,
-                            "TIPO": novo_tipo
-                        }])
-                        df_clientes = pd.concat([df_clientes, nova_linha_cli], ignore_index=True)
-                        df_clientes.fillna("").to_csv(caminho_clientes, index=False, sep=";", encoding="utf-8-sig")
-                        salvar_no_github(caminho_clientes, "clientes.csv", f"Cadastra cliente {novo_cliente}")
-                        st.success(f"✅ Cliente **{novo_cliente}** cadastrado com sucesso!")
-                        st.rerun()
+                        lista_pecas_cat = []
 
-            # --- ABA 2: EDITAR CLIENTE EXISTENTE ---
-            with tab_edit_cli:
-                cli_editar_sel = st.selectbox("Selecione o cliente para editar:", [""] + lista_clientes, key="adm_sel_edit_cli")
-                if cli_editar_sel:
-                    idx_cli = df_clientes[df_clientes["CLIENTE"] == cli_editar_sel].index[0]
-                    dados_cli_atual = df_clientes.loc[idx_cli].fillna("")
+                    if f"ed_pu_txt_{os_num_atual}" not in st.session_state:
+                        st.session_state[f"ed_pu_txt_{os_num_atual}"] = str(dados_ed["PECAS USADAS"])
+                    if f"ed_pn_txt_{os_num_atual}" not in st.session_state:
+                        st.session_state[f"ed_pn_txt_{os_num_atual}"] = str(dados_ed["PECAS NECESSARIAS"])
 
-                    c_ec1, c_ec2, c_ec3 = st.columns([2, 1.5, 1])
-                    ed_cli_nome = c_ec1.text_input("Nome do Cliente", value=str(dados_cli_atual["CLIENTE"]), key=f"ed_nome_{cli_editar_sel}").strip().upper()
-                    ed_cli_cont = c_ec2.text_input("Contato", value=str(dados_cli_atual["CONTATO"]), key=f"ed_cont_{cli_editar_sel}").strip()
-                    
-                    tipos_cli = ["AVULSO", "CONTRATO"]
-                    idx_tipo_c = tipos_cli.index(str(dados_cli_atual["TIPO"])) if str(dados_cli_atual["TIPO"]) in tipos_cli else 0
-                    ed_cli_tipo = c_ec3.selectbox("Modalidade", tipos_cli, index=idx_tipo_c, key=f"ed_tipo_{cli_editar_sel}")
-
-                    c_ec4, c_ec5 = st.columns([1.2, 2.8])
-                    ed_cli_cnpj = c_ec4.text_input("CNPJ", value=str(dados_cli_atual["CNPJ"]), key=f"ed_cnpj_{cli_editar_sel}").strip()
-                    ed_cli_end = c_ec5.text_input("Endereço Completo", value=str(dados_cli_atual["ENDERECO"]), key=f"ed_end_{cli_editar_sel}").strip()
-
-                    if st.button("💾 Atualizar Cadastro do Cliente", type="primary", key="btn_adm_atualizar_cli"):
-                        df_clientes.loc[idx_cli, "CLIENTE"] = ed_cli_nome
-                        df_clientes.loc[idx_cli, "CONTATO"] = ed_cli_cont
-                        df_clientes.loc[idx_cli, "CNPJ"] = ed_cli_cnpj
-                        df_clientes.loc[idx_cli, "ENDERECO"] = ed_cli_end
-                        df_clientes.loc[idx_cli, "TIPO"] = ed_cli_tipo
-
-                        df_clientes.fillna("").to_csv(caminho_clientes, index=False, sep=";", encoding="utf-8-sig")
-                        salvar_no_github(caminho_clientes, "clientes.csv", f"Atualiza cadastro de {ed_cli_nome}")
-                        st.success(f"✅ Cadastro de **{ed_cli_nome}** atualizado com sucesso!")
-                        st.rerun()
-
-            st.divider()
-
-            st.subheader("📋 Editor de Ordem de Serviço")
-            # --- CONSULTAR, EDITAR E GERAR PDF DE O.S. ANTERIOR ---
-            # Inverte a tabela para mostrar sempre a última O.S. primeiro (estilo e-mail)
-            df_os_recentes = resumo_de_atendimento.iloc[::-1]
-
-            opcoes_os = [
-                f"O.S. {row['O.S. NUMERO']} - {row['CLIENTE']} ({row['DATA DE ATENDIMENTO']})"
-                for _, row in df_os_recentes.iterrows()
-            ]
-
-            os_para_editar = st.selectbox(
-                "Selecione a O.S. para editar, anexar fotos ou baixar PDF:",
-                opcoes_os,
-                key="select_editar_os"
-            )
-
-            if os_para_editar:
-                pos_lista = opcoes_os.index(os_para_editar)
-                idx_ed = df_os_recentes.index[pos_lista]
-                dados_ed = resumo_de_atendimento.loc[idx_ed].fillna("")
-                pasta_fotos = Path(__file__).parent / "fotos_os"
-                os_num_atual = dados_ed["O.S. NUMERO"]
-
-                # --- PARTE 1: DADOS GERAIS, PROBLEMA E PARECER TÉCNICO ---
-                col_e1, col_e2 = st.columns(2)
-                ed_cliente = col_e1.text_input("Cliente", value=str(dados_ed["CLIENTE"]), key=f"ed_cli_{os_num_atual}")
-                ed_contato = col_e2.text_input("Contato", value=str(dados_ed["CONTATO"]), key=f"ed_cont_{os_num_atual}")
-
-                col_e3, col_e4, col_e4b, col_e5 = st.columns([1, 1, 1, 2])
-                ed_data_ab = col_e3.text_input("Data Abertura", value=str(dados_ed.get("DATA DE ABERTURA", "")), key=f"ed_dab_{os_num_atual}")
-                ed_hora_ab = col_e4.text_input("Hora Abertura", value=str(dados_ed.get("HORA DE ABERTURA", "")), key=f"ed_hab_{os_num_atual}")
-                ed_data_at = col_e4b.text_input("Data Atendimento", value=str(dados_ed.get("DATA DE ATENDIMENTO", "")), key=f"ed_dat_{os_num_atual}")
-                ed_equipamento = col_e5.text_input("Equipamento", value=str(dados_ed.get("EQUIPAMENTO", "")), key=f"ed_eq_{os_num_atual}")
-
-                col_e6, col_e7, col_e8, col_e9 = st.columns(4)
-                ed_hora_in = col_e6.text_input("Hora Entrada", value=str(dados_ed["HORA DE ENTRADA"]), key=f"ed_hin_{os_num_atual}")
-                ed_hora_out = col_e7.text_input("Hora Saída", value=str(dados_ed["HORA DE SAÍDA"]), key=f"ed_hout_{os_num_atual}")
-                
-                opcoes_func = ["SIM", "NÃO", "PARCIALMENTE"]
-                idx_func = opcoes_func.index(str(dados_ed["EQUIPAMENTO FUNCIONANDO?"])) if str(dados_ed["EQUIPAMENTO FUNCIONANDO?"]) in opcoes_func else 0
-                ed_func = col_e8.selectbox("Funcionando?", opcoes_func, index=idx_func, key=f"ed_func_{os_num_atual}")
-                ed_tecnico = col_e9.text_input("Técnico", value=str(dados_ed["TECNICO"]), key=f"ed_tec_{os_num_atual}")
-
-                ed_problema = st.text_area("Problema Relatado", value=str(dados_ed["PROBLEMA"]), key=f"ed_prob_{os_num_atual}")
-                ed_parecer = st.text_area("Parecer Técnico", value=str(dados_ed["PARECER TECNICO"]), key=f"ed_par_{os_num_atual}")
-
-                # --- MEIO: ASSISTENTE DE PADRONIZAÇÃO DE PEÇAS (ENTRE PARECER E PEÇAS USADAS) ---
-                caminho_pecas = Path(__file__).parent / "pecas.csv"
-                if caminho_pecas.exists():
-                    try:
-                        df_pecas_cat = pd.read_csv(caminho_pecas, sep=None, engine="python", encoding="utf-8-sig").fillna("")
-                    except UnicodeDecodeError:
-                        df_pecas_cat = pd.read_csv(caminho_pecas, sep=None, engine="python", encoding="latin-1").fillna("")
-                    col_pecas = df_pecas_cat.iloc[:, 0].astype(str).str.strip()
-                    lista_pecas_cat = sorted([p for p in col_pecas.unique().tolist() if p and p.upper() not in ("PECA", "PEÇA")])
-                else:
-                    lista_pecas_cat = []
-
-                if f"ed_pu_txt_{os_num_atual}" not in st.session_state:
-                    st.session_state[f"ed_pu_txt_{os_num_atual}"] = str(dados_ed["PECAS USADAS"])
-                if f"ed_pn_txt_{os_num_atual}" not in st.session_state:
-                    st.session_state[f"ed_pn_txt_{os_num_atual}"] = str(dados_ed["PECAS NECESSARIAS"])
-
-                with st.expander("🔩 Padronizar Peças do Catálogo (Formatar Rascunho para PDF Oficial)", expanded=False):
+                    st.markdown("**🔩 Padronizar Peças do Catálogo (Formatar Rascunho para PDF Oficial):**")
                     c_p1, c_p2, c_p3, c_p4 = st.columns([1.2, 1, 1, 2.5])
                     destino_peca = c_p1.selectbox("Inserir em:", ["PEÇAS USADAS", "PEÇAS NECESSÁRIAS"], key=f"dest_p_{os_num_atual}")
                     qtd_ed_p = c_p2.number_input("Qtd", min_value=1, value=1, step=1, key=f"qtd_p_{os_num_atual}")
@@ -1066,73 +1065,73 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                             st.session_state[chave_alvo] = (texto_atual + "\n" + linha_formatada).strip()
                             st.rerun()
 
-                # --- PARTE 2: PEÇAS, FOTOS E BOTÃO DE SALVAR ---
-                with st.form(key=f"form_edicao_{os_num_atual}"):
-                    ed_pecas_usadas = st.text_area("Peças Usadas", key=f"ed_pu_txt_{os_num_atual}")
-                    ed_pecas_nec = st.text_area("Peças Necessárias", key=f"ed_pn_txt_{os_num_atual}")
+                    # --- PARTE 2: PEÇAS, FOTOS E BOTÃO DE SALVAR ---
+                    with st.form(key=f"form_edicao_{os_num_atual}"):
+                        ed_pecas_usadas = st.text_area("Peças Usadas", key=f"ed_pu_txt_{os_num_atual}")
+                        ed_pecas_nec = st.text_area("Peças Necessárias", key=f"ed_pn_txt_{os_num_atual}")
 
+                        # Mostra as fotos já anexadas com prévia visual e opção de exclusão
+                        fotos_atuais_str = str(dados_ed.get("FOTOS", "")).strip()
+                        lista_fotos_atuais = [f.strip() for f in fotos_atuais_str.split(",") if f.strip() and f.strip().lower() != "nan"]
 
-                    # Mostra as fotos já anexadas com prévia visual e opção de exclusão
-                    fotos_atuais_str = str(dados_ed.get("FOTOS", "")).strip()
-                    lista_fotos_atuais = [f.strip() for f in fotos_atuais_str.split(",") if f.strip() and f.strip().lower() != "nan"]
-                    
-                    fotos_para_remover = []
+                        fotos_para_remover = []
 
-                    if lista_fotos_atuais:
-                        st.markdown(f"**📸 Fotos já anexadas nesta O.S. ({len(lista_fotos_atuais)}):**")
-                        cols_prev = st.columns(min(len(lista_fotos_atuais), 4))
-                        for i, nome_f in enumerate(lista_fotos_atuais):
-                            caminho_prev = pasta_fotos / nome_f
-                            with cols_prev[i % 4]:
-                                if caminho_prev.exists():
-                                    st.image(str(caminho_prev), caption=nome_f, use_container_width=True)
-                                else:
-                                    st.caption(nome_f)
+                        if lista_fotos_atuais:
+                            st.markdown(f"**📸 Fotos já anexadas nesta O.S. ({len(lista_fotos_atuais)}):**")
+                            cols_prev = st.columns(min(len(lista_fotos_atuais), 2))
+                            for i, nome_f in enumerate(lista_fotos_atuais):
+                                caminho_prev = pasta_fotos / nome_f
+                                with cols_prev[i % 2]:
+                                    if caminho_prev.exists():
+                                        st.image(str(caminho_prev), caption=nome_f, use_container_width=True)
+                                    else:
+                                        st.caption(nome_f)
 
-                        fotos_para_remover = st.multiselect(
-                            "🗑️ Selecione fotos antigas que deseja APAGAR desta O.S.:",
-                            options=lista_fotos_atuais,
-                            key=f"del_fotos_{dados_ed['O.S. NUMERO']}"
+                            fotos_para_remover = st.multiselect(
+                                "🗑️ Selecione fotos antigas que deseja APAGAR desta O.S.:",
+                                options=lista_fotos_atuais,
+                                key=f"del_fotos_{dados_ed['O.S. NUMERO']}"
+                            )
+                        else:
+                            st.info("📸 Nenhuma foto anexada nesta O.S. ainda.")
+
+                        # Upload para acrescentar novas fotos sem apagar as que foram mantidas
+                        novas_fotos_ed = st.file_uploader(
+                            "➕ Anexar Novas Fotos a esta O.S.",
+                            accept_multiple_files=True,
+                            key=f"up_fotos_{dados_ed['O.S. NUMERO']}"
                         )
-                    else:
-                        st.info("📸 Nenhuma foto anexada nesta O.S. ainda.")
 
-                    # Upload para acrescentar novas fotos sem apagar as que foram mantidas
-                    novas_fotos_ed = st.file_uploader(
-                        "➕ Anexar Novas Fotos a esta O.S.",
-                        accept_multiple_files=True,
-                        key=f"up_fotos_{dados_ed['O.S. NUMERO']}"
-                    )
+                        salvar_edicao = st.form_submit_button("💾 Salvar Edição e Atualizar Fotos", type="primary")
 
-                    salvar_edicao = st.form_submit_button("💾 Salvar Edição e Atualizar Fotos", type="primary")
+                        if salvar_edicao:
+                            pasta_fotos.mkdir(exist_ok=True)
 
-                    if salvar_edicao:
-                        pasta_fotos.mkdir(exist_ok=True)
+                            # 1. Remove as fotos marcadas para exclusão (do disco e do GitHub)
+                            fotos_mantidas = []
+                            for nome_f in lista_fotos_atuais:
+                                if nome_f in fotos_para_remover:
+                                    arq_local = pasta_fotos / nome_f
+                                    if arq_local.exists():
+                                        arq_local.unlink()
+                                    deletar_no_github(f"fotos_os/{nome_f}", f"Remove foto {nome_f} da OS {dados_ed['O.S. NUMERO']}")
+                                else:
+                                    fotos_mantidas.append(nome_f)
 
-                        # 1. Remove as fotos marcadas para exclusão (do disco e do GitHub)
-                        fotos_mantidas = []
-                        for nome_f in lista_fotos_atuais:
-                            if nome_f in fotos_para_remover:
-                                arq_local = pasta_fotos / nome_f
-                                if arq_local.exists():
-                                    arq_local.unlink()
-                                deletar_no_github(f"fotos_os/{nome_f}", f"Remove foto {nome_f} da OS {dados_ed['O.S. NUMERO']}")
-                            else:
-                                fotos_mantidas.append(nome_f)
+                            # 2. Descobre o maior número de foto já usado para nunca repetir nome
+                            numeros_usados = []
+                            for nome_f in fotos_mantidas:
+                                try:
+                                    num_str = nome_f.split("_foto")[1].split(".")[0]
+                                    numeros_usados.append(int(num_str))
+                                except Exception:
+                                    pass
+                            proximo_idx_foto = (max(numeros_usados) + 1) if numeros_usados else 1
 
-                        # 2. Descobre o maior número de foto já usado para nunca repetir nome
-                        numeros_usados = []
-                        for nome_f in fotos_mantidas:
-                            try:
-                                num_str = nome_f.split("_foto")[1].split(".")[0]
-                                numeros_usados.append(int(num_str))
-                            except Exception:
-                                pass
-                        proximo_idx_foto = (max(numeros_usados) + 1) if numeros_usados else 1
+                            novos_nomes = []
+                            if novas_fotos_ed:
+                                for offset, foto in enumerate(novas_fotos_ed):
 
-                        novos_nomes = []
-                        if novas_fotos_ed:
-                            for offset, foto in enumerate(novas_fotos_ed):
                                 try:
                                     num_foto = proximo_idx_foto + offset
                                     nome_arq = f"OS_{dados_ed['O.S. NUMERO']}_foto{num_foto}.jpg"
@@ -1154,7 +1153,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
 
                         todas_fotos_finais = fotos_mantidas + novos_nomes
 
-                         # 3. Atualiza os dados na linha exata do DataFrame
+                        # 3. Atualiza os dados na linha exata do DataFrame
                         resumo_de_atendimento.loc[idx_ed, "CLIENTE"] = ed_cliente
                         resumo_de_atendimento.loc[idx_ed, "CONTATO"] = ed_contato
                         resumo_de_atendimento.loc[idx_ed, "DATA DE ABERTURA"] = ed_data_ab
@@ -1171,7 +1170,6 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                         resumo_de_atendimento.loc[idx_ed, "TECNICO"] = ed_tecnico
                         resumo_de_atendimento.loc[idx_ed, "FOTOS"] = ", ".join(todas_fotos_finais)
 
-
                         # 4. Salva no disco e sincroniza com o GitHub
                         resumo_de_atendimento.fillna("").to_csv(caminho, index=False, sep=";", encoding="utf-8-sig")
                         salvar_no_github(caminho, "resumo de atendimento.csv", f"Edita OS {dados_ed['O.S. NUMERO']}")
@@ -1179,7 +1177,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                         st.success(f"✅ O.S. {dados_ed['O.S. NUMERO']} atualizada com sucesso!")
                         st.rerun()
 
-                              # --- PDF DA O.S. SELECIONADA LOGO ABAIXO DO BOTÃO DE SALVAR ---
+                # --- PDF DA O.S. SELECIONADA LOGO ABAIXO DO BOTÃO DE SALVAR ---
                 st.markdown("#### 📄 PDF desta Ordem de Serviço")
                 pdf_antigo = gerar_pdf_os(dados_ed, pasta_fotos)
 
@@ -1218,9 +1216,13 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                         """.replace("__B64__", b64_print)
                         components.html(html_impressao, height=0, width=0)
 
-                exibir_previa_pdf(pdf_antigo, titulo=f"👁️ Pré-visualizar O.S. {dados_ed['O.S. NUMERO']}", aberto=False, chave=f"pdf_edicao_{dados_ed['O.S. NUMERO']}")
+                # Pré-visualização direta do PDF (sem expander aninhado)
+                b64_prev = base64.b64encode(pdf_antigo).decode("utf-8")
+                st.markdown(
+                    f'<iframe src="data:application/pdf;base64,{b64_prev}" width="100%" height="600" type="application/pdf"></iframe>',
+                    unsafe_allow_html=True
+                )
 
-            st.divider()
            
             # --- 1. GRÁFICO DE BARRAS (RANKING CONTRATO VS AVULSO) ---
             st.subheader("📊 Ranking de Atendimentos por Cliente / Filial")
