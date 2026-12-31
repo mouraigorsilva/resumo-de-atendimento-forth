@@ -1,11 +1,11 @@
-﻿O.S. NUMERO;CLIENTE;CONTATO;DATA DE ABERTURA;DATA DE ATENDIMENTO;HORA DE ENTRADA;HORA DE SAÍDA;EQUIPAMENTO;PROBLEMA;PARECER TECNICO;PECAS USADAS;PECAS NECESSARIAS;EQUIPAMENTO FUNCIONANDO?;TECNICO;FOTOS
-1;SPK GUADALUPE;EVERSON / JESSÉ;30/11/2026;30/11/2026;10:00;15:00;BALCÃO DO AÇOUGUE;SUBSTITUIÇÃO DE COMPRESSOR AVARIADO.;FOI REALAIZADO A SUBSTITUIÇÃO DO COMPRESSOR, SENSOR DE TEMPERATURA  DO BALCÃO E FEITO AJUSTE DAS PRESSÕES DO SISTEMA;01 PÇ SENSOR DE TEMPERATURA, 01 BOTIJA DE GÁS REFRIGERANTE R22.;05 LITROS DE ÓLEO MONTERAL B5.2 PARA R22, 01 PÇ FILTRO 5/8 DML165.;SIM;IGOR;
-2;LAR FABIANO DE CRISTO; ILKA;01/12/2026;01/12/2026;13:00;14:00;AR CONDICIONADO CENTRAL (SELF);CONGELAMENTO DA SERPENTINA DO AR CONDICIONADO DO 4º ANDAR.;APÓS VERIFICAR AS PRESSÕES DO SISTEMA CONSTATOU-SE DEFIÊNCIA DE GÁS REFRIGERANTE NO SISTEMA. NECESSÁRIO A REPOSIÇÃO DA CARGA PARA NORMALIZAR A OPERAÇÃO DO EQUIPAMENTO.;NÃO;GÁS REFRIGERANTE R22;SIM;MOISÉS;OS_20.0_foto1.jpg
-3;SPK GUADALUPE;EVERSON / JESSÉ;01/12/2026;01/12/2026;11:00;13:00;BALCÃO DO AÇOUGUE;"VISTA TÉCNICA PARA REVISÃO E ACOMPANHAMENTO PÓS STARTUP DO COMPRESSOR. 
+﻿O.S. NUMERO;CLIENTE;CONTATO;DATA DE ABERTURA;HORA DE ABERTURA;DATA DE ATENDIMENTO;HORA DE ENTRADA;HORA DE SAÍDA;EQUIPAMENTO;PROBLEMA;PARECER TECNICO;PECAS USADAS;PECAS NECESSARIAS;EQUIPAMENTO FUNCIONANDO?;TECNICO;FOTOS
+1;SPK GUADALUPE;EVERSON / JESSÉ;30/11/2026;;30/11/2026;10:00;15:00;BALCÃO DO AÇOUGUE;SUBSTITUIÇÃO DE COMPRESSOR AVARIADO.;FOI REALAIZADO A SUBSTITUIÇÃO DO COMPRESSOR, SENSOR DE TEMPERATURA  DO BALCÃO E FEITO AJUSTE DAS PRESSÕES DO SISTEMA;01 PÇ SENSOR DE TEMPERATURA, 01 BOTIJA DE GÁS REFRIGERANTE R22.;05 LITROS DE ÓLEO MONTERAL B5.2 PARA R22, 01 PÇ FILTRO 5/8 DML165.;SIM;IGOR;
+2;LAR FABIANO DE CRISTO; ILKA;01/12/2026;;01/12/2026;13:00;14:00;AR CONDICIONADO CENTRAL (SELF);CONGELAMENTO DA SERPENTINA DO AR CONDICIONADO DO 4º ANDAR.;APÓS VERIFICAR AS PRESSÕES DO SISTEMA CONSTATOU-SE DEFIÊNCIA DE GÁS REFRIGERANTE NO SISTEMA. NECESSÁRIO A REPOSIÇÃO DA CARGA PARA NORMALIZAR A OPERAÇÃO DO EQUIPAMENTO.;NÃO;GÁS REFRIGERANTE R22;SIM;MOISÉS;OS_20.0_foto1.jpg
+3;SPK GUADALUPE;EVERSON / JESSÉ;01/12/2026;;01/12/2026;11:00;13:00;BALCÃO DO AÇOUGUE;"VISTA TÉCNICA PARA REVISÃO E ACOMPANHAMENTO PÓS STARTUP DO COMPRESSOR. 
 ";Efetuou-se a verificação e o ajuste dos parâmetros dos balcões refrigerados. Além disso, realizou-se a desconexão e a soltura do compressor da base da câmara de resfriados, preparando o equipamento para envio à retífica.;NÃO;"05 litros de óleo 160p 
 01 PÇ.  BOTIJA Gas r22
 01 PÇ . Filtro de 5/8 ";SIM;WALLACE;OS_6.0_foto1.jpg, OS_6.0_foto2.jpg
-4;SÃO RAFAEL;Tayara;01/12/2026;01/12/2026;15:50;15:00;CAMARA DE CONGELADOS;"Não estar operando 
+4;SÃO RAFAEL;Tayara;01/12/2026;;01/12/2026;15:50;15:00;CAMARA DE CONGELADOS;"Não estar operando 
 ";"Ao chegar ao local, a câmara já estava em sua operação normal (-13 °C). Foi informado pelo cliente que anteriormente não estavam conseguindo ligá-la.
 Temperatura na saída: -17 °C.
 Observações: A cliente relatou outros problemas nas câmaras:
@@ -17,69 +17,69 @@ Por fim, realizou-se uma orientação à cliente sobre a altura adequada para o 
 ";NÃO;"soleira 
 Travas do quadro de comando 
 Transformador da lâmpadas ";SIM;WALLACE;OS_4_foto1.jpg, OS_4_foto2.jpg, OS_4_foto3.jpg, OS_4_foto4.jpg, OS_4_foto5.jpg, OS_4_foto6.jpg
-5;RENATO;RENATO;01/12/2026;01/12/2026;14:00;15:00;CAMARA DE CONGELADOS;VISITA TÉCNICA PARA ORÇAMENTO;"FORAM VERIFICADOS  AS CONDIÇÕES DO EQUIPAMENTO E DURANTE A VISITA O MESMO NÃO ATINGIU A TEMPERATURA DE CONTROLE -18°
+5;RENATO;RENATO;01/12/2026;;01/12/2026;14:00;15:00;CAMARA DE CONGELADOS;VISITA TÉCNICA PARA ORÇAMENTO;"FORAM VERIFICADOS  AS CONDIÇÕES DO EQUIPAMENTO E DURANTE A VISITA O MESMO NÃO ATINGIU A TEMPERATURA DE CONTROLE -18°
 
 ";NÃO;GÁS REFRIGERANTE, VAL. SOLENÓIDE, CONTROLADOR DE TEMPERATURA, RECOMENDA-SE REALIZAR O RETROFIT DO SISTEMA . ;SIM;IGOR;
-6;SPK EDEN;HEITOR / JORGE;02/12/2026;02/12/2026;10:00;17:00;BALCÃO DE BANDEJA AUTO ATENDIMENTO;"ALTA TEMPERATURA
+6;SPK EDEN;HEITOR / JORGE;02/12/2026;;02/12/2026;10:00;17:00;BALCÃO DE BANDEJA AUTO ATENDIMENTO;"ALTA TEMPERATURA
 ";"APÓS A LIMPEZA  REALIZADA PELOS COLABORADORES A COIFA DOS VENTILADORES NÃO FOI POSICIONADA CORRETYAMENTE, DEIXANDO A VENTILAÇÃO INSUFICIENTE.  FOI REPOSICIONADO VOLTANDO A NORMALIDADE.
 ""DEFEITO COLOCADO!""";NÃO;NÃO;SIM;WALLACE;
-7;FRIGANSO SJM;MARCIO;02/12/2026;02/12/2026;10:00;17:00;CORREDOR TENDAL, CONTAINER-REFRIGERADO;"1- SUBSTITUIÇÃO DE COMPRESSOR AVARIADO.
+7;FRIGANSO SJM;MARCIO;02/12/2026;;02/12/2026;10:00;17:00;CORREDOR TENDAL, CONTAINER-REFRIGERADO;"1- SUBSTITUIÇÃO DE COMPRESSOR AVARIADO.
 2-BAIXO RENDIMENTO.";"EQUI. 1 _ REALIZADO A SUBSTITUIÇÃO DO COMPRESSOR BEM COMO A SUBSTITUIÇÃO DO FILTRO E CORREÇÃO DA CARGA DE GÁS REFRIGERANTE.
 EQUI. 2_ REALIZADO A LAVAGEM DO CONDENSADOR REMOTO E A SUBSTITUIÇÃO DE MOTORES AVARIADOS POR DOIS PROVISÓROS.";"01 PÇ COMPRESSOR MT160 380V DA MARCA DANFOSS.
 01 PÇ FILTRO SECADOR DML 165.
 01 PÇ BOTIJA DE GÁS REFRIGERANTE R22.
 02 PÇ MOTO VENTILADOR 600MM 220V MONO.
 ";02 MOTO VENTILADOR DE 800MM TRIFASE 220V/380V;SIM;MOISÉS;OS_7.0_foto1.jpg
-8;FRIGANSO PENHA;JORGE;02/12/2026;02/12/2026;10:00;17:00;CAMARA DE CONGELADOS 5, CAMARA DE CONGELADOS;ALTA TEMPERATURA / BAIXO RENDIMENTO;"C.5._ FORAM REALIZADOS OS SERVIÇOS DE LAVAGEM DO CONDENSADOR REMOTO, SUBSTITUIÇÃO DO PRESSOTATO E MANGUEIRAS.
+8;FRIGANSO PENHA;JORGE;02/12/2026;;02/12/2026;10:00;17:00;CAMARA DE CONGELADOS 5, CAMARA DE CONGELADOS;ALTA TEMPERATURA / BAIXO RENDIMENTO;"C.5._ FORAM REALIZADOS OS SERVIÇOS DE LAVAGEM DO CONDENSADOR REMOTO, SUBSTITUIÇÃO DO PRESSOTATO E MANGUEIRAS.
 
 C.4._ SUBSTITUIÇÃO DO VENTILADOR DO CONDESADOR.";"01 PÇ PRESSOSTATO KP15
 02 PÇ MAGUEIRA PARA PRESSOTATO.
 01 PÇ MOTOR VENTILADOR REVISADO.
 ";GÁS REFRIGERANTE, VAL. SOLENÓIDE, CONTROLADOR DE TEMPERATURA, RECOMENDA-SE REALIZAR O RETROFIT DO SISTEMA . ;SIM;IGOR;
-9;SPK SÃO MATEUS;MAYCON / JAIR;02/12/2026;02/12/2026;10:00;17:00;BALCÃO ILHA PLUG-IN;"SUBSTITUIÇÃO DE COMPRESSOR AVARIADO.
+9;SPK SÃO MATEUS;MAYCON / JAIR;02/12/2026;;02/12/2026;10:00;17:00;BALCÃO ILHA PLUG-IN;"SUBSTITUIÇÃO DE COMPRESSOR AVARIADO.
 ";FOI REALIZADO A SUBSTITUIÇÃO DE COMPRESSOR , FILTRO E NOVA CARGA DE  GÁS REFRIGERANTE.;"01 PÇ COMPRESSOR DE 1HP.
 01 PÇ FILRO SECADOR DE 1/4.
 01 PÇ CARGA (2KG) DE GÁS REFRIGERANTE R404.";NÃO;SIM;WALLACE;
-10;SPK SÃO MATEUS;MAYCON ;05/12/2026;05/12/2026;03:09;10:00;BALCÃO ILHA PLUG-IN 12;Substituição de compressor avariado ;Foi realizado a substituição do compressor,filtro e feita a carga de gás no sistema.;Compressor de 1hp, filtro 1/4, carga de gás 404;Não ;SIM;WALLACE;
-11;FRIGANSO SJM;MÁRCIO / VALINHO;03/12/2026;03/12/2026;10:00;12:00;CAMARA DE CONGELADOS;Compressor U.C. 4  baixando o nivél de óleo do cárter e baixo redendimento.;Encontrado vazamento de fluído refrigerante na val. GBC da linha de líquido, feito reparo paliativo porém é necessário a substituição da peça.;01 pç botija de fluído refrigerante R404.;"01 pç val. GBC de 7/8. 
+10;SPK SÃO MATEUS;MAYCON ;05/12/2026;;05/12/2026;03:09;10:00;BALCÃO ILHA PLUG-IN 12;Substituição de compressor avariado ;Foi realizado a substituição do compressor,filtro e feita a carga de gás no sistema.;Compressor de 1hp, filtro 1/4, carga de gás 404;Não ;SIM;WALLACE;
+11;FRIGANSO SJM;MÁRCIO / VALINHO;03/12/2026;;03/12/2026;10:00;12:00;CAMARA DE CONGELADOS;Compressor U.C. 4  baixando o nivél de óleo do cárter e baixo redendimento.;Encontrado vazamento de fluído refrigerante na val. GBC da linha de líquido, feito reparo paliativo porém é necessário a substituição da peça.;01 pç botija de fluído refrigerante R404.;"01 pç val. GBC de 7/8. 
 01 pç visor de líquido 7/8.";SIM;MOISÉS;OS_11_foto1.jpg, OS_11_foto2.jpg
-12;FRIGANSO PENHA;JORGE;03/12/2026;03/12/2026;10:00;17:00;CAMARA DE CONGELADOS 5, CAMARA DE CONGELADOS;"EQUI_1, PORTA FALTANDO TIRAS DA CORTINA DE PVC...
+12;FRIGANSO PENHA;JORGE;03/12/2026;;03/12/2026;10:00;17:00;CAMARA DE CONGELADOS 5, CAMARA DE CONGELADOS;"EQUI_1, PORTA FALTANDO TIRAS DA CORTINA DE PVC...
 
 EQUI_2, CÂMARA C4 COM BAIXO RENDIMENTO.
 ";"EQUI_1= FOI REINSTALADA AS TIRAS DAS CORNATINAS QUE SE DESPRENDERAM, FICANDO ALGUMA PARA SER REFORMADA.
 
 EQUI_2, AJUSTE NA CARGA DE GAS REFRIGERANTE R404.";"01 PÇ BOTIJA DE GÁS REFRIGERANTE.
 01 KIT DE PARAFUSOS AUTO BROCANTE.";01 PÇ FILTRO SECADOR 5/8 DML 165.;SIM;IGOR;OS_12_foto1.jpg
-13;SPK SÃO MATEUS;MAYCON / JAIR;03/12/2026;03/12/2026;10:00;17:00;CAMARA DE RESFRIADOS;"ALTA TEMPERATURA
+13;SPK SÃO MATEUS;MAYCON / JAIR;03/12/2026;;03/12/2026;10:00;17:00;CAMARA DE RESFRIADOS;"ALTA TEMPERATURA
 ";COMPRESSOR DE COMPRESSOR 2 DO RACK DE CONGELADOS DESARMADO NO DJ-MOTOR , FEITO O REARME FICANDO EM OBSERVAÇÃO.;NÃO;NÃO;SIM;WALLACE;
-14;MTK HIGIENÓPLIS;MICHAEL / ANA;03/12/2026;03/12/2026;10:00;17:00;BALCÃO DO AÇOUGUE;"SUBSTITUIÇÃO DE COMPRESSOR AVARIADO.
+14;MTK HIGIENÓPLIS;MICHAEL / ANA;03/12/2026;;03/12/2026;10:00;17:00;BALCÃO DO AÇOUGUE;"SUBSTITUIÇÃO DE COMPRESSOR AVARIADO.
 ";FOI REALIZADO A SUBSTITUIÇÃO DO COMPRESSOR, FILTRO SECADOR E QUADRO DE COMANDO E FOI REALIZADO O AJUSTE DAS PRESSÕES DO SISTEMA.;"01 PÇ COMPRESSOR DE 5HP
 01 PÇ FILTRO SECADOR 1/2 DML 164
 01 PÇ QUADRO DE LIGAÇÃO ELETRICA.";NÃO;SIM;WALLACE;OS_14_foto1.jpg, OS_14_foto2.jpg
-15;SÃO RAFAEL;PAULO;03/12/2026;03/12/2026;10:00;17:00;CAMARA DE RESFRIADOS CARNE; Cliente relata que a helice está batendo e a camara está com alta temperatura ;"OS. 063849: SODEXO 
+15;SÃO RAFAEL;PAULO;03/12/2026;;03/12/2026;10:00;17:00;CAMARA DE RESFRIADOS CARNE; Cliente relata que a helice está batendo e a camara está com alta temperatura ;"OS. 063849: SODEXO 
 GRANDE DO EVAPORADOR AVARIADA, VENTILADOR DO CONDENSADOR AVARIADO, CONDESADOR SUJO .";NÃO;GRADE DIFUSORA DO EVAPORADOR, VENTILADOR DO CONDENSADOR, PRODUTOS PARA LIMPEZA DO CONDENSADOR E GÁS REFRIGERANTE PARA O AJUSTE FINO DO SISTEMA.;NÃO;WALLACE;OS_15_foto1.jpg, OS_15_foto2.jpg, OS_15_foto3.jpg, OS_15_foto4.jpg, OS_15_foto5.jpg, OS_15_foto6.jpg, OS_15_foto13.jpg, OS_15_foto14.jpg, OS_15_foto15.jpg
-16;FRIGANSO PENHA;JORGE;04/12/2026;04/12/2026;21:10;21:15;CAMARA DE CONGELADOS 5;CORTINA DE PVC DA PORTA FALTANDO TÍRAS.;FOI FEITO REPARO NOS SUPORTE DAS TÍRAS DA CORTINA E RECOLODAS EM SEGUIDA;;NÃO;SIM;IGOR;OS_16_foto1.jpg, OS_16_foto2.jpg
-17;FRIGANSO SJM;MÁRCIO / VALINHO;04/12/2026;04/12/2026;10:00;17:00;SALA DE EMBALAGEM DE CARNE SECA;NÃO ESTÁ GELANDO;Após teste realizados constatou-se a falta de fase na alimentação elétrica no quadro de comando da unidade condensadora, proveniente de um disjuntor avariado no quadro geral de 220vac. A  substituição foi realizada pelo eletrecista da empresa. Voltando a normalidade.;DISJUNTOR TRIPOLAR (01pç - 50amp.);NÃO;SIM;MOISÉS;OS_17_foto1.jpg, OS_17_foto2.jpg, OS_17_foto3.jpg
-18;RANCHO PORTUGUÊS;PAULO;05/12/2026;05/12/2026;10:30;12:00;CAMARA DE CARNES CONGELADAS;NÃO ESTÁ GELANDO;"APÓS TESTE REALIZADO CONSTATOU-SE QUE A BOBINA DA VAL. SOLENÓIDE ESTAVA QUEIMADA, FEITA A SUBSTIUIÇÃO DA PEÇA FICANDO EM OBSERVAÇÃO.
+16;FRIGANSO PENHA;JORGE;04/12/2026;;04/12/2026;21:10;21:15;CAMARA DE CONGELADOS 5;CORTINA DE PVC DA PORTA FALTANDO TÍRAS.;FOI FEITO REPARO NOS SUPORTE DAS TÍRAS DA CORTINA E RECOLODAS EM SEGUIDA;;NÃO;SIM;IGOR;OS_16_foto1.jpg, OS_16_foto2.jpg
+17;FRIGANSO SJM;MÁRCIO / VALINHO;04/12/2026;;04/12/2026;10:00;17:00;SALA DE EMBALAGEM DE CARNE SECA;NÃO ESTÁ GELANDO;Após teste realizados constatou-se a falta de fase na alimentação elétrica no quadro de comando da unidade condensadora, proveniente de um disjuntor avariado no quadro geral de 220vac. A  substituição foi realizada pelo eletrecista da empresa. Voltando a normalidade.;DISJUNTOR TRIPOLAR (01pç - 50amp.);NÃO;SIM;MOISÉS;OS_17_foto1.jpg, OS_17_foto2.jpg, OS_17_foto3.jpg
+18;RANCHO PORTUGUÊS;PAULO;05/12/2026;;05/12/2026;10:30;12:00;CAMARA DE CARNES CONGELADAS;NÃO ESTÁ GELANDO;"APÓS TESTE REALIZADO CONSTATOU-SE QUE A BOBINA DA VAL. SOLENÓIDE ESTAVA QUEIMADA, FEITA A SUBSTIUIÇÃO DA PEÇA FICANDO EM OBSERVAÇÃO.
 O CLIENTE SOLICITOU A REPARAÇÃO DAS MANGUEIRA DO DRENO DAS CÂMARA DE CONGELADOS QUE ESTÃO FALTANDO OU AVARIADAS.";01 PÇ BOBINA 220V DA VÁLVULA SOLENÓIDE DANFOSS (FORNECIDA PELO CLIENTE).;"02 PÇ MANGUEIRAS DE 1"" PARA DRENO  (1MT CADA). 
 02 PÇ RESISTÊNCIA DE SILICONE DE 3MT 220V 30W/M PARA DRENO.  ";SIM;IGOR;OS_27_foto1.jpg, OS_27_foto2.jpg, OS_27_foto3.jpg
-19;FRIGANSO SJM;MARCIO;06/12/2026;06/12/2026;16:00;18:00;CAMARA DE CONGELAMENTO TÚNEL;BAIXO RENDIMENTO ;"Após verificação, constatou-se o mau funcionamento do sensor 2, que não liberava o acionamento dos ventiladores do evaporador. O controlador foi reconfigurado de forma paliativa para que o equipamento voltasse a operar, sendo recomendada a substituição definitiva do sensor.
+19;FRIGANSO SJM;MARCIO;06/12/2026;;06/12/2026;16:00;18:00;CAMARA DE CONGELAMENTO TÚNEL;BAIXO RENDIMENTO ;"Após verificação, constatou-se o mau funcionamento do sensor 2, que não liberava o acionamento dos ventiladores do evaporador. O controlador foi reconfigurado de forma paliativa para que o equipamento voltasse a operar, sendo recomendada a substituição definitiva do sensor.
 ";NÃO ;02 PÇ. SENSOR DE TEMPERATURA DA FULL GAUGE.;SIM;IGOR;OS_25.0_foto1.jpg, OS_25.0_foto2.jpg
-20;SPK CD CAXIAS;REGINALDO;07/12/2026;07/12/2026;11:00;12:00;BEBEDOURO COMERCIAL 20 LITROS;NÃO ESTA LIGANDO;"APÓS VERIFICAR, CONSTATOU-SE QUE O PROTETOR TÉRMICO ENCONTRA-SE AVARIADO E DEVE SER SUBSTITUIDO.
+20;SPK CD CAXIAS;REGINALDO;07/12/2026;;07/12/2026;11:00;12:00;BEBEDOURO COMERCIAL 20 LITROS;NÃO ESTA LIGANDO;"APÓS VERIFICAR, CONSTATOU-SE QUE O PROTETOR TÉRMICO ENCONTRA-SE AVARIADO E DEVE SER SUBSTITUIDO.
 
 (Obs.: serviço concluído conforme O.S. 21).";;"01 PÇ PROTETOR TÉMICO
 01 PÇ RELÉ DE PARTIDA
 01 PÇ EXTENSÃO DE 02MT.";SIM;IGOR;
-21;SPK CD CAXIAS;REGINALDO;08/12/2026;08/12/2026;13:00;14:00;BEBEDOURO COMERCIAL GARRAFÃO;BEBEDOURO NÃO ESTÁ LIGANDO.;CONFORME OS Nº20,  REALIZOU-SE AS SUBSTITUIÇÃO DO KIT DE PARTIDA DO COMPRESSOR. ;"01 PÇ RELE PTC 110VAC.
+21;SPK CD CAXIAS;REGINALDO;08/12/2026;;08/12/2026;13:00;14:00;BEBEDOURO COMERCIAL GARRAFÃO;BEBEDOURO NÃO ESTÁ LIGANDO.;CONFORME OS Nº20,  REALIZOU-SE AS SUBSTITUIÇÃO DO KIT DE PARTIDA DO COMPRESSOR. ;"01 PÇ RELE PTC 110VAC.
 01 PÇ PROTETOR TÉRMICO.";Não ;SIM;WALLACE;
-22;FRIGANSO PENHA;JORGE;09/12/2026;09/12/2026;01:30;;CAMARA DE CONGELADOS;VISITA TÉCNICA CONTRATUAL.;Após verificação das unidades, constatou-se que a unidade condensadora C.2.2 estava com o disjuntor geral desarmado, devido a um curto-circuito no contator das resistências de degelo, provocado pelo derretimento dos bornes de ligação. Foi realizada a substituição do componente, restabelecendo a operação normal do equipamento.;01 PÇ CONTATOR DE 32 AMP. (USADO);01 PÇ CONTATOR DE 32AMP.  OU SUPERIOR . 220VAC;SIM;WALLACE;OS_22_foto1.jpg
-23;FRIGANSO SJM; MÁRCIO / VALINHO;07/12/2026;07/12/2026;10:00;17:30;UNIDADE CONDENSADORA, CAMARA DE CONGELAMENTO TÚNEL;"1. DESARME DO COMPRESSOR
+22;FRIGANSO PENHA;JORGE;09/12/2026;;09/12/2026;01:30;;CAMARA DE CONGELADOS;VISITA TÉCNICA CONTRATUAL.;Após verificação das unidades, constatou-se que a unidade condensadora C.2.2 estava com o disjuntor geral desarmado, devido a um curto-circuito no contator das resistências de degelo, provocado pelo derretimento dos bornes de ligação. Foi realizada a substituição do componente, restabelecendo a operação normal do equipamento.;01 PÇ CONTATOR DE 32 AMP. (USADO);01 PÇ CONTATOR DE 32AMP.  OU SUPERIOR . 220VAC;SIM;WALLACE;OS_22_foto1.jpg
+23;FRIGANSO SJM; MÁRCIO / VALINHO;07/12/2026;;07/12/2026;10:00;17:30;UNIDADE CONDENSADORA, CAMARA DE CONGELAMENTO TÚNEL;"1. DESARME DO COMPRESSOR
 2. OSCILAÇÃO DE TEMPERATURA.";"1. DESARME DO COMPRESSOR DA U.C. 06 POR FALTA DE ÓLEO ""DELTA P"".
 FEITO O REARME FICANDO EM OBSERVAÇÃO.
 
 2. OBSERVOU-SE A OSCILAÇÃO FRQUENTE DAS TEMPERATURA DOS TÚNEIS DE CONGELAMENTOS 1, 2 E 3 NA PARTE DA TARDE, FEITO A VERIFICAÇÃO, AGUARDANDO PEÇAS PARA SUBSTITUIÇÃO POSTERIOR. ";NÃO;"03 PÇ - CONTROLADOR DE TEMPERATURA TC 900E LOG DA MARCA FULL GAUGE.
 06 PÇ SENSOR DE TEMPERATURA DA MARCA FULL GAUGE.";SIM;MOISÉS;OS_23_foto1.jpg
-24;FRIGANSO SJM; MÁRCIO / VALINHO;09/12/2026;10/12/2026;01:49;;CAMARA DE CONGELAMENTO TÚNEL;"=> TÚNEL 2 .
+24;FRIGANSO SJM; MÁRCIO / VALINHO;09/12/2026;;10/12/2026;01:49;;CAMARA DE CONGELAMENTO TÚNEL;"=> TÚNEL 2 .
 
 1. FIXAR PRESSOSTATO KP15. 
 2. REVISÃO GERAL DA UNIDADE.
@@ -95,10 +95,10 @@ FEITO O REARME FICANDO EM OBSERVAÇÃO.
 10. FAZER RELATÓRIO (PREENCHER O.S.).
 OBS.: CASO NÃO CONSIGA REALIZAR O SERVIÇO INFORMAR O MOTIVO.
 ";;;;PARCIALMENTE;MOISÉS;OS_24_foto1.jpg
-25;SÃO RAFAEL;JHON;07/12/2026;07/12/2026;15:45;17:00;CAMARA DE CONGELADOS;ALTA TEMPERATURA ;"Ao chegar ao local, constatou-se que a câmara frigorífica já estava operando e atingindo a temperatura de -12 °C. A equipe de manutenção da loja informou que o problema já havia sido solucionado por eles. Segundo o relato, tratava-se de baixa carga de fluido refrigerante; foi realizada a complementação da carga e refeitos os flanges das porcas das válvulas de serviço das linhas de sucção e de líquido, pois ambas apresentavam manchas de óleo.
+25;SÃO RAFAEL;JHON;07/12/2026;;07/12/2026;15:45;17:00;CAMARA DE CONGELADOS;ALTA TEMPERATURA ;"Ao chegar ao local, constatou-se que a câmara frigorífica já estava operando e atingindo a temperatura de -12 °C. A equipe de manutenção da loja informou que o problema já havia sido solucionado por eles. Segundo o relato, tratava-se de baixa carga de fluido refrigerante; foi realizada a complementação da carga e refeitos os flanges das porcas das válvulas de serviço das linhas de sucção e de líquido, pois ambas apresentavam manchas de óleo.
 Mesmo assim, realizou-se uma inspeção preventiva na câmara: foi utilizado o detector de vazamentos, não sendo identificado nenhum ponto de fuga, e confirmou-se que a carga de fluido estava devidamente completa. O equipamento encontra-se operando normalmente.
 Temperatura na saída: -14,5 °C.";NÃO;NÃO;SIM;WALLACE;OS_25_foto1.jpg, OS_25_foto2.jpg, OS_25_foto3.jpg, OS_25_foto4.jpg, OS_25_foto5.jpg, OS_25_foto6.jpg
-26;SPK EDEN; HEITOR / JORGE;07/12/2026;08/12/2026;09:00;13:00;CAMARA DE CONGELADOS;Três ventiladores parados ;"2 ventiladores 1/20 avariados.
+26;SPK EDEN; HEITOR / JORGE;07/12/2026;;08/12/2026;09:00;13:00;CAMARA DE CONGELADOS;Três ventiladores parados ;"2 ventiladores 1/20 avariados.
 Foi realizado a substituição por 2   1/25 , para manter o funcionamento
 Obs: porém será necessário a substituição por 2  1/20 
 Para manter o funcionamento horizontal do evaporador, pois o 1/25 e mais fraco 
@@ -108,7 +108,7 @@ O outro micro ventilador está apenas rodando devagar devido ao fio esta rompido
 Modelo do evaporador: MIAE09401
 
 Modelo do micro ventilador: M4Q045-CF01-01/b11";SIM;WALLACE;OS_26_foto1.jpg, OS_26_foto2.jpg, OS_26_foto3.jpg, OS_26_foto4.jpg
-27;SPK SÃO MATEUS;MAYCON / JAIR;07/12/2026;07/12/2026;10:45;12:20;BALCÃO ILHA PLUG-IN, CAMARA DE CONGELADOS;"1.  BALCÃO ILHA DE CONGELADOS EM ALTA TEMPERATURA.
+27;SPK SÃO MATEUS;MAYCON / JAIR;07/12/2026;;07/12/2026;10:45;12:20;BALCÃO ILHA PLUG-IN, CAMARA DE CONGELADOS;"1.  BALCÃO ILHA DE CONGELADOS EM ALTA TEMPERATURA.
 2. CÂMARA DE CONGELADOS EM ALTA TEMPERATURA.";"1. Ilha 02: falta de gás 
 Foi encontrado vazamento no tubo de alta que fica dentro do coletor de água 
 Foi feita a retirada desse tubo e uma nova ligação do mesmo 
@@ -116,15 +116,15 @@ Carga de gás .
 
 2. compressor do rac de congelados desarmando 
 Feito o ajuste da amperagem do disjuntor motor e a observação do seu funcionamento no tempo que estive na loja .";02KG DE GÁS REFRIGERANTE R404A.;01 PÇ BOTIJA DE GÁS REFRIGERANTE R404A;SIM;WALLACE;OS_27_foto1.jpg
-28;FRIGANSO SJM; MÁRCIO / VALINHO;02/12/2026;02/12/2026;10:00;17:00;CONTAINER-REFRIGERADO;BAIXO RENDIMENTO ;;;;SIM;MOISÉS;OS_28_foto1.jpg
-29;FRIGANSO PENHA;JORGE;11/12/2026;11/12/2026;11:00;12:15;CAMARA DE CONGELADOS;MANUTENÇÃO PREVENTIVA CONTRATUAL;;;;SIM;ALEXANDRE;OS_29_foto1.jpg, OS_29_foto2.jpg, OS_29_foto3.jpg, OS_29_foto4.jpg, OS_29_foto5.jpg, OS_29_foto6.jpg
-30;SABOR TRADICIONAL;SANDRO;11/12/2026;12/12/2026;08:00;11:40;PREVENTIVA, ACJ, SPLIT 18K;PREVENTIVA CONTRATUAL PROGRAMADA, REPARAÇÃO DE 02 AR CONDINADOS QUE NÃO ESTÃO GELANDO.;"Foi feito a manutenção preventiva produção e reparos dos ar condicionado, 
+28;FRIGANSO SJM; MÁRCIO / VALINHO;02/12/2026;;02/12/2026;10:00;17:00;CONTAINER-REFRIGERADO;BAIXO RENDIMENTO ;;;;SIM;MOISÉS;OS_28_foto1.jpg
+29;FRIGANSO PENHA;JORGE;11/12/2026;;11/12/2026;11:00;12:15;CAMARA DE CONGELADOS;MANUTENÇÃO PREVENTIVA CONTRATUAL;;;;SIM;ALEXANDRE;OS_29_foto1.jpg, OS_29_foto2.jpg, OS_29_foto3.jpg, OS_29_foto4.jpg, OS_29_foto5.jpg, OS_29_foto6.jpg
+30;SABOR TRADICIONAL;SANDRO;11/12/2026;;12/12/2026;08:00;11:40;PREVENTIVA, ACJ, SPLIT 18K;PREVENTIVA CONTRATUAL PROGRAMADA, REPARAÇÃO DE 02 AR CONDINADOS QUE NÃO ESTÃO GELANDO.;"Foi feito a manutenção preventiva produção e reparos dos ar condicionado, 
 ACJ Produção: Foi feito reparo do capilar e colocado uma schrade e reposição da carga de gás R410a. 
 AC. Split Estoque Seco: Foi feita a lavagem das Unidades.";01 Pç. Vávula schrade, 01 Pç. Valreta de solda foscoper, 02 lt. de Zennith.;Não.;SIM;ALEXANDRE;OS_30_foto1.jpg, OS_30_foto2.jpg, OS_30_foto3.jpg, OS_30_foto4.jpg, OS_30_foto5.jpg, OS_30_foto6.jpg, OS_30_foto7.jpg
-31;SPK SÃO MATEUS;MAYCON / JAIR;10/12/2026;10/12/2026;14:30;17:00;CONDENSADOR REMOTO;Manutenção preventiva contratual ;Realizou-se a limpeza do condensador Remoto e Rac;02 Lt. Zennith.;NÃO;SIM;WALLACE;OS_31_foto1.jpg, OS_31_foto2.jpg, OS_31_foto3.jpg, OS_31_foto4.jpg, OS_31_foto5.jpg, OS_31_foto6.jpg
-32;FRIGANSO SJM; MÁRCIO / VALINHO;08/12/2026;08/12/2026;08:00;17:00;CAMARA DE RESFRIADOS PRESUNTARIA;SUBSTITUIÇÃO DE VENTILADORES E COIFAS DO EVAPORAADOR DA CÂMARA DE RESFRIADOS (PRESUNTARIA);Serviço executado.;"03 Pç base coifa de alumínio, 
+31;SPK SÃO MATEUS;MAYCON / JAIR;10/12/2026;;10/12/2026;14:30;17:00;CONDENSADOR REMOTO;Manutenção preventiva contratual ;Realizou-se a limpeza do condensador Remoto e Rac;02 Lt. Zennith.;NÃO;SIM;WALLACE;OS_31_foto1.jpg, OS_31_foto2.jpg, OS_31_foto3.jpg, OS_31_foto4.jpg, OS_31_foto5.jpg, OS_31_foto6.jpg
+32;FRIGANSO SJM; MÁRCIO / VALINHO;08/12/2026;;08/12/2026;08:00;17:00;CAMARA DE RESFRIADOS PRESUNTARIA;SUBSTITUIÇÃO DE VENTILADORES E COIFAS DO EVAPORAADOR DA CÂMARA DE RESFRIADOS (PRESUNTARIA);Serviço executado.;"03 Pç base coifa de alumínio, 
 03 Pç moto ventilador de 400mm";Não ;SIM;MOISÉS;OS_32_foto1.jpg, OS_32_foto2.jpg, OS_32_foto3.jpg, OS_32_foto4.jpg
-33;FRIGANSO SJM;MÁRCIO / VALINHO;12/12/2026;12/12/2026;11:00;18:00;C. CONG. 01, RACK  DE RESF., TÚNEL 01, CONTAINER DE CONGELAÇÃO.;"C. CONGELADOS 01 U.C.03 : COMPRESSOR DESARMADO, 
+33;FRIGANSO SJM;MÁRCIO / VALINHO;12/12/2026;;12/12/2026;11:00;18:00;C. CONG. 01, RACK  DE RESF., TÚNEL 01, CONTAINER DE CONGELAÇÃO.;"C. CONGELADOS 01 U.C.03 : COMPRESSOR DESARMADO, 
 RACK  DE RESFRIADOS : COMPRESSOR INOPERANTE : 
 TÚNEL 01 : BAIXO NÉVEL DE ÓLEO NO CÁRTER DO COMPRESSOR,  
 CONTAINER DE CONGELAÇÃO : BAIXO RENDIMENTO.";"C. CONGELADOS 01 U.C.03 : Rearme do DELTA PII, realizado procedimento para retornar o óleo do cárter do compressor e ajuste na carga de gás refrigerante no sistema.
@@ -133,34 +133,34 @@ TÚNEL 01 : Realizado procedimento para retornar o óleo do cárter do compresso
 CONTAINER DE CONGELAÇÃO : Reconfigurado o controlador da VEE e ajuste na carga de gás refrigerante do sistema.";"02 Pç. BOTIJAS DE GÁS REFRIGERANTE R404A
 ";"01 Pç. RELÉ TEMPORIZADOR DE 01MIN 220VAC.
 20 Pç. FUSIVEL DE VIDRO DE 05amp.  ";SIM;IGOR;OS_33_foto1.jpg, OS_33_foto2.jpg
-34;SPK SÃO MATEUS;MAYCON / JAIR;04/12/2026;04/12/2026;12:00;18:00;RACK CENTRAL FRIGORIFICA.;COMPRESSOR AVARIADO DA PARTE DE CONGELADOS.;FOI REALIZADO A SUBSTITUIÇÃO DO COMPRESSOR SENI HERMÉTICO BITZER.;COMPRESSOR SEMI-HERMÉTICO;;SIM;WALLACE;OS_34_foto1.jpg
-35;SPK GUADALUPE;EVERSON / JESSÉ;13/12/2026;13/12/2026;11:30;12:30;BALCÃO DO AÇOUGUE, BALCÃO DE IOGURTE, BALCÃO DE LATICÍNEOS;NÃO ESTÁ REFRIGERANDO;"COMPRESSOR DESARNADO PELO OLC K1; FOI REALIZADO RESET DO COMPRESSOR. FICANDO EM OBSERVAÇÃO.";;SEPARADOR DE ÓLEO (01 PÇ.  SEPARADOR DE CENTRIFUGO DE 7/8);SIM;IGOR;OS_35_foto1.jpg
-36;SABOR TRADICIONAL;SANDRO;14/12/2026;14/12/2026;18:00;19:00;TÚNEL ANTIGO;BLOQUEIO DO EVAPORADOR E RESISTÊNCIA SOLTA.;"Ao chegar ao local, foi constatado que o bloqueio do evaporador era proveniente das resistências de degelo avariadas, que devem ser substituídas. Foi feita a remoção das resistências avariadas e o desbloqueio manual do evaporador.
+34;SPK SÃO MATEUS;MAYCON / JAIR;04/12/2026;;04/12/2026;12:00;18:00;RACK CENTRAL FRIGORIFICA.;COMPRESSOR AVARIADO DA PARTE DE CONGELADOS.;FOI REALIZADO A SUBSTITUIÇÃO DO COMPRESSOR SENI HERMÉTICO BITZER.;COMPRESSOR SEMI-HERMÉTICO;;SIM;WALLACE;OS_34_foto1.jpg
+35;SPK GUADALUPE;EVERSON / JESSÉ;13/12/2026;;13/12/2026;11:30;12:30;BALCÃO DO AÇOUGUE, BALCÃO DE IOGURTE, BALCÃO DE LATICÍNEOS;NÃO ESTÁ REFRIGERANDO;"COMPRESSOR DESARNADO PELO OLC K1; FOI REALIZADO RESET DO COMPRESSOR. FICANDO EM OBSERVAÇÃO.";;SEPARADOR DE ÓLEO (01 PÇ.  SEPARADOR DE CENTRIFUGO DE 7/8);SIM;IGOR;OS_35_foto1.jpg
+36;SABOR TRADICIONAL;SANDRO;14/12/2026;;14/12/2026;18:00;19:00;TÚNEL ANTIGO;BLOQUEIO DO EVAPORADOR E RESISTÊNCIA SOLTA.;"Ao chegar ao local, foi constatado que o bloqueio do evaporador era proveniente das resistências de degelo avariadas, que devem ser substituídas. Foi feita a remoção das resistências avariadas e o desbloqueio manual do evaporador.
 ";NÃO;03 Pç. RESISTÊNCIAS DUPLA TUBULAR RETA SIMPLES PARA DEGELO DE EVAPORADOR DE CÂMARA FRIGORIFICA, MEDINDO 2,10MT X 6MM POTÊNCIA DE 1000W  X 110VAC POR ELEMENTO.;PARCIALMENTE;ALEXANDRE;OS_36_foto1.jpg, OS_36_foto2.jpg, OS_36_foto3.jpg, OS_36_foto4.jpg
-37;SABOR TRADICIONAL;SANDRO;15/12/2026;15/12/2026;16:00;17:00;C. CONGELADOS DO ESTOQUE;COMPRESSOR DESARMANDO;Após verificação, constatou-se que o desarme do compressor era proveniente da atuação de sua proteção térmica (INT69) por alta temperatura no estator do motor elétrico, causada por sobrecarga térmica no sistema de refrigeração em decorrência da elevada temperatura ambiente (40° estimada para o dia) externa onde a unidade condensadora se encontra instalada. Realizou-se o procedimento de reset do sistema, restabelecendo a normalidade de operação, mantendo o equipamento em observação.;NÃO;NÃO;SIM;IGOR;OS_37_foto1.jpg, OS_37_foto2.jpg
-38;MTK ANCHIETA;SÉRGIO / MERIVALDO;11/12/2026;11/12/2026;14:30;15:00;BALCÃO DE FLV;ALTA TEMPERATURA;"Após teste realizados, constatou-se que o compressor está com baixa taxa de compressão, deverá ser  substituido.
+37;SABOR TRADICIONAL;SANDRO;15/12/2026;;15/12/2026;16:00;17:00;C. CONGELADOS DO ESTOQUE;COMPRESSOR DESARMANDO;Após verificação, constatou-se que o desarme do compressor era proveniente da atuação de sua proteção térmica (INT69) por alta temperatura no estator do motor elétrico, causada por sobrecarga térmica no sistema de refrigeração em decorrência da elevada temperatura ambiente (40° estimada para o dia) externa onde a unidade condensadora se encontra instalada. Realizou-se o procedimento de reset do sistema, restabelecendo a normalidade de operação, mantendo o equipamento em observação.;NÃO;NÃO;SIM;IGOR;OS_37_foto1.jpg, OS_37_foto2.jpg
+38;MTK ANCHIETA;SÉRGIO / MERIVALDO;11/12/2026;;11/12/2026;14:30;15:00;BALCÃO DE FLV;ALTA TEMPERATURA;"Após teste realizados, constatou-se que o compressor está com baixa taxa de compressão, deverá ser  substituido.
 Informo que o sistema onde esse compressor opera se estende a outros ambiente como a câmara de resfriados que durante a visita sua temperatura interna era 4°C.";Não;"01 PÇ. COMPRESSOR HERMÉTICO DANFOSS MT 64 220V TRIFASICO, 
 01 PÇ. FILTRO SECADOR DE ROSCA 1/2 DML 164.
 01 LT. ÓLEO 160P PARA GÁS R22.";PARCIALMENTE;WALLACE;OS_38_foto1.jpg, OS_38_foto2.jpg, OS_38_foto3.jpg
-39;SPK GUADALUPE;EVERSON / JESSÉ;16/12/2026;16/12/2026;18:02;;CAMARA DE CONGELADOS;BAIXO RENDIMENTO / EM ALTA;"Constatou-se que os dois evaporadores estavam bloqueados por gelo, sendo realizado o desbloqueio manual de ambos. Efetuaram-se as medições na unidade condensadora e realizou-se o ajuste da carga de fluido refrigerante.
+39;SPK GUADALUPE;EVERSON / JESSÉ;16/12/2026;;16/12/2026;18:02;;CAMARA DE CONGELADOS;BAIXO RENDIMENTO / EM ALTA;"Constatou-se que os dois evaporadores estavam bloqueados por gelo, sendo realizado o desbloqueio manual de ambos. Efetuaram-se as medições na unidade condensadora e realizou-se o ajuste da carga de fluido refrigerante.
 Observações: Ressalta-se que o bloqueio dos evaporadores pode ter sido ocasionado pelo excesso de tempo em que a porta permanece aberta. Além disso, produtos resfriados também estão sendo armazenados na câmara de congelados, uma vez que a câmara de resfriados ainda se encontra parada. Durante todo o período em que a equipe esteve na loja realizando o atendimento, a porta da câmara permaneceu aberta sem que ninguém a fechasse.
 ";02 KG GÁS REFRIGERANTE R22.;NÃO;SIM;WALLACE;
-40;SPK SÃO MATEUS;MAYCON / JAIR;16/12/2026;16/12/2026;13:00;13:55;BALCÃO ILHA DE CONGELADOS 12, BALCÃO ILHA DE CONGELADOS 15;BAIXO RENDIMENTO;"Ilha 12: O controlador apresentava travamento na leitura de temperatura e bloqueio no acesso aos parâmetros. Foi realizada a substituição do componente.
+40;SPK SÃO MATEUS;MAYCON / JAIR;16/12/2026;;16/12/2026;13:00;13:55;BALCÃO ILHA DE CONGELADOS 12, BALCÃO ILHA DE CONGELADOS 15;BAIXO RENDIMENTO;"Ilha 12: O controlador apresentava travamento na leitura de temperatura e bloqueio no acesso aos parâmetros. Foi realizada a substituição do componente.
 Ilha 15: Constatou-se que mercadorias estavam obstruindo a saída de ar do condensador, prejudicando a troca térmica adequada do equipamento. Recomendou-se o afastamento das mercadorias em, no mínimo, 15 cm da saída de ar.
 ";01 PÇ CONTROLADOR RESFRIADOS MT512E 2HP, FULL GAUGE;NÃO;SIM;WALLACE;OS_40_foto1.jpg
-41;FRIGANSO SJM;MÁRCIO / VALINHO;16/12/2026;16/12/2026;10:00;15:30;CONTAINER-REFRIGERADO;BAIXO RENDIMENTO, SENSOR  AMBIENTE APRESENTANDO CÓD DE ERRO;APÓS TESTES REALIZADOS, CONSTATOU-SE MAU CONTATO NO CABO DE LIGAÇÃO, SENDO NECESSÁRIO A SUA SUBSTITUIÇÃO. FOI REALIZA LIGAÇÃO PALIATIVA PARA MANTER O FUNCIONAMENTO DO EQUIPAMENTO.;"01 PÇ SENSOR DE TEMPERATURA NTC 10K DA FULL GAUGE
+41;FRIGANSO SJM;MÁRCIO / VALINHO;16/12/2026;;16/12/2026;10:00;15:30;CONTAINER-REFRIGERADO;BAIXO RENDIMENTO, SENSOR  AMBIENTE APRESENTANDO CÓD DE ERRO;APÓS TESTES REALIZADOS, CONSTATOU-SE MAU CONTATO NO CABO DE LIGAÇÃO, SENDO NECESSÁRIO A SUA SUBSTITUIÇÃO. FOI REALIZA LIGAÇÃO PALIATIVA PARA MANTER O FUNCIONAMENTO DO EQUIPAMENTO.;"01 PÇ SENSOR DE TEMPERATURA NTC 10K DA FULL GAUGE
 01 PÇ TRANSDUTOR DE PRESSÃO 04-20MA DA FULL GAUGE";" Driver Full Gauge VX1025EW CONTROLADOR ELETRÔNICO DRIVER VX1025EW PARA VALVULA DE EXPANSÃO DA FULL-GAUGE.
 ";SIM;;OS_41_foto1.jpg
-42;FRIGANSO SJM;MÁRCIO / VALINHO;16/12/2026;16/12/2026;10:00;;SALA DE PORCIONADOS FRANGO;SERTOR DO FRANGO COM BAIXO RENDIMENTO;"Carga térmica devido as condições climáticas do ambiente externo.
+42;FRIGANSO SJM;MÁRCIO / VALINHO;16/12/2026;;16/12/2026;10:00;;SALA DE PORCIONADOS FRANGO;SERTOR DO FRANGO COM BAIXO RENDIMENTO;"Carga térmica devido as condições climáticas do ambiente externo.
 Feito o resfriamento dos condensadores não só dessa máquina com as de mais. .";Não ;Não ;SIM;MOISÉS;OS_42_foto1.jpg
-43;FRIGANSO SJM;MÁRCIO / VALINHO;17/12/2026;17/12/2026;10:00;17:00;TUNEL 2, CONTAINER-REFRIGERADO, CAMARA DE RESFRIADOS;"TÚNEL 2: Não está gealndo.
+43;FRIGANSO SJM;MÁRCIO / VALINHO;17/12/2026;;17/12/2026;10:00;17:00;TUNEL 2, CONTAINER-REFRIGERADO, CAMARA DE RESFRIADOS;"TÚNEL 2: Não está gealndo.
 CONTAINER: Revisão.
 CÂMARA DE RESFRIADOS RUA 2: Hélice batendo";"TÚNEL 2: Reset do pressostato de óleo DELTA PII, segue em observação.
 CONTAINERS: Segue operando normalmente.
 CÂMARA DE RESFRIADOS RUA 2: Dois ventiladores avaridos, foram substituidos. ";"02Pç. Moto-ventilador de 400mm 220vac monofase.
 ";Não;SIM;MOISÉS;OS_43_foto1.jpg, OS_43_foto2.jpg
-44;MTK HIGIENÓPLIS;MICHAEL / REGINALDO;17/12/2026;17/12/2026;11:00;17:00;BALCÃO DO AÇOUGUE;NÃO ESTÁ GELANDO;APÓS TESTE REALIZADOS CONSTATOU-SE QUE O DISJUNTOR DE COMANDO ESTAVA DESARMADO DEVIDO A UM CURTO-CIRCUITO DENTRO DO QUADRO DE COMANDO, FEITO O REPARO, VOLTANDO A NORMALIDADE.;NÃO.;NÃO.;SIM;WALLACE;
-45;SABOR TRADICIONAL;SANDRO;17/12/2026;17/12/2026;11:00;17:00;CAMARA DE RESFRIADOS, SALA DE PREPARO DE ALIMENTOS;"CÂMARA DE RESFRIDOS: Baixo rendimento.
+44;MTK HIGIENÓPLIS;MICHAEL / REGINALDO;17/12/2026;;17/12/2026;11:00;17:00;BALCÃO DO AÇOUGUE;NÃO ESTÁ GELANDO;APÓS TESTE REALIZADOS CONSTATOU-SE QUE O DISJUNTOR DE COMANDO ESTAVA DESARMADO DEVIDO A UM CURTO-CIRCUITO DENTRO DO QUADRO DE COMANDO, FEITO O REPARO, VOLTANDO A NORMALIDADE.;NÃO.;NÃO.;SIM;WALLACE;
+45;SABOR TRADICIONAL;SANDRO;17/12/2026;;17/12/2026;11:00;17:00;CAMARA DE RESFRIADOS, SALA DE PREPARO DE ALIMENTOS;"CÂMARA DE RESFRIDOS: Baixo rendimento.
 PRODUÇÃO DE SALGADOS: Ventilador parado.
 SALA CLIMATIZADA (C. CONG. ANTIGA): desarmando o disjuntor.
 Fiz os testes e verifiquei se tinha algum curto.
@@ -177,31 +177,31 @@ Retorna com 19°C (liga).
 Ficando em observação.
 
 ";;02Pç. Micro ventiladores 1/ 10 (Modelo n34-45/1044F);PARCIALMENTE;WALLACE;OS_45_foto1.jpg, OS_45_foto2.jpg
-46;FRIGANSO PENHA;JORGE;17/12/2026;17/12/2026;11:00;17:00;CAMARA DE CONGELADOS;PREVENTIVA CONTRATUAL.;"Informo que durante a visita a porta automática principal da ante câmara estava avariada, aguardado reparo.
+46;FRIGANSO PENHA;JORGE;17/12/2026;;17/12/2026;11:00;17:00;CAMARA DE CONGELADOS;PREVENTIVA CONTRATUAL.;"Informo que durante a visita a porta automática principal da ante câmara estava avariada, aguardado reparo.
 Após vistoria realizada observou-se que em média todas câmaras operavam com suas temperatura na faixa de -10ºC , mesmo com o problema da porta principal que não fechava.";Não.;Não.;SIM;WALLACE;
-47;SPK CD CAXIAS;REGINALDO;18/12/2026;18/12/2026;11:00;12:00;CONTAINER-REFRIGERADO;NÃO ESTÁ GELANDO;"Após teste realizados constatou-se a falta de fluído refrigerante no sistema.
+47;SPK CD CAXIAS;REGINALDO;18/12/2026;;18/12/2026;11:00;12:00;CONTAINER-REFRIGERADO;NÃO ESTÁ GELANDO;"Após teste realizados constatou-se a falta de fluído refrigerante no sistema.
 Foi completada a carga de fluído no sistema e o jateamento do condensador.
 Obs.: necessário retornar com lava jato para limpeza completa do condensador e passar o detector de vazamento.
 ";03Kg. Gás refrigerante 134a;;SIM;IGOR;OS_47_foto1.jpg, OS_47_foto2.jpg
-48;SABOR TRADICIONAL;SANDRO;18/12/2026;18/12/2026;10:00;17:00;CAMARA DE RESFRIADOS;BAIXO RENDIMENTO;Afirmo conforme relatado na O. S. 45.;Não;Não;SIM;WALLACE;
-49;MTK HIGIENÓPLIS;MICHAEL / REGINALDO;18/12/2026;18/12/2026;10:00;;CAMARA DE RESFRIADOS;Câmara com compressor avariado.;Foi realizado a substituição do compressor e do filtro, realizado ajustes nas pressões do sistema e a limpeza do condensador.;"01Pç. Compressor MT64.
+48;SABOR TRADICIONAL;SANDRO;18/12/2026;;18/12/2026;10:00;17:00;CAMARA DE RESFRIADOS;BAIXO RENDIMENTO;Afirmo conforme relatado na O. S. 45.;Não;Não;SIM;WALLACE;
+49;MTK HIGIENÓPLIS;MICHAEL / REGINALDO;18/12/2026;;18/12/2026;10:00;;CAMARA DE RESFRIADOS;Câmara com compressor avariado.;Foi realizado a substituição do compressor e do filtro, realizado ajustes nas pressões do sistema e a limpeza do condensador.;"01Pç. Compressor MT64.
 01Pç. Filtro secador DML164.
 02Kg. Gás refrigerante R22.";;SIM;WALLACE;
-50;MTK ANCHIETA;SÉRGIO / MERIVALDO;18/12/2026;18/12/2026;10:00;;SALA DE PREPARO DE ALIMENTOS;BAIXO RENDIMENTO;Conforme relatado na O.S. 38, esse ambiente faz parte do sistema cujo o compressor encontra-se com baixa taxa de compressão e deve ser substiuido.;;"01Pç. Compressor MT64.
+50;MTK ANCHIETA;SÉRGIO / MERIVALDO;18/12/2026;;18/12/2026;10:00;;SALA DE PREPARO DE ALIMENTOS;BAIXO RENDIMENTO;Conforme relatado na O.S. 38, esse ambiente faz parte do sistema cujo o compressor encontra-se com baixa taxa de compressão e deve ser substiuido.;;"01Pç. Compressor MT64.
 01Pç. Filtro secador DML164.
 02Kg. Gás refrigerante R22.";PARCIALMENTE;WALLACE;
-53;SPK GUADALUPE;EVERSON / JESSÉ;18/12/2026;18/12/2026;13:30;17:00;CAMARA DE CONGELADOS;BAIXO RENDIMENTO;"Atendendo ao chamado para a câmara de congelados com baixo rendimento, observou-se que a porta da câmara estava aberta, faltando tiras da cortina de PVC e com produtos oriundos das câmaras de laticínios e do açougue armazenados em seu interior. Ambas as câmaras fazem parte de um sistema único, no qual o compressor de refrigeração está sendo reparado em oficina especializada. Por conta disso, houve um aumento excessivo na movimentação e abertura da porta para a retirada de mercadorias destinadas à reposição dos balcões.
+53;SPK GUADALUPE;EVERSON / JESSÉ;18/12/2026;;18/12/2026;13:30;17:00;CAMARA DE CONGELADOS;BAIXO RENDIMENTO;"Atendendo ao chamado para a câmara de congelados com baixo rendimento, observou-se que a porta da câmara estava aberta, faltando tiras da cortina de PVC e com produtos oriundos das câmaras de laticínios e do açougue armazenados em seu interior. Ambas as câmaras fazem parte de um sistema único, no qual o compressor de refrigeração está sendo reparado em oficina especializada. Por conta disso, houve um aumento excessivo na movimentação e abertura da porta para a retirada de mercadorias destinadas à reposição dos balcões.
 
 Constatando que essa operação prejudicou o funcionamento da câmara, fazendo com que os produtos congelados passassem a descongelar (Perdendo suas características e qualidade), orientou-se a gerência a remanejar os produtos. A orientação foi atendida e também foram recolocadas as tiras da cortina de PVC que faltavam na porta.
 
 Temperatura inicial: +6 °C
 Temperatura final: -12 °C
 ";NÃO;NÃO;SIM;IGOR;OS_53_foto1.jpg, OS_53_foto2.jpg, OS_53_foto3.jpg, OS_53_foto4.jpg, OS_53_foto5.jpg, OS_53_foto6.jpg
-54;SABOR TRADICIONAL;SANDRO;28/12/2026;21/12/2026;15:00;23:59;TUNEL 2;BLOQUEIO NO EVAPORADOR;"FEITO O DESBLOQUEIO MANUALMENTE E INSTALADO RESISTÊNCIAS PROVISÓRIAS .
+54;SABOR TRADICIONAL;SANDRO;28/12/2026;;21/12/2026;15:00;23:59;TUNEL 2;BLOQUEIO NO EVAPORADOR;"FEITO O DESBLOQUEIO MANUALMENTE E INSTALADO RESISTÊNCIAS PROVISÓRIAS .
 
 O EVAPORADOR ESTÁ COM UM  VENTILADOR  QUEIMADO E DEVE SER SUBSTITUIDO.";RESISTÊNCIAS USADA FORNECIDA PELO CLIENTE.;MOTO VENTILADOR DE 450MM SOPRANTE.;SIM;IGOR;
-;;;;;;;;;;;;;;
-55;SEL D'IPANEMA BEACH CLUB;Carlos;28/12/2026;29/12/2026;12:10;15:20;SALA DE PREPARO DE ALIMENTOS;BAIXO RENDIMENTO;"Após verificação técnica, constatou-se baixa carga de fluido refrigerante no sistema. Foi realizado o ajuste da carga, permanecendo o equipamento em observação. Recomenda-se a pressurização do sistema para investigação e eliminação de possíveis vazamentos.
+;;;;;;;;;;;;;;;
+55;SEL D'IPANEMA BEACH CLUB;Carlos;28/12/2026;;29/12/2026;12:10;15:20;SALA DE PREPARO DE ALIMENTOS;BAIXO RENDIMENTO;"Após verificação técnica, constatou-se baixa carga de fluido refrigerante no sistema. Foi realizado o ajuste da carga, permanecendo o equipamento em observação. Recomenda-se a pressurização do sistema para investigação e eliminação de possíveis vazamentos.
 Parâmetros Medidos:
 Temperatura inicial: +25 °C
 Temperatura final: +21 °C
