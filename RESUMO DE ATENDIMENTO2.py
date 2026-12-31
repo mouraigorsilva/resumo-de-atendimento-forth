@@ -1132,7 +1132,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                             if novas_fotos_ed:
                                 for offset, foto in enumerate(novas_fotos_ed):
 
-                                try:
+                               try:
                                     num_foto = proximo_idx_foto + offset
                                     nome_arq = f"OS_{dados_ed['O.S. NUMERO']}_foto{num_foto}.jpg"
                                     caminho_f = pasta_fotos / nome_arq
