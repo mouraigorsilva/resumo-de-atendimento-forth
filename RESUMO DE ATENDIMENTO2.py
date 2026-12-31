@@ -1284,11 +1284,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                         components.html(html_impressao, height=0, width=0)
 
                 # Pré-visualização direta do PDF (sem expander aninhado)
-                b64_prev = base64.b64encode(pdf_antigo).decode("utf-8")
-                st.markdown(
-                    f'<iframe src="data:application/pdf;base64,{b64_prev}" width="100%" height="600" type="application/pdf"></iframe>',
-                    unsafe_allow_html=True
-                )
+                exibir_previa_pdf(pdf_antigo, titulo=f"👁️ Pré-visualizar O.S. {dados_ed['O.S. NUMERO']}", aberto=True, chave=f"pdf_edicao_{dados_ed['O.S. NUMERO']}")
 
            
                         # --- 1. GRÁFICO DE BARRAS (RANKING CONTRATO VS AVULSO) ---
