@@ -1174,10 +1174,11 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
 
                         todas_fotos_finais = fotos_mantidas + novos_nomes
 
-                        # 3. Atualiza os dados na linha exata do DataFrame
+                         # 3. Atualiza os dados na linha exata do DataFrame
                         resumo_de_atendimento.loc[idx_ed, "CLIENTE"] = ed_cliente
                         resumo_de_atendimento.loc[idx_ed, "CONTATO"] = ed_contato
                         resumo_de_atendimento.loc[idx_ed, "DATA DE ABERTURA"] = ed_data_ab
+                        resumo_de_atendimento.loc[idx_ed, "HORA DE ABERTURA"] = ed_hora_ab
                         resumo_de_atendimento.loc[idx_ed, "DATA DE ATENDIMENTO"] = ed_data_at
                         resumo_de_atendimento.loc[idx_ed, "HORA DE ENTRADA"] = ed_hora_in
                         resumo_de_atendimento.loc[idx_ed, "HORA DE SAÍDA"] = ed_hora_out
@@ -1189,6 +1190,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                         resumo_de_atendimento.loc[idx_ed, "EQUIPAMENTO FUNCIONANDO?"] = ed_func
                         resumo_de_atendimento.loc[idx_ed, "TECNICO"] = ed_tecnico
                         resumo_de_atendimento.loc[idx_ed, "FOTOS"] = ", ".join(todas_fotos_finais)
+
 
                         # 4. Salva no disco e sincroniza com o GitHub
                         resumo_de_atendimento.fillna("").to_csv(caminho, index=False, sep=";", encoding="utf-8-sig")
