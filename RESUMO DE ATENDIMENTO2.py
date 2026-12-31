@@ -1224,89 +1224,85 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                 )
 
            
-            # --- 1. GRÁFICO DE BARRAS (RANKING CONTRATO VS AVULSO) ---
-            st.subheader("📊 Ranking de Atendimentos por Cliente / Filial")
+                        # --- 1. GRÁFICO DE BARRAS (RANKING CONTRATO VS AVULSO) ---
+            with st.expander("📊 Ranking de Atendimentos por Cliente / Filial", expanded=False):
+                if "TIPO" not in df_clientes.columns:
+                    df_clientes["TIPO"] = "AVULSO"
+                df_clientes["TIPO"] = df_clientes["TIPO"].replace("", "AVULSO")
 
-            if "TIPO" not in df_clientes.columns:
-                df_clientes["TIPO"] = "AVULSO"
-            df_clientes["TIPO"] = df_clientes["TIPO"].replace("", "AVULSO")
+                mapa_tipo = dict(zip(df_clientes["CLIENTE"], df_clientes["TIPO"]))
+                df_grafico = resumo_de_atendimento[resumo_de_atendimento["CLIENTE"] != ""].copy()
+                df_grafico["TIPO_CLIENTE"] = df_grafico["CLIENTE"].map(mapa_tipo).fillna("AVULSO")
 
-            mapa_tipo = dict(zip(df_clientes["CLIENTE"], df_clientes["TIPO"]))
-            df_grafico = resumo_de_atendimento[resumo_de_atendimento["CLIENTE"] != ""].copy()
-            df_grafico["TIPO_CLIENTE"] = df_grafico["CLIENTE"].map(mapa_tipo).fillna("AVULSO")
-
-            filtro_tipo_graf = st.radio(
-                "Filtrar visualização do gráfico de barras por:",
-                ["TODOS", "CONTRATO", "AVULSO"],
-                horizontal=True,
-                key="filtro_tipo_grafico"
-            )
-
-            if filtro_tipo_graf != "TODOS":
-                df_grafico = df_grafico[df_grafico["TIPO_CLIENTE"] == filtro_tipo_graf]
-
-            if not df_grafico.empty:
-                df_cliente = (
-                    df_grafico.groupby(["CLIENTE", "TIPO_CLIENTE"])
-                    .size()
-                    .reset_index(name="QUANTIDADE")
-                    .sort_values(by="QUANTIDADE", ascending=False)
+                filtro_tipo_graf = st.radio(
+                    "Filtrar visualização do gráfico de barras por:",
+                    ["TODOS", "CONTRATO", "AVULSO"],
+                    horizontal=True,
+                    key="filtro_tipo_grafico"
                 )
 
-                fig_cliente = px.bar(
-                    df_cliente,
-                    x="CLIENTE",
-                    y="QUANTIDADE",
-                    color="TIPO_CLIENTE",
-                    text="QUANTIDADE",
-                    title=f"Chamados por Cliente / Filial ({filtro_tipo_graf})",
-                    labels={"CLIENTE": "Cliente / Filial", "QUANTIDADE": "Qtd. de O.S.", "TIPO_CLIENTE": "Modalidade"},
-                    color_discrete_map={"CONTRATO": "#1f77b4", "AVULSO": "#ff7f0e"}
-                )
-                fig_cliente.update_traces(textposition="outside")
-                fig_cliente.update_layout(xaxis_tickangle=-35)
-                st.plotly_chart(fig_cliente, use_container_width=True)
-            else:
-                st.info(f"Nenhum atendimento registrado para clientes do tipo **{filtro_tipo_graf}**.")
+                if filtro_tipo_graf != "TODOS":
+                    df_grafico = df_grafico[df_grafico["TIPO_CLIENTE"] == filtro_tipo_graf]
 
-            st.divider()
+                if not df_grafico.empty:
+                    df_cliente = (
+                        df_grafico.groupby(["CLIENTE", "TIPO_CLIENTE"])
+                        .size()
+                        .reset_index(name="QUANTIDADE")
+                        .sort_values(by="QUANTIDADE", ascending=False)
+                    )
+
+                    fig_cliente = px.bar(
+                        df_cliente,
+                        x="CLIENTE",
+                        y="QUANTIDADE",
+                        color="TIPO_CLIENTE",
+                        text="QUANTIDADE",
+                        title=f"Chamados por Cliente / Filial ({filtro_tipo_graf})",
+                        labels={"CLIENTE": "Cliente / Filial", "QUANTIDADE": "Qtd. de O.S.", "TIPO_CLIENTE": "Modalidade"},
+                        color_discrete_map={"CONTRATO": "#1f77b4", "AVULSO": "#ff7f0e"}
+                    )
+                    fig_cliente.update_traces(textposition="outside")
+                    fig_cliente.update_layout(xaxis_tickangle=-35)
+                    st.plotly_chart(fig_cliente, use_container_width=True)
+                else:
+                    st.info(f"Nenhum atendimento registrado para clientes do tipo **{filtro_tipo_graf}**.")
 
             # --- 2. GRÁFICO DE PIZZA PERSONALIZADO (APENAS CLIENTES SELECIONADOS) ---
-            st.subheader("🥧 Comparativo em Pizza (Clientes Selecionados)")
+            with st.expander("🥧 Comparativo em Pizza (Clientes Selecionados)", expanded=False):
+                clientes_com_os = sorted(resumo_de_atendimento[resumo_de_atendimento["CLIENTE"] != ""]["CLIENTE"].unique().tolist())
 
-            clientes_com_os = sorted(resumo_de_atendimento[resumo_de_atendimento["CLIENTE"] != ""]["CLIENTE"].unique().tolist())
-
-            # Sugere por padrão os 5 clientes com mais chamados, mas você pode adicionar ou remover qualquer um
-            top_5_padrao = (
-                resumo_de_atendimento[resumo_de_atendimento["CLIENTE"] != ""]["CLIENTE"]
-                .value_counts()
-                .head(5)
-                .index.tolist()
-            )
-
-            clientes_pizza = st.multiselect(
-                "Escolha os clientes ou filiais que deseja comparar no gráfico de pizza:",
-                options=clientes_com_os,
-                default=top_5_padrao,
-                key="multiselect_pizza_clientes"
-            )
-
-            if clientes_pizza:
-                df_pizza = resumo_de_atendimento[resumo_de_atendimento["CLIENTE"].isin(clientes_pizza)]
-                contagem_pizza = df_pizza["CLIENTE"].value_counts().reset_index()
-                contagem_pizza.columns = ["CLIENTE", "QUANTIDADE"]
-
-                fig_pizza = px.pie(
-                    contagem_pizza,
-                    names="CLIENTE",
-                    values="QUANTIDADE",
-                    title="Proporção de Atendimentos entre os Clientes Escolhidos",
-                    hole=0.35  # Estilo rosca moderno (fácil de ler as porcentagens)
+                # Sugere por padrão os 5 clientes com mais chamados, mas você pode adicionar ou remover qualquer um
+                top_5_padrao = (
+                    resumo_de_atendimento[resumo_de_atendimento["CLIENTE"] != ""]["CLIENTE"]
+                    .value_counts()
+                    .head(5)
+                    .index.tolist()
                 )
-                fig_pizza.update_traces(textinfo="percent+label+value")
-                st.plotly_chart(fig_pizza, use_container_width=True)
-            else:
-                st.info("Selecione pelo menos um cliente acima para montar o gráfico de pizza.")
+
+                clientes_pizza = st.multiselect(
+                    "Escolha os clientes ou filiais que deseja comparar no gráfico de pizza:",
+                    options=clientes_com_os,
+                    default=top_5_padrao,
+                    key="multiselect_pizza_clientes"
+                )
+
+                if clientes_pizza:
+                    df_pizza = resumo_de_atendimento[resumo_de_atendimento["CLIENTE"].isin(clientes_pizza)]
+                    contagem_pizza = df_pizza["CLIENTE"].value_counts().reset_index()
+                    contagem_pizza.columns = ["CLIENTE", "QUANTIDADE"]
+
+                    fig_pizza = px.pie(
+                        contagem_pizza,
+                        names="CLIENTE",
+                        values="QUANTIDADE",
+                        title="Proporção de Atendimentos entre os Clientes Escolhidos",
+                        hole=0.35  # Estilo rosca moderno (fácil de ler as porcentagens)
+                    )
+                    fig_pizza.update_traces(textinfo="percent+label+value")
+                    st.plotly_chart(fig_pizza, use_container_width=True)
+                else:
+                    st.info("Selecione pelo menos um cliente acima para montar o gráfico de pizza.")
 
     elif senha_digitada != "":
         st.error("❌ Senha incorreta.")
