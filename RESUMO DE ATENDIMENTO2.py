@@ -1295,8 +1295,7 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                 else:
                     st.info("Selecione pelo menos um cliente acima para montar o gráfico de pizza.")
                     
-            st.divider()
-            
+                       
             # Métricas rápidas no topo
             col1, col2, col3 = st.columns(3)
             col1.metric("Total de O.S.", len(resumo_de_atendimento))
