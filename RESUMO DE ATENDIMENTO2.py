@@ -860,61 +860,57 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                 st.markdown("**🔗 Link pronto para enviar ao técnico (clique no ícone de copiar no canto direito):**")
                 st.code(link_final, language="text")
 
-            st.subheader("❄️ Cadastro e Edição de Equipamentos")
+           # --- 3. CADASTRO E EDIÇÃO DE EQUIPAMENTOS ---
+            with st.expander("❄️ Cadastro e Edição de Equipamentos", expanded=False):
+                tab_novo_eq, tab_edit_eq = st.tabs(["➕ Cadastrar Novo Equipamento", "✏️ Editar / Excluir Equipamento"])
 
-            tab_novo_eq, tab_edit_eq = st.tabs(["➕ Cadastrar Novo Equipamento", "✏️ Editar / Excluir Equipamento"])
+                with tab_novo_eq:
+                    c_eq1, c_eq2 = st.columns([3, 1])
+                    novo_equipamento_adm = c_eq1.text_input(
+                        "Nome do Novo Equipamento",
+                        placeholder="Ex: CÂMARA FRIA CONGELADOS, SPLIT 30.000 BTUS...",
+                        key="adm_novo_eq"
+                    ).strip().upper()
 
-            # --- ABA 1: CADASTRAR NOVO EQUIPAMENTO ---
-            with tab_novo_eq:
-                c_eq1, c_eq2 = st.columns([3, 1])
-                novo_equipamento_adm = c_eq1.text_input(
-                    "Nome do Novo Equipamento",
-                    placeholder="Ex: CÂMARA FRIA CONGELADOS, SPLIT 30.000 BTUS...",
-                    key="adm_novo_eq"
-                ).strip().upper()
-
-                c_eq2.write("")
-                c_eq2.write("")
-                if c_eq2.button("💾 Salvar Equipamento", type="primary", use_container_width=True, key="btn_adm_salvar_eq"):
-                    if not novo_equipamento_adm:
-                        st.warning("⚠️ Informe o nome do equipamento.")
-                    elif novo_equipamento_adm in lista_equipamentos:
-                        st.warning("⚠️ Este equipamento já está cadastrado.")
-                    else:
-                        nova_linha_eq = pd.DataFrame([{"EQUIPAMENTO": novo_equipamento_adm}])
-                        df_equipamentos = pd.concat([df_equipamentos, nova_linha_eq], ignore_index=True)
-                        df_equipamentos.fillna("").to_csv(caminho_equipamentos, index=False, sep=";", encoding="utf-8-sig")
-                        salvar_no_github(caminho_equipamentos, "equipamentos.csv", f"Cadastra equipamento {novo_equipamento_adm}")
-                        st.success(f"✅ Equipamento **{novo_equipamento_adm}** cadastrado!")
-                        st.rerun()
-
-            # --- ABA 2: EDITAR OU EXCLUIR EQUIPAMENTO EXISTENTE ---
-            with tab_edit_eq:
-                eq_editar_sel = st.selectbox("Selecione o equipamento:", [""] + lista_equipamentos, key="adm_sel_edit_eq")
-                if eq_editar_sel:
-                    ed_eq_nome = st.text_input("Corrigir Nome do Equipamento", value=eq_editar_sel, key=f"ed_nome_eq_{eq_editar_sel}").strip().upper()
-
-                    c_beq1, c_beq2 = st.columns(2)
-                    if c_beq1.button("💾 Salvar Alteração", type="primary", use_container_width=True, key="btn_adm_atualizar_eq"):
-                        if not ed_eq_nome:
-                            st.warning("⚠️ O nome não pode ficar vazio.")
-                        elif ed_eq_nome != eq_editar_sel and ed_eq_nome in lista_equipamentos:
-                            st.warning("⚠️ Já existe outro equipamento com esse nome.")
+                    c_eq2.write("")
+                    c_eq2.write("")
+                    if c_eq2.button("💾 Salvar Equipamento", type="primary", use_container_width=True, key="btn_adm_salvar_eq"):
+                        if not novo_equipamento_adm:
+                            st.warning("⚠️ Informe o nome do equipamento.")
+                        elif novo_equipamento_adm in lista_equipamentos:
+                            st.warning("⚠️ Este equipamento já está cadastrado.")
                         else:
-                            df_equipamentos.loc[df_equipamentos["EQUIPAMENTO"] == eq_editar_sel, "EQUIPAMENTO"] = ed_eq_nome
+                            nova_linha_eq = pd.DataFrame([{"EQUIPAMENTO": novo_equipamento_adm}])
+                            df_equipamentos = pd.concat([df_equipamentos, nova_linha_eq], ignore_index=True)
                             df_equipamentos.fillna("").to_csv(caminho_equipamentos, index=False, sep=";", encoding="utf-8-sig")
-                            salvar_no_github(caminho_equipamentos, "equipamentos.csv", f"Edita equipamento {eq_editar_sel} para {ed_eq_nome}")
-                            st.success(f"✅ Equipamento atualizado para **{ed_eq_nome}**!")
+                            salvar_no_github(caminho_equipamentos, "equipamentos.csv", f"Cadastra equipamento {novo_equipamento_adm}")
+                            st.success(f"✅ Equipamento **{novo_equipamento_adm}** cadastrado!")
                             st.rerun()
 
-                    if c_beq2.button("🗑️ Excluir Equipamento", use_container_width=True, key="btn_adm_excluir_eq"):
-                        df_equipamentos = df_equipamentos[df_equipamentos["EQUIPAMENTO"] != eq_editar_sel]
-                        df_equipamentos.fillna("").to_csv(caminho_equipamentos, index=False, sep=";", encoding="utf-8-sig")
-                        salvar_no_github(caminho_equipamentos, "equipamentos.csv", f"Exclui equipamento {eq_editar_sel}")
-                        st.success(f"🗑️ Equipamento **{eq_editar_sel}** removido!")
-                        st.rerun()
+                with tab_edit_eq:
+                    eq_editar_sel = st.selectbox("Selecione o equipamento:", [""] + lista_equipamentos, key="adm_sel_edit_eq")
+                    if eq_editar_sel:
+                        ed_eq_nome = st.text_input("Corrigir Nome do Equipamento", value=eq_editar_sel, key=f"ed_nome_eq_{eq_editar_sel}").strip().upper()
 
-            st.divider()
+                        c_beq1, c_beq2 = st.columns(2)
+                        if c_beq1.button("💾 Salvar Alteração", type="primary", use_container_width=True, key="btn_adm_atualizar_eq"):
+                            if not ed_eq_nome:
+                                st.warning("⚠️ O nome não pode ficar vazio.")
+                            elif ed_eq_nome != eq_editar_sel and ed_eq_nome in lista_equipamentos:
+                                st.warning("⚠️ Já existe outro equipamento com esse nome.")
+                            else:
+                                df_equipamentos.loc[df_equipamentos["EQUIPAMENTO"] == eq_editar_sel, "EQUIPAMENTO"] = ed_eq_nome
+                                df_equipamentos.fillna("").to_csv(caminho_equipamentos, index=False, sep=";", encoding="utf-8-sig")
+                                salvar_no_github(caminho_equipamentos, "equipamentos.csv", f"Edita equipamento {eq_editar_sel} para {ed_eq_nome}")
+                                st.success(f"✅ Equipamento atualizado para **{ed_eq_nome}**!")
+                                st.rerun()
+
+                        if c_beq2.button("🗑️ Excluir Equipamento", use_container_width=True, key="btn_adm_excluir_eq"):
+                            df_equipamentos = df_equipamentos[df_equipamentos["EQUIPAMENTO"] != eq_editar_sel]
+                            df_equipamentos.fillna("").to_csv(caminho_equipamentos, index=False, sep=";", encoding="utf-8-sig")
+                            salvar_no_github(caminho_equipamentos, "equipamentos.csv", f"Exclui equipamento {eq_editar_sel}")
+                            st.success(f"🗑️ Equipamento **{eq_editar_sel}** removido!")
+                            st.rerun()
             
             st.subheader("🏢 Cadastro e Edição de Clientes (CNPJ e Endereço)")
 
