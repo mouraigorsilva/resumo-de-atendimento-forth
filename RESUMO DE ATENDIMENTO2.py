@@ -902,6 +902,82 @@ with st.expander("🔒 Painel Gerencial - Acesso Restrito (Escritório)"):
                             salvar_no_github(caminho_equipamentos, "equipamentos.csv", f"Exclui equipamento {eq_editar_sel}")
                             st.success(f"🗑️ Equipamento **{eq_editar_sel}** removido!")
                             st.rerun()
+            # --- CADASTRO E EDIÇÃO DE PEÇAS DO CATÁLOGO ---
+            with st.expander("🔩 Cadastro e Edição de Peças do Catálogo", expanded=False):
+                caminho_pecas_adm = Path(__file__).parent / "pecas.csv"
+                if caminho_pecas_adm.exists():
+                    try:
+                        df_pecas_adm = pd.read_csv(caminho_pecas_adm, sep=";", encoding="utf-8-sig").fillna("")
+                    except Exception:
+                        df_pecas_adm = pd.read_csv(caminho_pecas_adm, sep=None, engine="python", encoding="latin-1").fillna("")
+                else:
+                    df_pecas_adm = pd.DataFrame(columns=["PECA"])
+
+                if len(df_pecas_adm.columns) == 0:
+                    df_pecas_adm = pd.DataFrame(columns=["PECA"])
+                col_nome_peca = df_pecas_adm.columns[0]
+
+                lista_pecas_adm = sorted([
+                    str(p).strip().upper()
+                    for p in df_pecas_adm[col_nome_peca].unique().tolist()
+                    if str(p).strip() and str(p).strip().upper() not in ("PECA", "PEÇA")
+                ])
+
+                tab_nova_p, tab_edit_p = st.tabs(["➕ Cadastrar Nova Peça", "✏️ Editar / Excluir Peça"])
+
+                # --- ABA 1: CADASTRAR NOVA PEÇA ---
+                with tab_nova_p:
+                    c_np1, c_np2 = st.columns([3, 1])
+                    nova_peca_adm = c_np1.text_input(
+                        "Nome da Nova Peça",
+                        placeholder="Ex: VÁLVULA DE EXPANSÃO DANFOSS, CONTATOR WEG CWM32...",
+                        key="adm_nova_peca"
+                    ).strip().upper()
+
+                    c_np2.write("")
+                    c_np2.write("")
+                    if c_np2.button("💾 Salvar Peça", type="primary", use_container_width=True, key="btn_adm_salvar_peca"):
+                        if not nova_peca_adm:
+                            st.warning("⚠️ Informe o nome da peça.")
+                        elif nova_peca_adm in lista_pecas_adm:
+                            st.warning("⚠️ Esta peça já está cadastrada no catálogo.")
+                        else:
+                            nova_linha_p = pd.DataFrame([{col_nome_peca: nova_peca_adm}])
+                            df_pecas_adm = pd.concat([df_pecas_adm, nova_linha_p], ignore_index=True)
+                            df_pecas_adm.fillna("").to_csv(caminho_pecas_adm, index=False, sep=";", encoding="utf-8-sig")
+                            salvar_no_github(caminho_pecas_adm, "pecas.csv", f"Cadastra peça {nova_peca_adm}")
+                            st.success(f"✅ Peça **{nova_peca_adm}** cadastrada no catálogo!")
+                            st.rerun()
+
+                # --- ABA 2: EDITAR OU EXCLUIR PEÇA EXISTENTE ---
+                with tab_edit_p:
+                    peca_editar_sel = st.selectbox("Selecione a peça do catálogo:", [""] + lista_pecas_adm, key="adm_sel_edit_peca")
+                    if peca_editar_sel:
+                        ed_peca_nome = st.text_input(
+                            "Corrigir Nome da Peça",
+                            value=peca_editar_sel,
+                            key=f"ed_nome_peca_{peca_editar_sel}"
+                        ).strip().upper()
+
+                        c_bp1, c_bp2 = st.columns(2)
+                        if c_bp1.button("💾 Salvar Alteração", type="primary", use_container_width=True, key="btn_adm_atualizar_peca"):
+                            if not ed_peca_nome:
+                                st.warning("⚠️ O nome da peça não pode ficar vazio.")
+                            elif ed_peca_nome != peca_editar_sel and ed_peca_nome in lista_pecas_adm:
+                                st.warning("⚠️ Já existe outra peça com esse nome no catálogo.")
+                            else:
+                                df_pecas_adm.loc[df_pecas_adm[col_nome_peca].str.strip().str.upper() == peca_editar_sel, col_nome_peca] = ed_peca_nome
+                                df_pecas_adm.fillna("").to_csv(caminho_pecas_adm, index=False, sep=";", encoding="utf-8-sig")
+                                salvar_no_github(caminho_pecas_adm, "pecas.csv", f"Edita peça {peca_editar_sel} para {ed_peca_nome}")
+                                st.success(f"✅ Peça atualizada para **{ed_peca_nome}**!")
+                                st.rerun()
+
+                        if c_bp2.button("🗑️ Excluir Peça", use_container_width=True, key="btn_adm_excluir_peca"):
+                            df_pecas_adm = df_pecas_adm[df_pecas_adm[col_nome_peca].str.strip().str.upper() != peca_editar_sel]
+                            df_pecas_adm.fillna("").to_csv(caminho_pecas_adm, index=False, sep=";", encoding="utf-8-sig")
+                            salvar_no_github(caminho_pecas_adm, "pecas.csv", f"Exclui peça {peca_editar_sel}")
+                            st.success(f"🗑️ Peça **{peca_editar_sel}** removida do catálogo!")
+                            st.rerun()
             
                         # --- CADASTRO E EDIÇÃO DE CLIENTES (CNPJ E ENDEREÇO) ---
             with st.expander("🏢 Cadastro e Edição de Clientes (CNPJ e Endereço)", expanded=False):
